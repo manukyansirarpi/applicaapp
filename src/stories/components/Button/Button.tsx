@@ -1,0 +1,93 @@
+import clsx from "clsx";
+import { ArrowRight, ChevronRight, Loader2 } from "lucide-react";
+import { ComponentProps } from "react";
+
+type ButtonVariant = "primary" | "secondary" | "outline";
+type ButtonSize = "sm" | "md" | "lg";
+
+type OwnButtonProps = {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  fullWidth?: boolean;
+  className?: string;
+  icon?: boolean;
+  disabled?: boolean;
+  loading?: boolean;
+};
+
+type ButtonProps = Omit<ComponentProps<"button">, "disabled" | "className"> &
+  OwnButtonProps;
+
+const variantsCls = {
+  primary:
+    "bg-primary-500 hover:bg-primary-600 active:bg-primary-700 focus:ring-primary-500 text-white border-primary-500",
+  secondary:
+    "bg-gray-100 hover:bg-gray-200 active:bg-gray-300 focus:ring-gray-500 text-gray-900 border-gray-200",
+  outline:
+    "bg-transparent focus:ring-gray-500 border-gray-200 hover:border-gray-300 text-gray-700 hover:text-gray-900 ",
+};
+
+const sizeCls = {
+  sm: "h-8 px-3 text-sm",
+  md: "h-10 px-4 text-sm",
+  lg: "h-12 px-6 text-base",
+};
+
+const baseClasses = [
+  "inline-flex items-center justify-center gap-2",
+  "font-medium rounded-lg border",
+  "transition-all duration-200 ease-in-out",
+  "disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none",
+  "active:scale-[0.98]",
+  "group",
+];
+
+export const Button = ({
+  variant = "primary",
+  size = "md",
+  icon = false,
+  disabled = false,
+  loading = false,
+  fullWidth = false,
+  className = "",
+  children,
+  ...props
+}: ButtonProps) => {
+  const classes = clsx(
+    className,
+    baseClasses,
+    variantsCls[variant],
+    sizeCls[size],
+    fullWidth && "w-full"
+  );
+
+  return (
+    <button disabled={disabled || loading} className={classes} {...props}>
+      <span className="relative inline-flex items-center justify-center">
+        <span className={loading ? "invisible" : ""}>{children}</span>
+
+        {loading && (
+          <Loader2
+            className="absolute inset-0 m-auto animate-spin pointer-events-none"
+            aria-hidden="true"
+            size={size === "sm" ? 14 : size === "md" ? 16 : 18}
+          />
+        )}
+      </span>
+      {!loading && icon && (
+        <span className="relative inline-flex items-center">
+          <ChevronRight
+            aria-hidden
+            className="transition-opacity duration-500 group-hover:opacity-0 ease-out"
+            size={size === "sm" ? 14 : size === "md" ? 16 : 18}
+          />
+          <ArrowRight
+            aria-hidden
+            className="absolute left-0 transition-opacity duration-500 opacity-0 group-hover:opacity-100 ease-out"
+            size={size === "sm" ? 14 : size === "md" ? 16 : 18}
+          />
+        </span>
+      )}
+    </button>
+  );
+};
