@@ -1,6 +1,6 @@
 import { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Input } from "./Input";
-import { Mail } from "lucide-react";
+import { Mail, Search } from "lucide-react";
 
 const meta = {
   title: "Components/Input",
@@ -58,7 +58,6 @@ export const Tel: Story = {
     label: "Phone Number",
     type: "tel",
     placeholder: "+1 (555) 123-4567",
-    helperText: "Include country code",
   },
 };
 
@@ -68,6 +67,40 @@ export const WithLeftIcon: Story = {
     label: "Email",
     placeholder: "Enter your email",
     leftIcon: <Mail size={18} />,
-    helperText: "We'll never share your email",
+  },
+};
+export const WithRightIcon: Story = {
+  args: {
+    id: "no-label-icon",
+    placeholder: "Search...",
+    rightIcon: <Search size={18} />,
+  },
+};
+
+export const Disabled: Story = {
+  args: {
+    id: "disabled",
+    label: "Disabled Field",
+    placeholder: "This field is disabled",
+    disabled: true,
+    helperText: "This field cannot be edited",
+  },
+};
+
+export const WithError: Story = {
+  args: {
+    id: "error",
+    label: "Email Address",
+    placeholder: "Enter your email",
+    error: "Please enter a valid email address",
+  },
+};
+
+export const Required: Story = {
+  args: {
+    id: "required",
+    label: "Full Name",
+    placeholder: "Enter your full name",
+    required: true,
   },
 };

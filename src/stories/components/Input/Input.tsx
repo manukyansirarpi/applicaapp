@@ -40,15 +40,14 @@ export const Input = ({
   leftIcon,
   rightIcon,
   type,
+  required,
+
   ...props
 }: InputProps) => {
   const [showPassword, setShowPassword] = useState(false);
   const inputType = showPassword ? "text" : type;
 
-  const labelCls = clsx(
-    "block text-sm text-gray-700",
-    error && "text-danger-600"
-  );
+  const labelCls = clsx("block text-sm text-gray-700");
 
   const errorCls = error && ["ring-danger-400", "focus:ring-red-500"];
   const isPassword = type === "password";
@@ -58,18 +57,18 @@ export const Input = ({
   };
 
   return (
-    <div className="space-y-2 w-full">
+    <div className="space-y-2 w-full text-gray-400">
       <label className={labelCls} htmlFor={id}>
         {label}
-        {props.required && (
-          <span className="text-danger-400 ml-1" aria-hidden="true">
+        {required && (
+          <span className="ml-1" aria-hidden="true">
             *
           </span>
         )}
       </label>
       <div className="relative">
         {leftIcon && (
-          <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+          <div className="absolute left-3 top-1/2 -translate-y-1/2">
             {leftIcon}
           </div>
         )}
@@ -95,7 +94,7 @@ export const Input = ({
           {...props}
         />
         {rightIcon && !isPassword && (
-          <div className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
+          <div className="absolute right-3 top-1/2 -translate-y-1/2">
             {rightIcon}
           </div>
         )}
@@ -106,7 +105,6 @@ export const Input = ({
             onClick={() => setShowPassword(!showPassword)}
             className={clsx(
               "absolute right-3 top-1/2 -translate-y-1/2",
-              "text-gray-400",
               "hover:text-gray-600",
               "transition-colors duration-200",
               "focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:ring-offset-2"
