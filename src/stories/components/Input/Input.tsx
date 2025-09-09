@@ -23,7 +23,7 @@ const inputCls = [
   "text-gray-900",
   "placeholder-gray-300",
   "ring-1 ring-gray-200",
-  "focus:ring-gray-500",
+  "focus:ring-gray-400",
   "focus:outline-none",
   "disabled:opacity-50 disabled:cursor-not-allowed",
   "disabled:bg-gray-100",
