@@ -58,17 +58,17 @@
 }
 
 [data-theme="dark"] {
-  --gray-50: #f7f7f8;
-  --gray-100: #eeeef0;
-  --gray-200: #d9d9de;
-  --gray-300: #b8b9c1;
-  --gray-400: #91939f;
+  --gray-950: #f7f7f8;
+  --gray-900: #eeeef0;
+  --gray-800: #d9d9de;
+  --gray-700: #b8b9c1;
+  --gray-600: #91939f;
   --gray-500: #737584;
-  --gray-600: #5d5e6c;
-  --gray-700: #4c4d58;
-  --gray-800: #41414b;
-  --gray-900: #393941;
-  --gray-950: #18181b;
+  --gray-400: #5d5e6c;
+  --gray-300: #4c4d58;
+  --gray-200: #41414b;
+  --gray-100: #393941;
+  --gray-50: #18181b;
 
   --success-50: #f0fdf4;
   --success-100: #dcfce7;
@@ -81,18 +81,6 @@
   --success-800: #166534;
   --success-900: #14532d;
   --success-950: #052e16;
-
-  --danger-50: #fef2f2;
-  --danger-100: #fee2e2;
-  --danger-200: #fecaca;
-  --danger-300: #fca5a5;
-  --danger-400: #f87171;
-  --danger-500: #ef4444;
-  --danger-600: #dc2626;
-  --danger-700: #b91c1c;
-  --danger-800: #991b1b;
-  --danger-900: #7f1d1d;
-  --danger-950: #450a0a;
 
   --background: #0a0a0a;
   --foreground: var(--gray-950);
