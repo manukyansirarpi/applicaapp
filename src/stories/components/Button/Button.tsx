@@ -39,6 +39,8 @@ const baseClasses = [
   "disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none",
   "active:scale-[0.98]",
   "group",
+  // Ensure no default outline or ring shows when consumers pass ring-0
+  "focus:outline-none focus-visible:outline-none focus:ring-0 ring-offset-0",
 ];
 
 export const Button = ({
@@ -53,11 +55,11 @@ export const Button = ({
   ...props
 }: ButtonProps) => {
   const classes = clsx(
-    className,
     baseClasses,
     variantsCls[variant],
     sizeCls[size],
-    fullWidth && "w-full"
+    fullWidth && "w-full",
+    className
   );
 
   return (

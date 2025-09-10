@@ -1,5 +1,8 @@
 import clsx from "clsx";
-import { ComponentProps, useState } from "react";
+import { ComponentProps, useState, MouseEvent } from "react";
+import { IconButton } from "../iconButton/IconButton";
+import { EditableInput } from "../EditableInput/EditableInput";
+import { EditableTextArea } from "../EditableTextArea/EditableTextArea";
 
 type OwnExperienceProps = {
   title: string;
@@ -10,62 +13,80 @@ type OwnExperienceProps = {
 
 type ExperienceProps = ComponentProps<"div"> & OwnExperienceProps;
 
-type ExperienceState = OwnExperienceProps & {
-  mode: "edit" | "preview";
-};
-
 export const Experience = ({
   title,
   organization,
   description,
   date,
+  className,
 }: ExperienceProps) => {
-  const [experienceState, setExperienceState] = useState<ExperienceState>({
+  const [experienceState, setExperienceState] = useState<ExperienceProps>({
     title: title,
     organization: organization,
     description: description,
     date: date,
-    mode: "preview",
   });
 
-  const edit = experienceState.mode == "edit";
   return (
     <div
       className={clsx(
-        "grid gap-1 group w-full p-6",
-        "bg-card-background",
-        "border border-card-border rounded-xl",
+        "group w-full p-6",
+        "rounded-xl",
         "transition-all duration-300 ease-out",
-        "hover:-translate-y-0.5"
+        "hover:-translate-y-0.5 border-0 hover:border-1 border-gray-50",
+        className
       )}
-      onClick={() =>
-        setExperienceState((prev) => {
-          return {
-            ...prev,
-            mode: "edit",
-          };
-        })
-      }
     >
-      {!edit && (
-        <>
-          <div className="text-lg font-semibold">{title}</div>
-          <div className="text-sm text-primary-500 font-medium">
-            {organization}
-          </div>
-          <div className="mt-1 mb-1 text-gray-800 text-sm">{description}</div>
-          <div className="text-xs text-gray-500">{date}</div>
-        </>
-      )}
-
-      {edit && (
-        <>
-          <input defaultValue={title} />
-          <input defaultValue={organization} />
-          <textarea defaultValue={description} />
-          <input defaultValue={date} />
-        </>
-      )}
+      <div className="text-base font-semibold flex items-start justify-between">
+        <div className="w-full pr-3 text-gray-800">
+          <EditableInput
+            id="title"
+            size="lg"
+            value={experienceState.title}
+            onChange={(e) =>
+              setExperienceState((prev) => ({
+                ...prev,
+                title: e.target.value,
+              }))
+            }
+          />
+        </div>
+        <div
+          className="opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none group-hover:pointer-events-auto"
+          onClick={(e: MouseEvent) => e.stopPropagation()}
+        >
+          <IconButton variant="delete" />
+        </div>
+      </div>
+      <div className="text-xs text-primary-600 font-medium">
+        <EditableInput
+          id="experience-title"
+          size="md"
+          value={experienceState.organization}
+          onChange={(e) =>
+            setExperienceState((prev) => ({
+              ...prev,
+              organization: e.target.value,
+            }))
+          }
+          className="text-primary-500"
+        />
+        <EditableTextArea
+          id="experience--description"
+          value={experienceState.description}
+        />
+        <EditableInput
+          id="experience-title"
+          size="sm"
+          value={experienceState.date}
+          onChange={(e) =>
+            setExperienceState((prev) => ({
+              ...prev,
+              date: e.target.value,
+            }))
+          }
+        />
+      </div>
     </div>
   );
 };
