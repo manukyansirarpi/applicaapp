@@ -1,10 +1,23 @@
 import { Button } from "@/stories/components/Button/Button";
+import { Sun } from "lucide-react";
 import Link from "next/link";
 
 export default function Home() {
   return (
     <div>
-      <header className="border-b border-gray-50 h-20">Applica App</header>
+      <header className="sticky top-0 z-20 backdrop-blur border-b border-card-border">
+        <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-2">
+            logo
+          </Link>
+
+          <div className="flex items-center gap-3">
+            <div className="hidden sm:block">
+              <Sun />
+            </div>
+          </div>
+        </div>
+      </header>
 
      <section className="relative">
         <div className="mx-auto max-w-6xl px-4 py-20 md:py-28 text-center">
