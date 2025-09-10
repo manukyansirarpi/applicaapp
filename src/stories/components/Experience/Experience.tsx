@@ -32,8 +32,8 @@ export const Experience = ({
       className={clsx(
         "group w-full p-6",
         "rounded-xl",
-        "transition-all duration-300 ease-out",
-        "hover:-translate-y-0.5 border-0 hover:border-1 border-gray-50",
+        "transition-all duration-300 ease-in-out",
+        "hover:-translate-y-0.5 outline-0 hover:outline-1 outline-gray-50 hover:shadow-sm",
         className
       )}
     >
