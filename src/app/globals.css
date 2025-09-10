@@ -103,6 +103,19 @@
 
   --text-sm: 0.75rem; /*  12px */
   --text-sm--line-height: 120%;
+
+  --animate-wiggle: wiggle 1s ease;
+
+  @keyframes wiggle {
+    0% {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }
 
 @theme inline {
@@ -164,3 +177,5 @@ body {
   font-family: "Inter Variable";
   font-family: sans-serif;
 }
+
+
