@@ -34,16 +34,19 @@ export const EditableTextArea = ({
 
   return (
     <div
-      className={clsx("text-gray-700 w-full p-2", edit && "bg-card-background")}
+      className={clsx(
+        "text-gray-700 w-full pl-1 pb-3 pt-3 pr-1",
+        edit && "bg-card-background"
+      )}
       ref={target}
     >
       <div
         role="textbox"
         contentEditable={edit}
-        {...props}
-        className={clsx(className, "focus:outline-0 w-full text-base")}
         onClick={() => setEdit(true)}
         onKeyDown={handleKeyDown}
+        className={clsx(className, "focus:outline-0 w-full text-base")}
+        {...props}
       >
         {value}
       </div>

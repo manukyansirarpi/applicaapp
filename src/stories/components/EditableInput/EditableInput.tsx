@@ -44,7 +44,7 @@ export const EditableInput = ({
 
   return (
     <div
-      className={clsx("text-gray-900 w-full p-2", edit && "bg-card-background")}
+      className={clsx("text-gray-900 w-full p-1", edit && "bg-card-background")}
       onClick={() => setEdit(true)}
       ref={target}
       onKeyDown={handleKeyDown}
@@ -52,9 +52,9 @@ export const EditableInput = ({
       {edit && (
         <input
           id={id}
-          value={value}
-          {...props}
+          defaultValue={value}
           className={clsx(className, fontSizes[size], "focus:outline-0 w-full")}
+          {...props}
         />
       )}
       {!edit && (

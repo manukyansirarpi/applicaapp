@@ -47,8 +47,6 @@ export const Input = ({
   const [showPassword, setShowPassword] = useState(false);
   const inputType = showPassword ? "text" : type;
 
-  const labelCls = clsx("block text-sm text-gray-700");
-
   const errorCls = error && ["ring-danger-400", "focus:ring-red-500"];
   const isPassword = type === "password";
   const iconSpacing = {
@@ -58,7 +56,7 @@ export const Input = ({
 
   return (
     <div className="space-y-2 w-full text-gray-400">
-      <label className={labelCls} htmlFor={id}>
+      <label className="block text-sm text-gray-700" htmlFor={id}>
         {label}
         {required && (
           <span className="ml-1" aria-hidden="true">
