@@ -1,3 +1,5 @@
+import Profile from "@/frontend/components/Profile/Profile";
+
 export default function ProfilePage() {
-    return <div>Profile</div>
+  return <Profile />;
 }

@@ -182,6 +182,7 @@
   --color-danger-900: var(--danger-900);
   --color-danger-950: var(--danger-950);
 
+  --color-background: var(--background);
   --color-card-background: var(--gray-50);
   --color-card-border: var(--gray-100);
 }

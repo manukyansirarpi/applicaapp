@@ -1,0 +1,24 @@
+import ProfileBreadcrumb from "@/frontend/components/Profile/Breadcrumb";
+import Preview from "@/frontend/components/Resume/Preview";
+import Resume from "@/frontend/components/Resume/Resume";
+
+export default function ProfileLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="min-h-[calc(100vh-4rem)] mx-auto grid grid-cols-1 lg:grid-cols-2">
+      <div className="pt-8 pb-8 pl-[max(0px,_calc((100vw-1440px)/2))]">
+        <div className="pr-8 pl-8 space-y-4">
+          <ProfileBreadcrumb />
+          <Preview />
+          {children}
+        </div>
+      </div>
+      <div className="hidden lg:block bg-card-background pr-[max(0px,_calc((100vw-1440px)/2))]">
+        <Resume />
+      </div>
+    </div>
+  );
+}

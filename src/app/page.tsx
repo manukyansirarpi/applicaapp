@@ -3,9 +3,9 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { Moon } from "lucide-react";
 import { Button } from "@/stories/components/Button/Button";
-import StepCard from "@/frontend/components/landing/StepCard";
+import StepCard from "@/frontend/components/Landing/StepCard";
 import Image from "next/image";
-import ThemeToggle from "@/frontend/components/themeToggle/themeToggle";
+import ThemeToggle from "@/frontend/components/ThemeToggle/ThemeToggle";
 
 export default function HomePage() {
   useEffect(() => {
@@ -30,24 +30,6 @@ export default function HomePage() {
 
   return (
     <div className="relative min-h-dvh overflow-hidden">
-      {/* Header */}
-      <header className="sticky top-0 z-20 backdrop-blur border-b border-card-border">
-        <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="font-semibold text-lg flex gap-1">
-              <span>Applica</span>
-              <span className="text-primary-600">APP</span>
-            </div>
-          </Link>
-
-          <div className="flex items-center gap-3">
-            <div className="hidden sm:block">
-              <ThemeToggle />
-            </div>
-          </div>
-        </div>
-      </header>
-
       {/* Aurora background */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="aurora-blob w-[36rem] h-[36rem] left-[-8rem] top-[-6rem] bg-[radial-gradient(closest-side,_var(--color-primary-400),_transparent_70%)]" />
@@ -56,7 +38,7 @@ export default function HomePage() {
       </div>
 
       {/* Hero */}
-      <section className="relative">
+      <section>
         <div className="mx-auto max-w-6xl px-4 py-20 md:py-28 text-center">
           <h1 className="mt-6 text-4xl md:text-6xl font-semibold tracking-tight reveal-on-scroll animate-fade-in-up duration-700 ease-in-out">
             All-in-one assistant for your job search
