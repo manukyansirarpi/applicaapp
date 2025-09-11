@@ -1,11 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useEffect } from "react";
-import { Moon } from "lucide-react";
 import { Button } from "@/stories/components/Button/Button";
 import StepCard from "@/frontend/components/Landing/StepCard";
-import Image from "next/image";
-import ThemeToggle from "@/frontend/components/ThemeToggle/ThemeToggle";
 
 export default function HomePage() {
   useEffect(() => {
