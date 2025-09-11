@@ -1,4 +1,4 @@
-import ProfileBreadcrumb from "@/frontend/components/Profile/Breadcrumb";
+import ProfileBreadcrumb from "@/frontend/components/Breadcrumb/Breadcrumb";
 import Preview from "@/frontend/components/Resume/Preview";
 import Resume from "@/frontend/components/Resume/Resume";
 
