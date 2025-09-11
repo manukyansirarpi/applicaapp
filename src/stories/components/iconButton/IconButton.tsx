@@ -1,10 +1,10 @@
 import { ComponentProps } from "react";
-import { Pencil, Trash } from "lucide-react";
+import { Moon, Pencil, Sun, Trash } from "lucide-react";
 import clsx from "clsx";
 
 type IconButtonProps = ComponentProps<"button"> & {
   ariaLabel?: string;
-  variant: "edit" | "delete";
+  variant: "edit" | "delete" | "sun" | "moon";
   className?: string;
 };
 
@@ -26,6 +26,8 @@ export const IconButton = ({
     >
       {variant == "delete" && <Trash className="w-4 h-4" />}
       {variant == "edit" && <Pencil className="w-4 h-4" />}
+      {variant == "sun" && <Sun className="w-4 h-4" />}
+      {variant == "moon" && <Moon className="w-4 h-4" />}
     </button>
   );
 };

@@ -104,9 +104,9 @@
   --text-sm: 0.75rem; /*  12px */
   --text-sm--line-height: 120%;
 
-  --animate-wiggle: wiggle 1s ease;
+  --animate-fade-in-up: fade-in-up 1s ease;
 
-  @keyframes wiggle {
+  @keyframes fade-in-up {
     0% {
       opacity: 0;
       transform: translateY(16px);
@@ -114,6 +114,21 @@
     100% {
       opacity: 1;
       transform: translateY(0);
+    }
+  }
+
+  @keyframes aurora-shift {
+    0% {
+      transform: translate(0%, 0%) scale(1);
+      filter: blur(40px);
+    }
+    50% {
+      transform: translate(10%, -6%) scale(1.05);
+      filter: blur(44px);
+    }
+    100% {
+      transform: translate(0%, 0%) scale(1);
+      filter: blur(40px);
     }
   }
 }
@@ -178,4 +193,20 @@ body {
   font-family: sans-serif;
 }
 
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
 
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(40px);
+  opacity: 0.35;
+  animation: aurora-shift 12s ease-in-out infinite;
+}
