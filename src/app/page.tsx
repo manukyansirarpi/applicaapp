@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import { Button } from "@/stories/components/Button/Button";
-import StepCard from "@/frontend/components/Landing/StepCard";
+import StepCard from "@/frontend/components/StepCard/StepCard";
 
 export default function HomePage() {
   useEffect(() => {
