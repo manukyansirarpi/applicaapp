@@ -9,7 +9,7 @@ export default function ProfilePreview() {
       <h1 className="text-2xl font-bold text-primary-800">
         {`${profile.firstName} ${profile.lastName}`}
       </h1>
-      <p className="text-lg text-primary-700">Senior Software Engineer</p>
+      <p className="text-lg text-primary-700">{profile.job}</p>
       <div className="grid grid-cols-2 gap-2">
         <div className="flex items-center gap-2">
           <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
