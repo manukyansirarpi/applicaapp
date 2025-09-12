@@ -1,10 +1,10 @@
 import { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { Education } from "./Education";
+import { EducationStory } from "./EducationStory";
 
 const meta = {
   title: "Components/Education",
-  component: Education,
-} satisfies Meta<typeof Education>;
+  component: EducationStory,
+} satisfies Meta<typeof EducationStory>;
 
 export default meta;
 

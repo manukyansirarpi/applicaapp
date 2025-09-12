@@ -8,8 +8,9 @@ type OwnInputProps = {
   helperText?: string;
   placeholder?: string;
   error?: string;
-  disabled: boolean;
+  disabled?: boolean;
   className?: string;
+  outerCls?: string;
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
 };
@@ -37,6 +38,7 @@ export const Input = ({
   error,
   disabled,
   className,
+  outerCls,
   leftIcon,
   rightIcon,
   type,
@@ -55,7 +57,7 @@ export const Input = ({
   };
 
   return (
-    <div className="space-y-2 w-full text-gray-400">
+    <div className={clsx("space-y-2 w-full text-gray-400", outerCls)}>
       <label className="block text-sm text-gray-700" htmlFor={id}>
         {label}
         {required && (

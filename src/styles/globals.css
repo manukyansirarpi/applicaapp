@@ -104,6 +104,8 @@
   --text-sm: 0.75rem; /*  12px */
   --text-sm--line-height: 120%;
 
+  --breakpoint-xs: 30rem;
+
   --animate-fade-in-up: fade-in-up 1s ease;
 
   @keyframes fade-in-up {

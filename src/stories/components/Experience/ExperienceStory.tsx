@@ -13,7 +13,7 @@ type OwnExperienceProps = {
 
 type ExperienceProps = ComponentProps<"div"> & OwnExperienceProps;
 
-export const Experience = ({
+export const ExperienceStory = ({
   title,
   organization,
   description,
@@ -25,7 +25,7 @@ export const Experience = ({
       className={clsx(
         "group w-full p-6",
         "flex items-start justify-between gap-2",
-        "rounded-xl",
+        "rounded-sm shadow-xs",
         "transition-all duration-300 ease-in-out",
         "hover:-translate-y-0.5 outline-0 hover:outline-1 outline-gray-50 hover:shadow-sm",
         className

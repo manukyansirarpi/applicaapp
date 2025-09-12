@@ -4,17 +4,16 @@ import { ComponentProps } from "react";
 
 type SkillBadgeProps = {
   label: string;
-  onRemove?: (e: React.MouseEvent) => void;
+  removable?: boolean;
 } & ComponentProps<"div">;
 
-export const SkillBadge = ({ label, onRemove }: SkillBadgeProps) => {
+export const SkillBadge = ({ label, removable }: SkillBadgeProps) => {
   return (
     <div className="px-3 py-1.5 text-sm bg-primary-100 text-primary-800 rounded-full inline-flex items-center">
       {label}
-      {onRemove && (
+      {removable && (
         <button
           type="button"
-          onClick={onRemove}
           className={clsx(
             "ml-1 rounded-full p-0.5 transition-colors duration-200",
             "hover:bg-primary-200 dark:hover:bg-gray-700",

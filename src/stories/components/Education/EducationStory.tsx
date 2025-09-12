@@ -12,7 +12,7 @@ type OwnEducationProps = {
 
 type EducationProps = ComponentProps<"div"> & OwnEducationProps;
 
-export const Education = ({
+export const EducationStory = ({
   title,
   university,
   date,
@@ -23,7 +23,7 @@ export const Education = ({
       className={clsx(
         "group w-full p-6",
         "flex items-start justify-between gap-2",
-        "rounded-xl",
+        "rounded-sm shadow-xs",
         "transition-all duration-300 ease-in-out",
         "hover:-translate-y-0.5 outline-0 hover:outline-1 outline-gray-50 hover:shadow-sm",
         className

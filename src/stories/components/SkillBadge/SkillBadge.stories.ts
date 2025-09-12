@@ -13,8 +13,4 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  args: {
-    onRemove: () => console.log("Badge removed!"),
-  },
-};
+export const Default: Story = {};

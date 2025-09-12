@@ -1,11 +1,11 @@
 import { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { Experience } from "./Experience";
+import { ExperienceStory } from "./ExperienceStory";
 
 const meta = {
   title: "Components/Experience",
-  component: Experience,
+  component: ExperienceStory,
   tags: ["autodocs"],
-} satisfies Meta<typeof Experience>;
+} satisfies Meta<typeof ExperienceStory>;
 
 export default meta;
 

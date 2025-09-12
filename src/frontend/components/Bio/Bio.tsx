@@ -1,3 +1,33 @@
+"use client";
+import { TextArea } from "@/stories/components/TextArea/TextArea";
+import HeadingGroup from "../HeadingGroup/HeadingGroup";
+import { Button } from "@/stories/components/Button/Button";
+
 export default function Bio() {
-  return <div> Bio</div>;
+  return (
+    <div className="space-y-6">
+      <HeadingGroup
+        title="Professional Summary"
+        subtitle="Write a compelling summary that showcases your expertise and career goals"
+      />
+      <form className="space-y-6">
+        <TextArea
+          id="Bio"
+          maxLength={500}
+          placeholder="e.g., Experienced frontend developer with 5+ years building responsive web applications using React, TypeScript, and modern CSS. Passionate about creating intuitive user experiences and clean, maintainable code. Seeking opportunities to lead development teams and contribute to innovative projects."
+          helperText="Maximum 500 characters"
+          rows={4}
+        />
+        <div className="col-span-full flex justify-between">
+          <Button variant="secondary" className="w-30">
+            Back
+          </Button>
+
+          <Button icon={true} className="w-30">
+            Next Steps
+          </Button>
+        </div>
+      </form>
+    </div>
+  );
 }

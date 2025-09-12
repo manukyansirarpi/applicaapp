@@ -3,12 +3,12 @@ import { ComponentProps } from "react";
 
 type OwnTextAreaProps = {
   id: string;
-  label: string;
+  label?: string;
   helperText?: string;
   placeholder?: string;
-  maxlength: number;
+  maxlength?: number;
   error?: string;
-  disabled: boolean;
+  disabled?: boolean;
   className?: string;
 };
 
@@ -16,7 +16,7 @@ type TextAreaProps = OwnTextAreaProps & ComponentProps<"textarea">;
 
 const textAreaCls = [
   "w-full rounded-sm transition-all duration-300 ease-in-out",
-  "px-3 py-2.5 text-sm",
+  "px-3 py-2.5 text-base leading-6",
   "bg-transparent",
   "text-gray-900",
   "placeholder-gray-300",

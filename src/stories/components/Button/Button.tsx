@@ -19,11 +19,10 @@ type ButtonProps = ComponentProps<"button"> & OwnButtonProps;
 
 const variantsCls = {
   primary:
-    "bg-primary-500 hover:bg-primary-600 active:bg-primary-700 text-white ring-primary-500 hover:ring-primary-600 focus:ring-primary-600",
-  secondary:
-    "bg-gray-100 hover:bg-gray-200 active:bg-gray-300 text-gray-900 ring-gray-200 hover:ring-gray-300 focus:ring-gray-400",
+    "bg-primary-500 hover:bg-primary-600 active:bg-primary-700 text-white ring-1 ring-primary-500 hover:ring-primary-600 focus:ring-primary-600",
+  secondary: "bg-gray-100 hover:bg-gray-200 active:bg-gray-300 text-gray-900",
   outline:
-    "bg-transparent text-gray-700 hover:text-gray-900 ring-gray-200 hover:ring-gray-300 focus:ring-gray-500",
+    "bg-transparent text-gray-700 hover:text-gray-900 ring-1 ring-gray-200 hover:ring-gray-300 focus:ring-gray-500",
 };
 
 const sizeCls = {
@@ -34,7 +33,7 @@ const sizeCls = {
 
 const baseClasses = [
   "inline-flex items-center justify-center gap-2",
-  "font-medium rounded-lg ring-1",
+  "font-medium rounded-lg",
   "transition-all duration-300 ease-in-out",
   "disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none",
   "active:scale-[0.98]",

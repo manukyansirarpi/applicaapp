@@ -45,9 +45,9 @@ export default function HomePage() {
             one click. Designed with best-in-class UX to keep you focused.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 reveal-on-scroll animate-fade-in-up duration-700 ease-in-out">
-            <Button icon={true}>
-              <Link href="/profile">Build your profile</Link>
-            </Button>
+            <Link href="/profile">
+              <Button icon={true}>Build your Profile</Button>
+            </Link>
           </div>
         </div>
       </section>

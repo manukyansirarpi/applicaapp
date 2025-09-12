@@ -45,7 +45,10 @@ export const EditableTextArea = ({
         contentEditable={edit}
         onClick={() => setEdit(true)}
         onKeyDown={handleKeyDown}
-        className={clsx(className, "focus:outline-0 w-full text-base")}
+        className={clsx(
+          className,
+          "focus:outline-0 w-full text-base leading-6"
+        )}
         {...props}
       >
         {value}
