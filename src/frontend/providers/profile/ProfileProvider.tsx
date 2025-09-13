@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
-import { ProfileType } from "../types/ProfileTypes";
+import { ProfileType } from "../../types/ProfileTypes";
 
 export type ProfileContextType = {
   profile: ProfileType;
@@ -8,15 +8,15 @@ export type ProfileContextType = {
 
 export const initialState = {
   photo: "",
-  firstName: "Sirarpi",
-  lastName: "Manukyan",
-  job: "Senior Software Engineer",
-  email: "manukyansirarpi@gmail.com",
-  phone: "_374 95 448174 ",
-  location: "Yerevan, Armenia",
-  linkedin: "https://www.linkedin.com/in/sirarpi-manukyan/",
-  website: "https://www.applicaapp.com/",
-  github: "https://github.com/manukyansirarpi",
+  firstName: "",
+  lastName: "",
+  job: "",
+  email: "",
+  phone: "",
+  location: "",
+  linkedin: "",
+  website: "",
+  github: "",
 };
 
 export const ProfileContext = createContext<ProfileContextType | undefined>(

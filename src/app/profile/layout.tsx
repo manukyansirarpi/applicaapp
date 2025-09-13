@@ -1,8 +1,8 @@
 "use client";
 import ProfileBreadcrumb from "@/frontend/components/Breadcrumb/Breadcrumb";
-import Preview from "@/frontend/components/Resume/Preview";
+import Preview from "@/frontend/components/Resume/PreviewButton";
 import Resume from "@/frontend/components/Resume/Resume";
-import ProfileProvider from "@/frontend/context/ProfileProvider";
+import ProfileProvider from "@/frontend/providers/profile/ProfileProvider";
 
 export default function ProfileLayout({
   children,

@@ -1,4 +1,4 @@
-import Heading from "../Resume/Heading";
+import Heading from "./Heading";
 
 export default function ExperiencePreview() {
   return (

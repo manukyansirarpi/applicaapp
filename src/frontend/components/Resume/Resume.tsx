@@ -1,8 +1,8 @@
-import BioPreview from "../Bio/BioPreview";
-import ExperiencePreview from "../Experience/ExperiencePreview";
-import EducationPreview from "../Education/EducationPreview";
+import BioPreview from "./BioPreview";
+import ExperiencePreview from "./ExperiencePreview";
+import EducationPreview from "./EducationPreview";
 import SkillsPreview from "../Skills/SkillsPreview";
-import ProfilePreview from "../Profile/ProfilePreview";
+import ProfilePreview from "./ProfilePreview";
 
 export default function Resume() {
   return (
