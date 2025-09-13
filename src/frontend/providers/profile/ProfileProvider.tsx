@@ -19,9 +19,7 @@ export const initialState = {
   github: "",
 };
 
-export const ProfileContext = createContext<ProfileContextType | undefined>(
-  undefined
-);
+const ProfileContext = createContext<ProfileContextType | undefined>(undefined);
 
 export default function ProfileProvider({ children }: { children: ReactNode }) {
   const [profile, setProfile] = useState<ProfileType>(initialState);

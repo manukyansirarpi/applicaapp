@@ -2,8 +2,10 @@
 import { TextArea } from "@/stories/components/TextArea/TextArea";
 import HeadingGroup from "../HeadingGroup/HeadingGroup";
 import { Button } from "@/stories/components/Button/Button";
+import { useBio } from "@/frontend/providers/bio/BioProvider";
 
 export default function Bio() {
+  const { bio, setBio } = useBio();
   return (
     <div className="space-y-6">
       <HeadingGroup
@@ -12,11 +14,13 @@ export default function Bio() {
       />
       <form className="space-y-6">
         <TextArea
-          id="Bio"
+          id="bio"
           maxLength={500}
           placeholder="e.g., Experienced frontend developer with 5+ years building responsive web applications using React, TypeScript, and modern CSS. Passionate about creating intuitive user experiences and clean, maintainable code. Seeking opportunities to lead development teams and contribute to innovative projects."
           helperText="Maximum 500 characters"
           rows={4}
+          value={bio}
+          onChange={(e) => setBio(e.target.value)}
         />
         <div className="col-span-full flex justify-between">
           <Button variant="secondary" className="w-30">
