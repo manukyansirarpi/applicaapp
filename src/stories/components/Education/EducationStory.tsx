@@ -28,15 +28,17 @@ export const EducationStory = ({
   return (
     <div
       className={clsx(
-        "group w-full p-6",
-        "flex items-start justify-between gap-2",
-        "rounded-sm shadow-xs",
+        "group w-full p-6 relative",
+        "flex items-start justify-between gap-6",
+        "rounded-lg shadow-sm",
+        "bg-white ring-1 ring-gray-200",
         "transition-all duration-300 ease-in-out",
-        "hover:-translate-y-0.5 outline-0 hover:outline-1 outline-gray-50 hover:shadow-sm",
+        "hover:-translate-y-0.5 hover:shadow-md hover:ring-gray-300",
+        "focus-within:ring-2 focus-within:ring-primary-300",
         className
       )}
     >
-      <form className="flex-1">
+      <form className="flex-1 space-y-4">
         <Input
           id="title"
           name="title"
@@ -75,7 +77,7 @@ export const EducationStory = ({
           id="date"
           size="sm"
           variant="ghost"
-          placeholder="Add organization.."
+          placeholder="Add date.."
           value={education.date}
           onChange={(e) => {
             seteducation((prev) => {
@@ -88,7 +90,7 @@ export const EducationStory = ({
           }}
         />
       </form>
-      <div className="opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none group-hover:pointer-events-auto">
+      <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none group-hover:pointer-events-auto">
         <IconButton variant="delete" onClick={() => remove(id)} />
       </div>
     </div>

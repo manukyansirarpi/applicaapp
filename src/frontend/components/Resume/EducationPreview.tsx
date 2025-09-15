@@ -5,7 +5,7 @@ import clsx from "clsx";
 
 const placeholderData: EducationType = {
   id: "id",
-  title: "Add your ederience ..",
+  title: "Add your education ..",
   university: "Add university .. ",
   date: "Add date .. ",
 };
@@ -13,10 +13,13 @@ const placeholderData: EducationType = {
 export default function EducationPreview() {
   const { educationData } = useEducation();
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <Heading title="Education" />
       {educationData.map((ed) => (
-        <div className="space-y-2" key={ed.id}>
+        <div
+          className="space-y-1.5 pb-4 border-b border-gray-100 last:border-none"
+          key={ed.id}
+        >
           <Heading
             variant="entry"
             title={ed.title ? ed.title : placeholderData.title}
@@ -29,12 +32,11 @@ export default function EducationPreview() {
           />
           <p
             className={clsx(
-              !ed.university && "text-gray-200",
-              ed.university && "text-gray-600",
-              "font-medium text-sm"
+              "text-base leading-relaxed text-gray-700",
+              !ed.university && "text-gray-300 italic"
             )}
           >
-            {ed.university}
+            {ed.university || placeholderData.university}
           </p>
         </div>
       ))}

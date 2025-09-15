@@ -14,11 +14,14 @@ export default function ExperiencePreview() {
   const { experiencedata } = useExperience();
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5 md:space-y-6">
       <Heading title="Professional Experience" variant="section" />
       {experiencedata.map((exp) => {
         return (
-          <div className="space-y-2" key={exp.id}>
+          <div
+            className="space-y-1.5 md:space-y-2 pb-4 md:pb-5 border-b border-gray-100 last:border-none last:pb-0"
+            key={exp.id}
+          >
             <Heading
               variant="entry"
               title={exp.title ? exp.title : placeholderData.title}
@@ -38,7 +41,12 @@ export default function ExperiencePreview() {
               }
               placeholder={!exp.organization}
             />
-            <div className={clsx(!exp.description && "text-gray-200")}>
+            <div
+              className={clsx(
+                "text-sm md:text-base leading-relaxed text-gray-700",
+                !exp.description && "text-gray-300 italic"
+              )}
+            >
               {exp.description ? exp.description : placeholderData.description}
             </div>
           </div>

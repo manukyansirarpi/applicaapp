@@ -36,7 +36,7 @@ export default function Education() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <HeadingGroup
         title="Education"
         subtitle="Review your education history"
@@ -53,19 +53,18 @@ export default function Education() {
             remove={deleteEducation}
           />
         ))}
-        <Button variant="ghost" onClick={() => addEducation()}>
-          Add experience
+      </div>
+      <Button variant="ghost" onClick={() => addEducation()}>
+        Add education
+      </Button>
+      <div className="col-span-full flex items-center justify-between">
+        <Button variant="secondary" className="w-30">
+          Back
         </Button>
 
-        <div className="col-span-full flex justify-between">
-          <Button variant="secondary" className="w-30">
-            Back
-          </Button>
-
-          <Button icon={true} className="w-30">
-            Next Steps
-          </Button>
-        </div>
+        <Button icon={true} className="w-30">
+          Next Steps
+        </Button>
       </div>
     </div>
   );

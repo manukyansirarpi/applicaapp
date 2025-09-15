@@ -37,7 +37,7 @@ export default function Experience() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <HeadingGroup
         title="Experience"
         subtitle="Review your experience history"
@@ -55,19 +55,19 @@ export default function Experience() {
             remove={deleteExperience}
           />
         ))}
+      </div>
 
-        <Button variant="ghost" onClick={() => addExperience()}>
-          Add experience
+      <Button variant="ghost" onClick={() => addExperience()}>
+        Add experience
+      </Button>
+      <div className="col-span-full flex items-center justify-between">
+        <Button variant="secondary" className="w-30">
+          Back
         </Button>
-        <div className="col-span-full flex justify-between">
-          <Button variant="secondary" className="w-30">
-            Back
-          </Button>
 
-          <Button icon={true} className="w-30">
-            Next Steps
-          </Button>
-        </div>
+        <Button icon={true} className="w-30">
+          Next Steps
+        </Button>
       </div>
     </div>
   );
