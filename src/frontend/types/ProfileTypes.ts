@@ -18,3 +18,10 @@ export type ExperienceType = {
   description: string;
   date: string;
 };
+
+export type EducationType = {
+  id: string;
+  title: string;
+  university: string;
+  date: string;
+};

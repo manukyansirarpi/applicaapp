@@ -1,26 +1,61 @@
 "use client";
+import { v4 as uuidv4 } from "uuid";
 import { EducationStory } from "@/stories/components/Education/EducationStory";
 import HeadingGroup from "../HeadingGroup/HeadingGroup";
 import { Button } from "@/stories/components/Button/Button";
+import {
+  EducationActionTypes,
+  useEducation,
+} from "@/frontend/providers/EducationProvider";
+import { EducationType } from "@/frontend/types/ProfileTypes";
 
 export default function Education() {
+  const { educationData, dispatch } = useEducation();
+
+  const updateEducation = (education: EducationType) => {
+    dispatch({
+      type: EducationActionTypes.Update,
+      education,
+    });
+  };
+
+  const addEducation = () => {
+    dispatch({
+      type: EducationActionTypes.Add,
+      education: {
+        id: uuidv4(),
+        title: "",
+        university: "",
+        date: "",
+      },
+    });
+  };
+
+  const deleteEducation = (id: string) => {
+    dispatch({ type: EducationActionTypes.Remove, id: id });
+  };
+
   return (
     <div className="space-y-6">
       <HeadingGroup
         title="Education"
         subtitle="Review your education history"
       />
-      <form className="space-y-6">
-        <EducationStory
-          title="Master of Computer science"
-          university="Yerevan State University"
-          date="12.05.2009-01.09-2011"
-        />
-        <EducationStory
-          title="Bachelor of Computer science"
-          university="Yerevan State University"
-          date="12.05.2005-01.09-2009"
-        />
+      <div className="space-y-6">
+        {educationData.map((ed) => (
+          <EducationStory
+            id={ed.id}
+            key={ed.id}
+            title={ed.title}
+            university={ed.university}
+            date={ed.date}
+            update={updateEducation}
+            remove={deleteEducation}
+          />
+        ))}
+        <Button variant="ghost" onClick={() => addEducation()}>
+          Add experience
+        </Button>
 
         <div className="col-span-full flex justify-between">
           <Button variant="secondary" className="w-30">
@@ -31,7 +66,7 @@ export default function Education() {
             Next Steps
           </Button>
         </div>
-      </form>
+      </div>
     </div>
   );
 }
