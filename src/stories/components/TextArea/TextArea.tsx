@@ -16,7 +16,7 @@ type OwnTextAreaProps = {
 type TextAreaProps = OwnTextAreaProps & ComponentProps<"textarea">;
 
 const globalCls =
-  "text-gray-900 w-full text-base leading-6 placeholder-gray-300 overflow-hidden resize-none";
+  "text-gray-900 w-full text-base placeholder-gray-300 overflow-hidden resize-none";
 
 const normalTextAreaCls = [
   "px-3 py-2.5 rounded-sm transition-all duration-300 ease-in-out",

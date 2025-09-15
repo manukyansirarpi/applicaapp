@@ -1,45 +1,45 @@
 import { useExperience } from "@/frontend/providers/ExperienceProvider";
 import Heading from "./Heading";
 import clsx from "clsx";
+import { ExperienceType } from "@/frontend/types/ProfileTypes";
 
-const placeholderData = [
-  {
-    id: "id",
-    title: "Add your experience ..",
-    organization: "Add organization .. ",
-    description: "Add description .. ",
-    date: "Add date .. ",
-  },
-];
-
+const placeholderData: ExperienceType = {
+  id: "id",
+  title: "Add your experience ..",
+  organization: "Add organization .. ",
+  description: "Add description .. ",
+  date: "Add date .. ",
+};
 export default function ExperiencePreview() {
   const { experiencedata } = useExperience();
-  const placeholder = experiencedata.length == 0;
-  const experience =
-    experiencedata.length > 0 ? experiencedata : placeholderData;
+
   return (
     <div className="space-y-4">
       <Heading title="Professional Experience" variant="section" />
-      {experience.map((exp) => {
+      {experiencedata.map((exp) => {
         return (
           <div className="space-y-2" key={exp.id}>
             <Heading
               variant="entry"
-              title={exp.title}
-              placeholder={placeholder}
+              title={exp.title ? exp.title : placeholderData.title}
+              placeholder={!exp.title}
             />
             <Heading
               variant="date"
-              title={exp.date}
-              placeholder={placeholder}
+              title={exp.date ? exp.date : placeholderData.date}
+              placeholder={!exp.date}
             />
             <Heading
               variant="company"
-              title={exp.organization}
-              placeholder={placeholder}
+              title={
+                exp.organization
+                  ? exp.organization
+                  : placeholderData.organization
+              }
+              placeholder={!exp.organization}
             />
-            <div className={clsx(placeholder && "text-gray-200")}>
-              {exp.description}
+            <div className={clsx(!exp.description && "text-gray-200")}>
+              {exp.description ? exp.description : placeholderData.description}
             </div>
           </div>
         );
