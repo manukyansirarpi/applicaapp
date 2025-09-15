@@ -1,25 +1,34 @@
 import clsx from "clsx";
-import { ComponentProps } from "react";
+import { ComponentProps, useState } from "react";
 import { IconButton } from "../iconButton/IconButton";
-import { EditableInput } from "../EditableInput/EditableInput";
-import { EditableTextArea } from "../EditableTextArea/EditableTextArea";
+import { Input } from "../Input/Input";
+import { TextArea } from "../TextArea/TextArea";
+import { ExperienceType } from "@/frontend/types/ProfileTypes";
 
-type OwnExperienceProps = {
-  title: string;
-  organization: string;
-  description: string;
-  date: string;
+type OwnExperienceProps = ExperienceType & {
+  update: (experience: ExperienceType) => void;
+  remove: (id: string) => void;
 };
 
 type ExperienceProps = ComponentProps<"div"> & OwnExperienceProps;
 
 export const ExperienceStory = ({
+  id,
   title,
   organization,
   description,
   date,
   className,
+  update,
+  remove,
 }: ExperienceProps) => {
+  const [experience, setExperience] = useState<ExperienceType>({
+    id,
+    title,
+    organization,
+    description,
+    date,
+  });
   return (
     <div
       className={clsx(
@@ -31,19 +40,76 @@ export const ExperienceStory = ({
         className
       )}
     >
-      <div className="flex-1">
-        <EditableInput id="experience-title" size="lg" value={title} />
-        <EditableInput
+      <form className="flex-1">
+        <Input
+          id="title"
+          name="title"
+          size="lg"
+          variant="ghost"
+          placeholder="Add title.."
+          value={experience.title}
+          onChange={(e) => {
+            setExperience((prev) => {
+              return {
+                ...prev,
+                title: e.target.value,
+              };
+            });
+            update(experience);
+          }}
+        />
+        <Input
           id="experience-organization"
+          name="experience-organization"
           size="md"
-          value={organization}
+          variant="ghost"
+          placeholder="Add organization.."
+          value={experience.organization}
+          onChange={(e) => {
+            setExperience((prev) => {
+              return {
+                ...prev,
+                organization: e.target.value,
+              };
+            });
+            update(experience);
+          }}
           className="text-primary-500"
         />
-        <EditableTextArea id="experience-description" value={description} />
-        <EditableInput id="experience-date" size="sm" value={date} />
-      </div>
+        <TextArea
+          id="experience-description"
+          variant="ghost"
+          placeholder="Add description.."
+          value={experience.description}
+          onChange={(e) => {
+            setExperience((prev) => {
+              return {
+                ...prev,
+                description: e.target.value,
+              };
+            });
+            update(experience);
+          }}
+        />
+        <Input
+          id="experience-date"
+          size="sm"
+          variant="ghost"
+          placeholder="Add date.."
+          value={experience.date}
+          onChange={(e) => {
+            setExperience((prev) => {
+              return {
+                ...prev,
+                date: e.target.value,
+              };
+            });
+            update(experience);
+          }}
+        />
+      </form>
       <div className="opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none group-hover:pointer-events-auto">
-        <IconButton variant="delete" />
+        <IconButton variant="delete" onClick={() => remove(id)} />
       </div>
     </div>
   );

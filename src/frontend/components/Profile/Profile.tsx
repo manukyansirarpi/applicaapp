@@ -5,7 +5,7 @@ import Avatar from "./Avatar";
 import { Briefcase, Globe, Mail, MapPin, Phone, User } from "lucide-react";
 import { Button } from "@/stories/components/Button/Button";
 
-import { useProfile } from "@/frontend/providers/profile/ProfileProvider";
+import { useProfile } from "@/frontend/providers/ProfileProvider";
 
 export default function Profile() {
   const { profile, setProfile } = useProfile();

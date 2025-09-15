@@ -1,7 +1,7 @@
 import clsx from "clsx";
 import { ComponentProps } from "react";
 import { IconButton } from "../iconButton/IconButton";
-import { EditableInput } from "../EditableInput/EditableInput";
+import { Input } from "../Input/Input";
 
 type OwnEducationProps = {
   title: string;
@@ -30,14 +30,15 @@ export const EducationStory = ({
       )}
     >
       <div className="flex-1">
-        <EditableInput id="experience-title" size="lg" value={title} />
-        <EditableInput
+        <Input id="experience-title" size="lg" value={title} variant="ghost" />
+        <Input
           id="experience-organization"
           size="md"
           value={university}
+          variant="ghost"
           className="text-primary-500"
         />
-        <EditableInput id="experience-date" size="sm" value={date} />
+        <Input id="experience-date" size="sm" value={date} variant="ghost" />
       </div>
       <div className="opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none group-hover:pointer-events-auto">
         <IconButton variant="delete" />

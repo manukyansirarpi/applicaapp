@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { useProfile } from "@/frontend/providers/profile/ProfileProvider";
+import { useProfile } from "@/frontend/providers/ProfileProvider";
 import { EmailIcon, LocationIcon, PhoneIcon, GlobeIcon } from "../../Icons";
 
 interface ContactItemProps {

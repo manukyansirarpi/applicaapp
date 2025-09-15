@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { ComponentProps } from "react";
+import { ComponentProps, useRef } from "react";
 
 type OwnTextAreaProps = {
   id: string;
@@ -8,24 +8,29 @@ type OwnTextAreaProps = {
   placeholder?: string;
   maxlength?: number;
   error?: string;
+  variant?: "ghost" | "normal";
   disabled?: boolean;
   className?: string;
 };
 
 type TextAreaProps = OwnTextAreaProps & ComponentProps<"textarea">;
 
-const textAreaCls = [
-  "w-full rounded-sm transition-all duration-300 ease-in-out",
-  "px-3 py-2.5 text-base leading-6",
+const globalCls =
+  "text-gray-900 w-full text-base leading-6 placeholder-gray-300 overflow-hidden resize-none";
+
+const normalTextAreaCls = [
+  "px-3 py-2.5 rounded-sm transition-all duration-300 ease-in-out",
   "bg-transparent",
-  "text-gray-900",
-  "placeholder-gray-300",
   "ring-1 ring-gray-200",
   "focus:ring-gray-400",
   "focus:outline-none",
   "disabled:opacity-50 disabled:cursor-not-allowed",
   "disabled:bg-gray-100",
   "overflow-hidden resize-none",
+];
+
+const ghostTextAreaCls = [
+  "focus-within:bg-card-background focus:outline-0 p-2",
 ];
 
 export const TextArea = ({
@@ -39,13 +44,18 @@ export const TextArea = ({
   maxlength,
   required,
   value,
+  variant = "normal",
   ...props
 }: TextAreaProps) => {
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
   const errorCls = error && ["ring-danger-400", "focus:ring-red-500"];
 
-  const handleInput = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-    e.target.style.height = "auto";
-    e.target.style.height = `${e.target.scrollHeight}px`;
+  const handleInput = () => {
+    const el = textareaRef.current;
+    if (el) {
+      el.style.height = "auto";
+      el.style.height = el.scrollHeight + "px";
+    }
   };
 
   return (
@@ -60,9 +70,16 @@ export const TextArea = ({
       </label>
       <textarea
         id={id}
+        ref={textareaRef}
         disabled={disabled}
         placeholder={placeholder}
-        className={clsx(className, textAreaCls, errorCls)}
+        className={clsx(
+          className,
+          globalCls,
+          variant == "normal" && normalTextAreaCls,
+          variant == "ghost" && ghostTextAreaCls,
+          errorCls
+        )}
         defaultValue={value}
         maxLength={maxlength}
         aria-invalid={!!error}
@@ -72,7 +89,7 @@ export const TextArea = ({
             .filter(Boolean)
             .join(" ") || undefined
         }
-        onChange={(e) => handleInput(e)}
+        onInput={() => handleInput()}
         {...props}
       />
       {helperText && !error && (

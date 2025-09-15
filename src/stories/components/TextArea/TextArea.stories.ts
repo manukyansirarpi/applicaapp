@@ -18,3 +18,10 @@ export const Default = {
     helperText: "We'll never share your email with anyone else.",
   },
 };
+
+export const Ghost: Story = {
+  args: {
+    id: "default",
+    variant: "ghost",
+  },
+};

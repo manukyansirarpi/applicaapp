@@ -104,3 +104,10 @@ export const Required: Story = {
     required: true,
   },
 };
+
+export const Ghost: Story = {
+  args: {
+    id: "default",
+    variant: "ghost",
+  },
+};

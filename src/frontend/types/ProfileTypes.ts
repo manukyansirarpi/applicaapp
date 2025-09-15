@@ -10,3 +10,11 @@ export type ProfileType = {
   website: string;
   github: string;
 };
+
+export type ExperienceType = {
+  id: string;
+  title: string;
+  organization: string;
+  description: string;
+  date: string;
+};

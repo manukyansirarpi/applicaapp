@@ -2,7 +2,7 @@
 import { TextArea } from "@/stories/components/TextArea/TextArea";
 import HeadingGroup from "../HeadingGroup/HeadingGroup";
 import { Button } from "@/stories/components/Button/Button";
-import { useBio } from "@/frontend/providers/bio/BioProvider";
+import { useBio } from "@/frontend/providers/BioProvider";
 
 export default function Bio() {
   const { bio, setBio } = useBio();

@@ -4,31 +4,39 @@ import { ComponentProps, useState } from "react";
 
 type OwnInputProps = {
   id: string;
-  label: string;
+  label?: string;
   helperText?: string;
   placeholder?: string;
   error?: string;
   disabled?: boolean;
   className?: string;
+  size?: "sm" | "md" | "lg";
+  variant?: "ghost" | "normal";
   outerCls?: string;
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
 };
 
-type InputProps = ComponentProps<"input"> & OwnInputProps;
+type InputProps = Omit<ComponentProps<"input">, "size"> & OwnInputProps;
 
-const inputCls = [
-  "w-full rounded-sm transition-all duration-300 ease-in-out",
-  "px-3 py-2.5 text-sm",
-  "bg-transparent",
-  "text-gray-900",
-  "placeholder-gray-300",
+const globalCls = "bg-transparent text-gray-900 w-full placeholder-gray-300";
+
+const normalInputCls = [
+  "px-3 py-2.5 rounded-sm transition-all duration-300 ease-in-out",
   "ring-1 ring-gray-200",
   "focus:ring-gray-400",
   "focus:outline-none",
   "disabled:opacity-50 disabled:cursor-not-allowed",
   "disabled:bg-gray-100",
 ];
+
+const ghostInputCls = ["p-1.5 focus-within:bg-card-background focus:outline-0"];
+
+const fontSizes = {
+  sm: "text-sm text-gray-500",
+  md: "text-base text-gray-700",
+  lg: "text-lg text-gray-900",
+};
 
 export const Input = ({
   id,
@@ -43,7 +51,9 @@ export const Input = ({
   rightIcon,
   type,
   required,
-
+  size = "sm",
+  variant = "normal",
+  value,
   ...props
 }: InputProps) => {
   const [showPassword, setShowPassword] = useState(false);
@@ -58,14 +68,16 @@ export const Input = ({
 
   return (
     <div className={clsx("space-y-2 w-full text-gray-400", outerCls)}>
-      <label className="block text-sm text-gray-700" htmlFor={id}>
-        {label}
-        {required && (
-          <span className="ml-1" aria-hidden="true">
-            *
-          </span>
-        )}
-      </label>
+      {label && (
+        <label className="block text-sm text-gray-700" htmlFor={id}>
+          {label}
+          {required && (
+            <span className="ml-1" aria-hidden="true">
+              *
+            </span>
+          )}
+        </label>
+      )}
       <div className="relative">
         {leftIcon && (
           <div className="absolute left-3 top-1/2 -translate-y-1/2">
@@ -77,9 +89,13 @@ export const Input = ({
           disabled={disabled}
           placeholder={placeholder}
           type={inputType}
+          defaultValue={value}
           className={clsx(
             className,
-            inputCls,
+            fontSizes[size],
+            globalCls,
+            variant == "ghost" && ghostInputCls,
+            variant == "normal" && normalInputCls,
             errorCls,
             iconSpacing.left,
             iconSpacing.right

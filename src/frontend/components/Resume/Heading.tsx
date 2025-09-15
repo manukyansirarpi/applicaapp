@@ -17,7 +17,8 @@ export default function Heading({
         <h2
           className={clsx(
             placeholder && "text-gray-200",
-            "text-lg font-semibold text-primary-700 border-b border-gray-200 pb-4"
+            !placeholder && "text-primary-700",
+            "text-lg font-semibold border-b border-gray-200 pb-4"
           )}
         >
           {title}
@@ -27,7 +28,8 @@ export default function Heading({
         <h3
           className={clsx(
             placeholder && "text-gray-200",
-            "text-base font-semibold text-gray-800"
+            !placeholder && "text-gray-800",
+            "text-base font-semibold"
           )}
         >
           {title}
@@ -37,7 +39,8 @@ export default function Heading({
         <div
           className={clsx(
             placeholder && "text-gray-200",
-            "text-primary-600 font-medium text-base"
+            !placeholder && "text-primary-600",
+            "font-medium text-base"
           )}
         >
           {title}

@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
-import { ProfileType } from "../../types/ProfileTypes";
+import { ProfileType } from "../types/ProfileTypes";
 
 export type ProfileContextType = {
   profile: ProfileType;

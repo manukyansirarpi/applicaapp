@@ -1,4 +1,4 @@
-import { useBio } from "@/frontend/providers/bio/BioProvider";
+import { useBio } from "@/frontend/providers/BioProvider";
 import Heading from "./Heading";
 import clsx from "clsx";
 

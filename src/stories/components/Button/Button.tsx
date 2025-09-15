@@ -2,7 +2,7 @@ import clsx from "clsx";
 import { ArrowRight, ChevronRight, Loader2 } from "lucide-react";
 import { ComponentProps } from "react";
 
-type ButtonVariant = "primary" | "secondary" | "outline";
+type ButtonVariant = "primary" | "secondary" | "outline" | "ghost";
 type ButtonSize = "sm" | "md" | "lg";
 
 type OwnButtonProps = {
@@ -23,12 +23,8 @@ const variantsCls = {
   secondary: "bg-gray-100 hover:bg-gray-200 active:bg-gray-300 text-gray-900",
   outline:
     "bg-transparent text-gray-700 hover:text-gray-900 ring-1 ring-gray-200 hover:ring-gray-300 focus:ring-gray-500",
-};
-
-const sizeCls = {
-  sm: "h-8 px-3 text-sm",
-  md: "h-10 px-4 text-sm",
-  lg: "h-12 px-6 text-base",
+  ghost:
+    "text-primary-500 hover:text-primary-600 active:text-primary-700 hover:underline",
 };
 
 const baseClasses = [
@@ -38,7 +34,6 @@ const baseClasses = [
   "disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none",
   "active:scale-[0.98]",
   "group",
-  // Ensure no default outline or ring shows when consumers pass ring-0
   "focus:outline-none focus-visible:outline-none focus:ring-0 ring-offset-0",
 ];
 
@@ -53,6 +48,21 @@ export const Button = ({
   children,
   ...props
 }: ButtonProps) => {
+  const sizeCls = {
+    sm: clsx(
+      variant !== "ghost" && "h-8 px-3 text-sm",
+      variant == "ghost" && "h-8 text-sm"
+    ),
+    md: clsx(
+      variant !== "ghost" && "h-10 px-4 text-sm",
+      variant == "ghost" && "h-10 text-sm"
+    ),
+    lg: clsx(
+      variant !== "ghost" && "h-12 px-6 text-base",
+      variant == "ghost" && "h-12 text-base"
+    ),
+  };
+
   const classes = clsx(
     baseClasses,
     variantsCls[variant],
