@@ -27,7 +27,7 @@ const normalTextAreaCls = [
   "shadow-xs",
   "min-h-24 md:min-h-28",
   "disabled:opacity-50 disabled:cursor-not-allowed",
-  "disabled:bg-gray-100 dark:disabled:bg-slate-800",
+  "disabled:bg-gray-100",
   "overflow-hidden resize-none",
 ];
 
@@ -97,10 +97,7 @@ export const TextArea = ({
         {...props}
       />
       {helperText && !error && (
-        <p
-          id={`${id}-helper`}
-          className="text-sm text-gray-500 dark:text-slate-400"
-        >
+        <p id={`${id}-helper`} className="text-sm text-gray-500">
           {helperText}
         </p>
       )}

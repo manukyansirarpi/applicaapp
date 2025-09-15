@@ -40,7 +40,7 @@ export default function HomePage() {
           <h1 className="mt-6 text-4xl md:text-6xl font-semibold tracking-tight reveal-on-scroll animate-fade-in-up duration-700 ease-in-out">
             All-in-one assistant for your job search
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-body text-gray-700 dark:text-gray-300 reveal-on-scroll animate-fade-in-up duration-700 ease-in-out">
+          <p className="mx-auto mt-4 max-w-2xl text-body text-gray-700  reveal-on-scroll animate-fade-in-up duration-700 ease-in-out">
             Build a standout profile, generate tailored resumes, and apply in
             one click. Designed with best-in-class UX to keep you focused.
           </p>
