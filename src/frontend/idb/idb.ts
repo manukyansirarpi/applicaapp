@@ -22,6 +22,9 @@ export async function initDB() {
       if (!db.objectStoreNames.contains("education")) {
         db.createObjectStore("education", { keyPath: "id" });
       }
+      if (!db.objectStoreNames.contains("bio")) {
+        db.createObjectStore("bio");
+      }
     },
   });
 }
@@ -29,12 +32,12 @@ export async function initDB() {
 // ---------- PROFILE ----------
 export async function saveProfile(profile: ProfileType) {
   const db = await initDB();
-  await db.put("profile", profile, "current");
+  await db.put("profile", profile, "profile");
 }
 
 export async function getProfile(): Promise<ProfileType | null> {
   const db = await initDB();
-  return (await db.get("profile", "current")) ?? null;
+  return (await db.get("profile", "profile")) ?? null;
 }
 
 // ---------- EXPERIENCE ----------
@@ -61,4 +64,15 @@ export async function saveEducations(educations: EducationType[]) {
 export async function getEducations(): Promise<EducationType[]> {
   const db = await initDB();
   return (await db.getAll("education")) ?? [];
+}
+
+// ---------- BIO ----------
+export async function saveBio(bio: string) {
+  const db = await initDB();
+  await db.put("bio", bio, "bio");
+}
+
+export async function getBio(): Promise<string | null> {
+  const db = await initDB();
+  return (await db.get("bio", "bio")) ?? null;
 }

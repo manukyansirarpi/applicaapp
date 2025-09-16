@@ -10,7 +10,7 @@ import {
 import { EducationType } from "@/frontend/types/ProfileTypes";
 
 export default function Education() {
-  const { educationData, dispatch } = useEducation();
+  const { educations, dispatch } = useEducation();
 
   const updateEducation = (education: EducationType) => {
     dispatch({
@@ -42,7 +42,7 @@ export default function Education() {
         subtitle="Review your education history"
       />
       <div className="space-y-6">
-        {educationData.map((ed) => (
+        {educations.map((ed) => (
           <EducationStory
             id={ed.id}
             key={ed.id}

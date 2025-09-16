@@ -11,11 +11,11 @@ const placeholderData: EducationType = {
 };
 
 export default function EducationPreview() {
-  const { educationData } = useEducation();
+  const { educations } = useEducation();
   return (
     <div className="space-y-5">
       <Heading title="Education" />
-      {educationData.map((ed) => (
+      {educations.map((ed) => (
         <div
           className="space-y-1.5 pb-4 border-b border-gray-100 last:border-none"
           key={ed.id}

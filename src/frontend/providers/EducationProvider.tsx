@@ -3,12 +3,15 @@ import {
   createContext,
   ReactNode,
   useContext,
+  useEffect,
   useReducer,
+  useRef,
 } from "react";
 import { EducationType } from "../types/ProfileTypes";
+import { getEducations, saveEducations } from "../idb/idb";
 
 export type EducationContextType = {
-  educationData: EducationType[];
+  educations: EducationType[];
   dispatch: ActionDispatch<[action: EducationAction]>;
 };
 
@@ -57,9 +60,37 @@ export default function EducationProvider({
 }: {
   children: ReactNode;
 }) {
-  const [educationData, dispatch] = useReducer(educationReducer, []);
+  const [educations, dispatch] = useReducer(educationReducer, []);
+  const loadedRef = useRef(false);
+
+  useEffect(() => {
+    if (loadedRef.current) return;
+    loadedRef.current = true;
+
+    const getData = async () => {
+      const educationsData = await getEducations();
+
+      if (educationsData.length > 0) {
+        educationsData.forEach((education) =>
+          dispatch({
+            type: EducationActionTypes.Add,
+            education: education,
+          })
+        );
+      }
+    };
+
+    getData();
+  }, []);
+
+  useEffect(() => {
+    if (educations.length >= 0) {
+      saveEducations(educations);
+    }
+  }, [educations]);
+
   return (
-    <EducationContext.Provider value={{ educationData, dispatch }}>
+    <EducationContext.Provider value={{ educations, dispatch }}>
       {children}
     </EducationContext.Provider>
   );
