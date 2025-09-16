@@ -1,5 +1,12 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
 import { ProfileType } from "../types/ProfileTypes";
+import { getProfile, saveProfile } from "../idb/idb";
 
 export type ProfileContextType = {
   profile: ProfileType;
@@ -23,6 +30,22 @@ const ProfileContext = createContext<ProfileContextType | undefined>(undefined);
 
 export default function ProfileProvider({ children }: { children: ReactNode }) {
   const [profile, setProfile] = useState<ProfileType>(initialState);
+
+  useEffect(() => {
+    const getData = async () => {
+      const profileData = await getProfile();
+      if (profileData) setProfile(profileData);
+    };
+
+    getData();
+  }, []);
+
+  useEffect(() => {
+    if (profile !== initialState) {
+      saveProfile(profile);
+    }
+  }, [profile]);
+
   return (
     <ProfileContext.Provider value={{ profile, setProfile }}>
       {children}

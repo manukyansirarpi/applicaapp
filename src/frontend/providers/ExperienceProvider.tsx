@@ -3,13 +3,16 @@ import {
   createContext,
   ReactNode,
   useContext,
+  useEffect,
   useReducer,
+  useRef,
 } from "react";
 import { ExperienceType } from "../types/ProfileTypes";
+import { getExperiences, saveExperiences } from "../idb/idb";
 
 type experienceContextType =
   | {
-      experiencedata: ExperienceType[];
+      experiences: ExperienceType[];
       dispatch: ActionDispatch<[action: ExperienceAction]>;
     }
   | undefined;
@@ -60,9 +63,37 @@ export default function ExperienceProvider({
 }: {
   children: ReactNode;
 }) {
-  const [experiencedata, dispatch] = useReducer(experienceReducer, []);
+  const [experiences, dispatch] = useReducer(experienceReducer, []);
+  const loadedRef = useRef(false);
+
+  useEffect(() => {
+    if (loadedRef.current) return;
+    loadedRef.current = true;
+
+    const getData = async () => {
+      const experiencesData = await getExperiences();
+
+      if (experiencesData.length > 0) {
+        experiencesData.forEach((experience) =>
+          dispatch({
+            type: ExperienceActionTypes.Add,
+            experience: experience,
+          })
+        );
+      }
+    };
+
+    getData();
+  }, []);
+
+  useEffect(() => {
+    if (experiences.length >= 0) {
+      saveExperiences(experiences);
+    }
+  }, [experiences]);
+
   return (
-    <ExperienceContext.Provider value={{ experiencedata, dispatch }}>
+    <ExperienceContext.Provider value={{ experiences, dispatch }}>
       {children}
     </ExperienceContext.Provider>
   );

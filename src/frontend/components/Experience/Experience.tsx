@@ -10,7 +10,7 @@ import {
 import { ExperienceType } from "@/frontend/types/ProfileTypes";
 
 export default function Experience() {
-  const { experiencedata, dispatch } = useExperience();
+  const { experiences, dispatch } = useExperience();
 
   const updateExperience = (experience: ExperienceType) => {
     dispatch({
@@ -43,7 +43,7 @@ export default function Experience() {
         subtitle="Review your experience history"
       />
       <div className="space-y-6">
-        {experiencedata.map((exp) => (
+        {experiences.map((exp) => (
           <ExperienceStory
             id={exp.id}
             key={exp.id}

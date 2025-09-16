@@ -1,0 +1,64 @@
+// db.ts
+import { openDB } from "idb";
+import {
+  EducationType,
+  ExperienceType,
+  ProfileType,
+} from "../types/ProfileTypes";
+
+// Define DB schema keys
+const DB_NAME = "ApplicaAppDB";
+const DB_VERSION = 1;
+
+export async function initDB() {
+  return openDB(DB_NAME, DB_VERSION, {
+    upgrade(db) {
+      if (!db.objectStoreNames.contains("profile")) {
+        db.createObjectStore("profile");
+      }
+      if (!db.objectStoreNames.contains("experience")) {
+        db.createObjectStore("experience", { keyPath: "id" });
+      }
+      if (!db.objectStoreNames.contains("education")) {
+        db.createObjectStore("education", { keyPath: "id" });
+      }
+    },
+  });
+}
+
+// ---------- PROFILE ----------
+export async function saveProfile(profile: ProfileType) {
+  const db = await initDB();
+  await db.put("profile", profile, "current");
+}
+
+export async function getProfile(): Promise<ProfileType | null> {
+  const db = await initDB();
+  return (await db.get("profile", "current")) ?? null;
+}
+
+// ---------- EXPERIENCE ----------
+export async function saveExperiences(experiences: ExperienceType[]) {
+  const db = await initDB();
+  await Promise.all(
+    experiences.map(async (experience) => db.put("experience", experience))
+  );
+}
+
+export async function getExperiences(): Promise<ExperienceType[]> {
+  const db = await initDB();
+  return (await db.getAll("experience")) ?? [];
+}
+
+// ---------- EDUCATION ----------
+export async function saveEducations(educations: EducationType[]) {
+  const db = await initDB();
+  await Promise.all(
+    educations.map(async (education) => db.put("education", education))
+  );
+}
+
+export async function getEducations(): Promise<EducationType[]> {
+  const db = await initDB();
+  return (await db.getAll("education")) ?? [];
+}

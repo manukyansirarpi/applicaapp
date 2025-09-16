@@ -11,12 +11,12 @@ const placeholderData: ExperienceType = {
   date: "Add date .. ",
 };
 export default function ExperiencePreview() {
-  const { experiencedata } = useExperience();
+  const { experiences } = useExperience();
 
   return (
     <div className="space-y-5 md:space-y-6">
       <Heading title="Professional Experience" variant="section" />
-      {experiencedata.map((exp) => {
+      {experiences.map((exp) => {
         return (
           <div
             className="space-y-1.5 md:space-y-2 pb-4 md:pb-5 border-b border-gray-100 last:border-none last:pb-0"

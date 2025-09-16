@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { ComponentProps, useRef } from "react";
+import { ComponentProps, useEffect, useRef } from "react";
 
 type OwnTextAreaProps = {
   id: string;
@@ -53,6 +53,10 @@ export const TextArea = ({
 }: TextAreaProps) => {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const errorCls = error && ["ring-danger-400", "focus:ring-red-500"];
+
+  useEffect(() => {
+    handleInput();
+  }, []);
 
   const handleInput = () => {
     const el = textareaRef.current;

@@ -25,3 +25,5 @@ export type EducationType = {
   university: string;
   date: string;
 };
+
+
