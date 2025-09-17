@@ -93,7 +93,7 @@ export const Input = ({
           disabled={disabled}
           placeholder={placeholder}
           type={inputType}
-          defaultValue={value}
+          value={value}
           minLength={3}
           className={clsx(
             className,
@@ -136,20 +136,22 @@ export const Input = ({
           </button>
         )}
       </div>
-      {helperText && !error && (
-        <p
-          id={`${id}-helper`}
-          className="text-caption text-gray-400 transition-colors duration-200 group-focus-within:text-gray-700 [.group:has(input:user-invalid)_&]:text-danger-500"
-        >
-          {helperText}
-        </p>
-      )}
+      <div className="min-h-[20px]">
+        {helperText && !error && (
+          <p
+            id={`${id}-helper`}
+            className="text-caption text-gray-400 transition-colors duration-200 group-focus-within:text-gray-700 [.group:has(input:user-invalid)_&]:text-danger-500"
+          >
+            {helperText}
+          </p>
+        )}
 
-      {error && (
-        <p id={`${id}-error`} className="text-caption text-danger-400">
-          {error}
-        </p>
-      )}
+        {error && (
+          <p id={`${id}-error`} className="text-caption text-danger-400">
+            {error}
+          </p>
+        )}
+      </div>
     </div>
   );
 };
