@@ -98,10 +98,10 @@
   --text-body: 1rem; /* 16px */
   --text-body--line-height: 140%;
 
-  --text-meta: 0.812rem; /* 13px */
+  --text-meta: 0.875rem; /* 14px */
   --text-meta--line-height: 145%;
 
-  --text-caption: 0.625rem; /* 10px */
+  --text-caption: 0.75rem; /* 12px */
   --text-caption--line-height: 150%;
 
   --breakpoint-xs: 30rem;
