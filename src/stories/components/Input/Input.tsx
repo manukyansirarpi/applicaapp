@@ -24,10 +24,11 @@ const globalCls = "text-body text-gray-900 w-full placeholder-gray-300";
 const normalInputCls = [
   "px-3 py-2.5 rounded-sm transition-all duration-300 ease-in-out",
   "ring-1 ring-gray-200",
-  "focus:ring-gray-400",
+  "focus:ring-gray-500",
   "focus:outline-none",
   "disabled:opacity-50 disabled:cursor-not-allowed",
   "disabled:bg-gray-100",
+  "user-valid:ring-gray-600 user-invalid:ring-danger-300",
 ];
 
 const ghostInputCls = ["p-1.5 focus-within:bg-card-background focus:outline-0"];
@@ -59,7 +60,7 @@ export const Input = ({
   const [showPassword, setShowPassword] = useState(false);
   const inputType = showPassword ? "text" : type;
 
-  const errorCls = error && ["ring-danger-400", "focus:ring-red-500"];
+  // const errorCls = error && ["ring-danger-400", "focus:ring-red-500"];
   const isPassword = type === "password";
   const iconSpacing = {
     left: leftIcon ? "pl-10" : "",
@@ -67,18 +68,18 @@ export const Input = ({
   };
 
   return (
-    <div className={clsx("space-y-2 w-full text-gray-400", outerCls)}>
+    <div className={clsx("group space-y-2 w-full text-gray-400", outerCls)}>
       {label && (
         <label
-          className={clsx("block text-gray-700 font-medium", fontSizes[size])}
+          className={clsx(
+            "block text-gray-700 font-medium",
+            required &&
+              "after:ml-0.5 after:text-danger-500 after:content-['*']",
+            fontSizes[size]
+          )}
           htmlFor={id}
         >
           {label}
-          {required && (
-            <span className="ml-1" aria-hidden="true">
-              *
-            </span>
-          )}
         </label>
       )}
       <div className="relative">
@@ -93,13 +94,14 @@ export const Input = ({
           placeholder={placeholder}
           type={inputType}
           defaultValue={value}
+          minLength={3}
           className={clsx(
             className,
             fontSizes[size],
             globalCls,
             variant == "ghost" && ghostInputCls,
             variant == "normal" && normalInputCls,
-            errorCls,
+
             iconSpacing.left,
             iconSpacing.right
           )}
@@ -135,7 +137,10 @@ export const Input = ({
         )}
       </div>
       {helperText && !error && (
-        <p id={`${id}-helper`} className="text-caption text-gray-500">
+        <p
+          id={`${id}-helper`}
+          className="text-caption text-gray-400 transition-colors duration-200 group-focus-within:text-gray-700 [.group:has(input:user-invalid)_&]:text-danger-500"
+        >
           {helperText}
         </p>
       )}

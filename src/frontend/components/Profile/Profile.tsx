@@ -80,9 +80,11 @@ export default function Profile() {
             <Input
               id="phone"
               label="Phone Number"
-              placeholder="+1 (555) 123-4567"
+              type="tel"
+              pattern="^[\+]?[1-9][\d]{0,15}$"
+              placeholder="+1 (555) 123-4567 or +44 20 7946 0958"
               leftIcon={<Phone size={16} />}
-              helperText="Include country code for international applications"
+              helperText="Include country code for international applications +1 (555) 123-4567 or +44 20 7946 0958 "
               value={profile.phone}
               onChange={(e) =>
                 setProfile((prev) => ({ ...prev, phone: e.target.value }))
