@@ -53,6 +53,11 @@ export async function getExperiences(): Promise<ExperienceType[]> {
   return (await db.getAll("experience")) ?? [];
 }
 
+export async function deleteExperience(id: string) {
+  const db = await initDB();
+  await db.delete("experience", id);
+}
+
 // ---------- EDUCATION ----------
 export async function saveEducations(educations: EducationType[]) {
   const db = await initDB();
@@ -64,6 +69,11 @@ export async function saveEducations(educations: EducationType[]) {
 export async function getEducations(): Promise<EducationType[]> {
   const db = await initDB();
   return (await db.getAll("education")) ?? [];
+}
+
+export async function deleteEducation(id: string) {
+  const db = await initDB();
+  await db.delete("education", id);
 }
 
 // ---------- BIO ----------

@@ -16,23 +16,23 @@ type OwnTextAreaProps = {
 type TextAreaProps = OwnTextAreaProps & ComponentProps<"textarea">;
 
 const globalCls =
-  "w-full text-base leading-6 text-gray-900 placeholder-gray-400  overflow-hidden resize-none transition-colors duration-200";
+  "w-full text-body leading-relaxed text-gray-900 placeholder-gray-400 overflow-hidden resize-none transition-colors duration-200";
 
 const normalTextAreaCls = [
-  "px-3.5 py-3 rounded-md transition-all duration-200 ease-in-out",
-  "bg-white",
+  "px-4 py-3.5 rounded-lg transition-all duration-200 ease-in-out",
+  "bg-card-background",
   "ring-1 ring-gray-200",
-  "focus:ring-2",
+  "focus:ring-2 focus:ring-primary-500/20",
   "focus:outline-none",
-  "shadow-xs",
-  "min-h-24 md:min-h-28",
+  "shadow-sm",
+  "min-h-28 md:min-h-32 lg:min-h-36",
   "disabled:opacity-50 disabled:cursor-not-allowed",
   "disabled:bg-gray-100",
   "overflow-hidden resize-none",
 ];
 
 const ghostTextAreaCls = [
-  "p-3 rounded-md",
+  "p-3.5 rounded-lg",
   "bg-transparent focus-within:bg-card-background",
   "focus:outline-0",
 ];
@@ -67,8 +67,11 @@ export const TextArea = ({
   };
 
   return (
-    <div className="w-full space-y-2.5 ">
-      <label className="block text-sm font-medium text-gray-700" htmlFor={id}>
+    <div className="w-full space-y-3">
+      <label
+        className="block text-label font-medium text-gray-700"
+        htmlFor={id}
+      >
         {label}
         {required && (
           <span className="ml-1" aria-hidden="true">
@@ -101,12 +104,18 @@ export const TextArea = ({
         {...props}
       />
       {helperText && !error && (
-        <p id={`${id}-helper`} className="text-sm text-gray-500">
+        <p
+          id={`${id}-helper`}
+          className="text-meta text-gray-600 leading-relaxed"
+        >
           {helperText}
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} className="text-sm text-danger-400">
+        <p
+          id={`${id}-error`}
+          className="text-meta text-danger-500 leading-relaxed"
+        >
           {error}
         </p>
       )}

@@ -13,27 +13,29 @@ const placeholderData: EducationType = {
 export default function EducationPreview() {
   const { educations } = useEducation();
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <Heading title="Education" />
       {educations.map((ed) => (
         <div
-          className="space-y-1.5 pb-4 border-b border-gray-100 last:border-none"
+          className="space-y-3 pb-6 border-b border-gray-100 last:border-none last:pb-0"
           key={ed.id}
         >
-          <Heading
-            variant="entry"
-            title={ed.title ? ed.title : placeholderData.title}
-            placeholder={!ed.title}
-          />
-          <Heading
-            variant="date"
-            title={ed.date ? ed.date : placeholderData.date}
-            placeholder={!ed.date}
-          />
+          <div className="space-y-1">
+            <Heading
+              variant="entry"
+              title={ed.title ? ed.title : placeholderData.title}
+              placeholder={!ed.title}
+            />
+            <Heading
+              variant="date"
+              title={ed.date ? ed.date : placeholderData.date}
+              placeholder={!ed.date}
+            />
+          </div>
           <p
             className={clsx(
-              "text-base leading-relaxed text-gray-700",
-              !ed.university && "text-gray-300 italic"
+              "text-body leading-relaxed",
+              !ed.university ? "text-gray-300 italic" : "text-gray-700"
             )}
           >
             {ed.university || placeholderData.university}

@@ -14,37 +14,39 @@ export default function ExperiencePreview() {
   const { experiences } = useExperience();
 
   return (
-    <div className="space-y-5 md:space-y-6">
+    <div className="space-y-6">
       <Heading title="Professional Experience" variant="section" />
       {experiences.map((exp) => {
         return (
           <div
-            className="space-y-1.5 md:space-y-2 pb-4 md:pb-5 border-b border-gray-100 last:border-none last:pb-0"
+            className="space-y-3 pb-6 border-b border-gray-100 last:border-none last:pb-0"
             key={exp.id}
           >
-            <Heading
-              variant="entry"
-              title={exp.title ? exp.title : placeholderData.title}
-              placeholder={!exp.title}
-            />
-            <Heading
-              variant="date"
-              title={exp.date ? exp.date : placeholderData.date}
-              placeholder={!exp.date}
-            />
-            <Heading
-              variant="company"
-              title={
-                exp.organization
-                  ? exp.organization
-                  : placeholderData.organization
-              }
-              placeholder={!exp.organization}
-            />
+            <div className="space-y-1">
+              <Heading
+                variant="entry"
+                title={exp.title ? exp.title : placeholderData.title}
+                placeholder={!exp.title}
+              />
+              <Heading
+                variant="company"
+                title={
+                  exp.organization
+                    ? exp.organization
+                    : placeholderData.organization
+                }
+                placeholder={!exp.organization}
+              />
+              <Heading
+                variant="date"
+                title={exp.date ? exp.date : placeholderData.date}
+                placeholder={!exp.date}
+              />
+            </div>
             <div
               className={clsx(
-                "text-sm md:text-base leading-relaxed text-gray-700",
-                !exp.description && "text-gray-300 italic"
+                "text-body leading-relaxed",
+                !exp.description ? "text-gray-300 italic" : "text-gray-700"
               )}
             >
               {exp.description ? exp.description : placeholderData.description}

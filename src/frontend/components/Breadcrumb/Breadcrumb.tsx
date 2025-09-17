@@ -21,25 +21,28 @@ export default function ProfileBreadcrumb() {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Breadcrumb">
-      <ol className="flex items-center xs:gap-2 text-sm text-gray-600">
+    <nav aria-label="Breadcrumb" className="mb-8">
+      <ol className="flex items-center gap-1 text-meta text-gray-600">
         {Crumbs.map((crumb, index) => {
-          const isFirst = index === 0;
+          const isLast = index === Crumbs.length - 1;
+          const isCurrent = crumb.href === pathname;
+
           return (
             <li key={crumb.href} className="flex items-center">
               {index > 0 && (
                 <ChevronRight
                   aria-hidden="true"
-                  className="xs:mx-2 h-4 w-4 text-gray-300"
+                  className="mx-2 h-3 w-3 text-gray-400 flex-shrink-0"
                 />
               )}
               <Link
                 href={crumb.href}
-                aria-current={isFirst ? "page" : undefined}
+                aria-current={isCurrent ? "page" : undefined}
                 className={clsx(
-                  crumb.href == pathname && "font-semibold text-primary-500",
-                  crumb.href !== pathname &&
-                    "text-gray-600 hover:text-gray-900 transition-colors"
+                  "transition-colors duration-200",
+                  "focus:outline-none",
+                  isCurrent && ["text-primary-700 font-semibold"],
+                  !isCurrent && ["text-gray-600 hover:text-gray-900"]
                 )}
               >
                 {crumb.label}

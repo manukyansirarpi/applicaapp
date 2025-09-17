@@ -5,9 +5,14 @@ import clsx from "clsx";
 export default function BioPreview() {
   const { bio } = useBio();
   return (
-    <div className="space-y-2">
+    <div className="space-y-4">
       <Heading title="Professional Summary" />
-      <p className={clsx("leading-relaxed text-base", !bio && "text-gray-200")}>
+      <p
+        className={clsx(
+          "text-body leading-relaxed",
+          !bio && "text-gray-300 italic"
+        )}
+      >
         {bio
           ? bio
           : `Example: Experienced software engineer with 8+ years of expertise in full-stack

@@ -3,11 +3,11 @@ import Heading from "../Resume/Heading";
 
 export default function SkillsPreview() {
   return (
-    <div className="space-y-2">
+    <div className="space-y-6">
       <Heading title="Technical Skills" />
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 print:grid-cols-2 print:gap-4">
-        <div>
-          <h4 className="text-sm sm:text-base font-semibold text-gray-800 mb-2 sm:mb-3 ">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div className="space-y-3">
+          <h4 className="text-label font-semibold text-gray-900">
             Programming Languages
           </h4>
           <div className="flex flex-wrap gap-2">
@@ -18,20 +18,20 @@ export default function SkillsPreview() {
           </div>
         </div>
 
-        <div>
-          <h4 className="text-sm sm:text-base font-semibold text-gray-800 mb-2 sm:mb-3 ">
+        <div className="space-y-3">
+          <h4 className="text-label font-semibold text-gray-900">
             Frameworks & Libraries
           </h4>
           <div className="flex flex-wrap gap-2">
             <SkillBadge label="React" />
             <SkillBadge label="Node.js" />
             <SkillBadge label="Express" />
-            <SkillBadge label="  Next.js" />
+            <SkillBadge label="Next.js" />
           </div>
         </div>
 
-        <div>
-          <h4 className="text-sm sm:text-base font-semibold text-gray-800 mb-2 sm:mb-3 ">
+        <div className="space-y-3">
+          <h4 className="text-label font-semibold text-gray-900">
             Databases & Tools
           </h4>
           <div className="flex flex-wrap gap-2">
@@ -42,8 +42,8 @@ export default function SkillsPreview() {
           </div>
         </div>
 
-        <div>
-          <h4 className="text-sm sm:text-base font-semibold text-gray-800 mb-2 sm:mb-3 ">
+        <div className="space-y-3">
+          <h4 className="text-label font-semibold text-gray-900">
             Cloud & DevOps
           </h4>
           <div className="flex flex-wrap gap-2">

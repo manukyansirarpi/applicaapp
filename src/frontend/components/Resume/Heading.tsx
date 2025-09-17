@@ -16,9 +16,8 @@ export default function Heading({
       {variant == "section" && (
         <h2
           className={clsx(
-            placeholder && "text-gray-200",
-            !placeholder && "text-primary-700",
-            "text-lg font-semibold border-b border-gray-200 pb-4"
+            "text-section font-semibold border-b border-gray-200 pb-3",
+            placeholder ? "text-gray-300" : "text-primary-700"
           )}
         >
           {title}
@@ -27,9 +26,8 @@ export default function Heading({
       {variant == "entry" && (
         <h3
           className={clsx(
-            placeholder && "text-gray-200",
-            !placeholder && "text-gray-800",
-            "text-base font-semibold"
+            "text-label font-semibold",
+            placeholder ? "text-gray-300" : "text-gray-900"
           )}
         >
           {title}
@@ -38,16 +36,20 @@ export default function Heading({
       {variant == "company" && (
         <div
           className={clsx(
-            placeholder && "text-gray-200",
-            !placeholder && "text-primary-600",
-            "font-medium text-base"
+            "text-body font-medium",
+            placeholder ? "text-gray-300" : "text-primary-600"
           )}
         >
           {title}
         </div>
       )}
       {variant == "date" && (
-        <p className={clsx(placeholder && "text-gray-200", "text-sm")}>
+        <p
+          className={clsx(
+            "text-meta",
+            placeholder ? "text-gray-300" : "text-gray-600"
+          )}
+        >
           {title}
         </p>
       )}
