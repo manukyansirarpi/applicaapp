@@ -27,7 +27,6 @@ export default function BioProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    debugger;
     if (bio) {
       saveBio(bio);
     }

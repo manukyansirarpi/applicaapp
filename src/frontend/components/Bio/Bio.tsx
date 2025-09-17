@@ -15,18 +15,8 @@ export default function Bio() {
 
       <form className="space-y-8">
         <section className="space-y-6">
-          <div className="border-b border-gray-200 pb-4">
-            <h2 className="text-section font-semibold text-gray-900">
-              Summary
-            </h2>
-            <p className="text-meta text-gray-600 mt-2">
-              A brief overview of your professional background and key strengths
-            </p>
-          </div>
-
           <TextArea
             id="bio"
-            label="Professional Summary"
             maxLength={500}
             placeholder="e.g., Experienced frontend developer with 5+ years building responsive web applications using React, TypeScript, and modern CSS. Passionate about creating intuitive user experiences and clean, maintainable code. Seeking opportunities to lead development teams and contribute to innovative projects."
             helperText="Maximum 500 characters. Write 2-3 sentences that highlight your key strengths and career focus."

@@ -41,10 +41,10 @@ export default function ProfilePreview() {
 
   return (
     <div className="border-b-2 border-primary-500 pb-6 space-y-4">
-      <div className="space-y-2">
+      <div>
         <h1
           className={clsx(
-            "text-title font-bold tracking-tight",
+            "text-heading tracking-tight",
             hasName ? "text-primary-700" : "text-gray-300"
           )}
         >
@@ -53,7 +53,7 @@ export default function ProfilePreview() {
 
         <p
           className={clsx(
-            "text-subheading font-medium",
+            "text-section font-medium",
             job ? "text-primary-600" : "text-gray-300"
           )}
         >

@@ -19,7 +19,7 @@ type OwnInputProps = {
 
 type InputProps = Omit<ComponentProps<"input">, "size"> & OwnInputProps;
 
-const globalCls = "bg-transparent text-gray-900 w-full placeholder-gray-300";
+const globalCls = "text-body text-gray-900 w-full placeholder-gray-300";
 
 const normalInputCls = [
   "px-3 py-2.5 rounded-sm transition-all duration-300 ease-in-out",
@@ -33,9 +33,9 @@ const normalInputCls = [
 const ghostInputCls = ["p-1.5 focus-within:bg-card-background focus:outline-0"];
 
 const fontSizes = {
-  sm: "text-sm text-gray-500",
-  md: "text-base text-gray-700",
-  lg: "text-lg text-gray-900",
+  sm: "text-meta text-gray-300",
+  md: "text-body text-gray-700",
+  lg: "text-label text-gray-900",
 };
 
 export const Input = ({
@@ -69,7 +69,10 @@ export const Input = ({
   return (
     <div className={clsx("space-y-2 w-full text-gray-400", outerCls)}>
       {label && (
-        <label className="block text-sm text-gray-700" htmlFor={id}>
+        <label
+          className={clsx("block text-gray-700 font-medium", fontSizes[size])}
+          htmlFor={id}
+        >
           {label}
           {required && (
             <span className="ml-1" aria-hidden="true">
@@ -132,13 +135,13 @@ export const Input = ({
         )}
       </div>
       {helperText && !error && (
-        <p id={`${id}-helper`} className="text-sm text-gray-500">
+        <p id={`${id}-helper`} className="text-caption text-gray-500">
           {helperText}
         </p>
       )}
 
       {error && (
-        <p id={`${id}-error`} className="text-sm text-danger-400">
+        <p id={`${id}-error`} className="text-caption text-danger-400">
           {error}
         </p>
       )}

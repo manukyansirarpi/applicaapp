@@ -16,15 +16,13 @@ type OwnTextAreaProps = {
 type TextAreaProps = OwnTextAreaProps & ComponentProps<"textarea">;
 
 const globalCls =
-  "w-full text-body leading-relaxed text-gray-900 placeholder-gray-400 overflow-hidden resize-none transition-colors duration-200";
+  "w-full text-meta leading-relaxed text-gray-900 placeholder-gray-300 overflow-hidden resize-none transition-colors duration-200";
 
 const normalTextAreaCls = [
-  "px-4 py-3.5 rounded-lg transition-all duration-200 ease-in-out",
-  "bg-card-background",
-  "ring-1 ring-gray-200",
-  "focus:ring-2 focus:ring-primary-500/20",
+  "px-4 py-3.5 rounded-md transition-all duration-200 ease-in-out",
+  "ring-1 ring-gray-200 shadow-sm",
+  "focus:ring-gray-400",
   "focus:outline-none",
-  "shadow-sm",
   "min-h-28 md:min-h-32 lg:min-h-36",
   "disabled:opacity-50 disabled:cursor-not-allowed",
   "disabled:bg-gray-100",
@@ -32,8 +30,8 @@ const normalTextAreaCls = [
 ];
 
 const ghostTextAreaCls = [
-  "p-3.5 rounded-lg",
-  "bg-transparent focus-within:bg-card-background",
+  "p-1.5",
+  "focus-within:bg-card-background",
   "focus:outline-0",
 ];
 
@@ -68,17 +66,19 @@ export const TextArea = ({
 
   return (
     <div className="w-full space-y-3">
-      <label
-        className="block text-label font-medium text-gray-700"
-        htmlFor={id}
-      >
-        {label}
-        {required && (
-          <span className="ml-1" aria-hidden="true">
-            *
-          </span>
-        )}
-      </label>
+      {label && (
+        <label
+          className="block text-label font-medium text-gray-700"
+          htmlFor={id}
+        >
+          {label}
+          {required && (
+            <span className="ml-1" aria-hidden="true">
+              *
+            </span>
+          )}
+        </label>
+      )}
       <textarea
         id={id}
         ref={textareaRef}

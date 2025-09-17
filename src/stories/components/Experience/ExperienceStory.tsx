@@ -33,10 +33,10 @@ export const ExperienceStory = ({
     <div
       className={clsx(
         "group w-full p-6 relative",
-        "rounded-xl shadow-sm border border-gray-200",
+        "rounded-xl shadow-sm ring-1 ring-gray-200",
         "bg-background transition-all duration-300 ease-in-out",
         "hover:shadow-md hover:border-gray-300",
-        "focus-within:ring-2 focus-within:ring-primary-500/20 focus-within:border-primary-300",
+        "focus-within:ring-2",
         className
       )}
     >
@@ -49,7 +49,7 @@ export const ExperienceStory = ({
         <Input
           id="title"
           name="title"
-          size="lg"
+          size="md"
           variant="ghost"
           placeholder="Job Title (e.g., Senior Frontend Developer)"
           value={experience.title}
@@ -62,7 +62,7 @@ export const ExperienceStory = ({
         <Input
           id="experience-organization"
           name="experience-organization"
-          size="md"
+          size="sm"
           variant="ghost"
           placeholder="Company/Organization (e.g., Google, Microsoft)"
           value={experience.organization}
@@ -96,7 +96,6 @@ export const ExperienceStory = ({
             setExperience(updated);
             update(updated);
           }}
-          className="text-gray-600"
         />
       </form>
     </div>

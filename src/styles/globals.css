@@ -83,12 +83,6 @@
 }
 
 @theme {
-  --text-hero: 3.812rem; /* 61px */
-  --text-hero--line-height: 110%;
-
-  --text-title: 3.062rem; /* 49px */
-  --text-title--line-height: 115%;
-
   --text-heading: 2.438rem; /* 39px */
   --text-heading--line-height: 120%;
 
@@ -98,7 +92,7 @@
   --text-section: 1.562rem; /* 25px */
   --text-section--line-height: 130%;
 
-  --text-label: 1.25rem; /* 20px */
+  --text-label: 1.125rem; /*18px */
   --text-label--line-height: 135%;
 
   --text-body: 1rem; /* 16px */

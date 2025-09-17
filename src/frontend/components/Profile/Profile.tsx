@@ -26,9 +26,7 @@ export default function Profile() {
         {/* Contact Information Section */}
         <section className="space-y-6">
           <div className="border-b border-gray-200 pb-4">
-            <h2 className="text-section font-semibold text-gray-900">
-              Contact Information
-            </h2>
+            <h2 className="text-section text-gray-900">Contact Information</h2>
             <p className="text-meta text-gray-600 mt-2">
               How employers can get in touch with you
             </p>
@@ -107,9 +105,7 @@ export default function Profile() {
         {/* Professional Details Section */}
         <section className="space-y-6">
           <div className="border-b border-gray-200 pb-4">
-            <h2 className="text-section font-semibold text-gray-900">
-              Professional Details
-            </h2>
+            <h2 className="text-section text-gray-900">Professional Details</h2>
             <p className="text-meta text-gray-600 mt-2">
               Your online professional presence
             </p>

@@ -46,15 +46,6 @@ export default function Experience() {
       <div className="space-y-8">
         {/* Experience List Section */}
         <section className="space-y-6">
-          <div className="border-b border-gray-200 pb-4">
-            <h2 className="text-section font-semibold text-gray-900">
-              Experience
-            </h2>
-            <p className="text-meta text-gray-600 mt-2">
-              List your roles starting with the most recent
-            </p>
-          </div>
-
           {experiences.length === 0 ? (
             <div className="text-center py-12 px-6 bg-card-background rounded-xl border-2 border-dashed border-gray-200">
               <div className="max-w-md mx-auto">
@@ -121,28 +112,9 @@ export default function Experience() {
 
         {/* Add Experience Button */}
         {experiences.length > 0 && (
-          <section className="flex justify-center">
-            <Button
-              variant="outline"
-              onClick={() => addExperience()}
-              className="inline-flex items-center gap-2"
-            >
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M12 4v16m8-8H4"
-                />
-              </svg>
-              Add Another Experience
-            </Button>
-          </section>
+          <Button variant="ghost" onClick={() => addExperience()}>
+            Add experience
+          </Button>
         )}
 
         {/* Form Actions */}

@@ -18,15 +18,19 @@ export default function Skills() {
         <SkillBadge removable={true} label="Typescript" />{" "}
         <SkillBadge removable={true} label="Node.js" />
       </div>
-      <div className="col-span-full flex justify-between">
-        <Button variant="secondary" className="w-30">
-          Back
-        </Button>
-
-        <Button icon={true} className="w-30">
-          Next Steps
-        </Button>
-      </div>
+      <section className="pt-8 border-t border-gray-200">
+        <div className="flex flex-col sm:flex-row gap-4 justify-between items-center">
+          <Button
+            variant="secondary"
+            className="w-full sm:w-auto min-w-[120px]"
+          >
+            Back
+          </Button>
+          <Button icon={true} className="w-full sm:w-auto min-w-[140px]">
+            Next Steps
+          </Button>
+        </div>
+      </section>
     </div>
   );
 }
