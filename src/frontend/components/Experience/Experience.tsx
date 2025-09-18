@@ -8,6 +8,7 @@ import {
   useExperience,
 } from "@/frontend/providers/ExperienceProvider";
 import { ExperienceType } from "@/frontend/types/ProfileTypes";
+import Link from "next/link";
 
 export default function Experience() {
   const { experiences, dispatch } = useExperience();
@@ -126,9 +127,12 @@ export default function Experience() {
             >
               Back
             </Button>
-            <Button icon={true} className="w-full sm:w-auto min-w-[140px]">
-              Next Steps
-            </Button>
+
+            <Link href="/profile/education">
+              <Button icon={true} className="w-full sm:w-auto min-w-[140px]">
+                Next Steps
+              </Button>
+            </Link>
           </div>
         </section>
       </div>

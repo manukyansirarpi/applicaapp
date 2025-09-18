@@ -3,7 +3,6 @@ import { z } from "zod";
 // Common validation patterns
 const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
 const urlRegex = /^https?:\/\/.+/;
-
 export const ProfileSchema = z.object({
   firstName: z
     .string()
@@ -35,7 +34,8 @@ export const ProfileSchema = z.object({
     .string()
     .optional()
     .refine((val) => !val || phoneRegex.test(val), {
-      message: "Please enter a valid phone number (e.g., +1234567890)",
+      message:
+        "Please enter a valid phone number (e.g., +1 (555) 123-4567 or +44 20 7946 0958)",
     }),
 
   job: z

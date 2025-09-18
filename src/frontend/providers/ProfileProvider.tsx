@@ -40,6 +40,11 @@ export default function ProfileProvider({ children }: { children: ReactNode }) {
     getData();
   }, []);
 
+  const debugProfile = (data: any) => {
+    debugger;
+    setProfile(data);
+  };
+
   useEffect(() => {
     if (profile !== initialState) {
       saveProfile(profile);
@@ -47,7 +52,7 @@ export default function ProfileProvider({ children }: { children: ReactNode }) {
   }, [profile]);
 
   return (
-    <ProfileContext.Provider value={{ profile, setProfile }}>
+    <ProfileContext.Provider value={{ profile, setProfile: debugProfile }}>
       {children}
     </ProfileContext.Provider>
   );

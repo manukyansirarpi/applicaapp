@@ -8,6 +8,7 @@ import {
   useEducation,
 } from "@/frontend/providers/EducationProvider";
 import { EducationType } from "@/frontend/types/ProfileTypes";
+import Link from "next/link";
 
 export default function Education() {
   const { educations, dispatch } = useEducation();
@@ -130,9 +131,12 @@ export default function Education() {
             >
               Back
             </Button>
-            <Button icon={true} className="w-full sm:w-auto min-w-[140px]">
-              Next Steps
-            </Button>
+
+            <Link href="/profile/skills">
+              <Button icon={true} className="w-full sm:w-auto min-w-[140px]">
+                Next Steps
+              </Button>
+            </Link>
           </div>
         </section>
       </div>

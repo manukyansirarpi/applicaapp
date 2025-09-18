@@ -1,13 +1,19 @@
 import clsx from "clsx";
 import { Eye, EyeOff } from "lucide-react";
 import { ComponentProps, useState } from "react";
+import {
+  FieldError,
+  FieldErrorsImpl,
+  Merge,
+  FieldValues,
+} from "react-hook-form";
 
 type OwnInputProps = {
   id: string;
   label?: string;
   helperText?: string;
   placeholder?: string;
-  error?: string;
+  error?: string | FieldError | Merge<FieldError, FieldErrorsImpl> | undefined;
   disabled?: boolean;
   className?: string;
   size?: "sm" | "md" | "lg";
@@ -23,12 +29,10 @@ const globalCls = "text-body text-gray-900 w-full placeholder-gray-300";
 
 const normalInputCls = [
   "px-3 py-2.5 rounded-sm transition-all duration-300 ease-in-out",
-  "ring-1 ring-gray-200",
-  "focus:ring-gray-500",
+  "ring-1",
   "focus:outline-none",
   "disabled:opacity-50 disabled:cursor-not-allowed",
   "disabled:bg-gray-100",
-  "user-valid:ring-gray-600 user-invalid:ring-danger-300",
 ];
 
 const ghostInputCls = ["p-1.5 focus-within:bg-card-background focus:outline-0"];
@@ -37,6 +41,19 @@ const fontSizes = {
   sm: "text-meta text-gray-300",
   md: "text-body text-gray-700",
   lg: "text-label text-gray-900",
+};
+
+const getErrorMessage = (
+  error:
+    | string
+    | FieldError
+    | Merge<FieldError, FieldErrorsImpl<FieldValues>>
+    | undefined
+): string => {
+  if (!error) return "";
+  if (typeof error === "string") return error;
+  if ("message" in error) return String(error.message);
+  return "";
 };
 
 export const Input = ({
@@ -60,12 +77,16 @@ export const Input = ({
   const [showPassword, setShowPassword] = useState(false);
   const inputType = showPassword ? "text" : type;
 
-  // const errorCls = error && ["ring-danger-400", "focus:ring-red-500"];
   const isPassword = type === "password";
   const iconSpacing = {
     left: leftIcon ? "pl-10" : "",
     right: rightIcon || isPassword ? "pr-10" : "",
   };
+
+  const errorCls = clsx(
+    error && "ring-danger-300 focus:ring-danger-500",
+    !error && "ring-gray-200 focus:ring-gray-400"
+  );
 
   return (
     <div className={clsx("group space-y-2 w-full text-gray-400", outerCls)}>
@@ -93,15 +114,14 @@ export const Input = ({
           disabled={disabled}
           placeholder={placeholder}
           type={inputType}
-          defaultValue={value}
-          minLength={3}
+          value={value}
           className={clsx(
             className,
             fontSizes[size],
             globalCls,
+            errorCls,
             variant == "ghost" && ghostInputCls,
             variant == "normal" && normalInputCls,
-
             iconSpacing.left,
             iconSpacing.right
           )}
@@ -119,7 +139,6 @@ export const Input = ({
             {rightIcon}
           </div>
         )}
-
         {isPassword && (
           <button
             type="button"
@@ -136,20 +155,22 @@ export const Input = ({
           </button>
         )}
       </div>
-      {helperText && !error && (
-        <p
-          id={`${id}-helper`}
-          className="text-caption text-gray-400 transition-colors duration-200 group-focus-within:text-gray-700 [.group:has(input:user-invalid)_&]:text-danger-500"
-        >
-          {helperText}
-        </p>
-      )}
+      <div className="min-h-[20px]">
+        {helperText && !error && (
+          <p
+            id={`${id}-helper`}
+            className="text-caption text-gray-400 transition-colors duration-200 group-focus-within:text-gray-700"
+          >
+            {helperText}
+          </p>
+        )}
 
-      {error && (
-        <p id={`${id}-error`} className="text-caption text-danger-400">
-          {error}
-        </p>
-      )}
+        {error && (
+          <p id={`${id}-error`} className="text-caption text-danger-400">
+            {getErrorMessage(error)}
+          </p>
+        )}
+      </div>
     </div>
   );
 };

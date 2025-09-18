@@ -3,6 +3,7 @@ import { TextArea } from "@/stories/components/TextArea/TextArea";
 import HeadingGroup from "../HeadingGroup/HeadingGroup";
 import { Button } from "@/stories/components/Button/Button";
 import { useBio } from "@/frontend/providers/BioProvider";
+import Link from "next/link";
 
 export default function Bio() {
   const { bio, setBio } = useBio();
@@ -35,9 +36,11 @@ export default function Bio() {
             >
               Back
             </Button>
-            <Button icon={true} className="w-full sm:w-auto min-w-[140px]">
-              Next Steps
-            </Button>
+            <Link href="/profile/experience">
+              <Button icon={true} className="w-full sm:w-auto min-w-[140px]">
+                Next Steps
+              </Button>
+            </Link>
           </div>
         </section>
       </form>
