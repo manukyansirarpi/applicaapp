@@ -30,12 +30,14 @@ export default function Bio() {
         {/* Form Actions */}
         <section className="pt-8 border-t border-gray-200">
           <div className="flex flex-col sm:flex-row gap-4 justify-between items-center">
-            <Button
-              variant="secondary"
-              className="w-full sm:w-auto min-w-[120px]"
-            >
-              Back
-            </Button>
+            <Link href="/profile">
+              <Button
+                variant="secondary"
+                className="w-full sm:w-auto min-w-[120px]"
+              >
+                Back
+              </Button>
+            </Link>
             <Link href="/profile/experience">
               <Button icon={true} className="w-full sm:w-auto min-w-[140px]">
                 Next Steps

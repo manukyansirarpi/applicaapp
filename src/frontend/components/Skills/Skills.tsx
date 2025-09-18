@@ -1,6 +1,7 @@
 import { SkillBadge } from "@/stories/components/SkillBadge/SkillBadge";
 import HeadingGroup from "../HeadingGroup/HeadingGroup";
 import { Button } from "@/stories/components/Button/Button";
+import Link from "next/link";
 
 export default function Skills() {
   return (
@@ -20,12 +21,14 @@ export default function Skills() {
       </div>
       <section className="pt-8 border-t border-gray-200">
         <div className="flex flex-col sm:flex-row gap-4 justify-between items-center">
-          <Button
-            variant="secondary"
-            className="w-full sm:w-auto min-w-[120px]"
-          >
-            Back
-          </Button>
+          <Link href="/profile/education">
+            <Button
+              variant="secondary"
+              className="w-full sm:w-auto min-w-[120px]"
+            >
+              Back
+            </Button>
+          </Link>
           <Button icon={true} className="w-full sm:w-auto min-w-[140px]">
             Next Steps
           </Button>
