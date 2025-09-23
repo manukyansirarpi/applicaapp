@@ -7,6 +7,7 @@ import BioProvider from "@/frontend/providers/BioProvider";
 import EducationProvider from "@/frontend/providers/EducationProvider";
 import ExperienceProvider from "@/frontend/providers/ExperienceProvider";
 import ProfileProvider from "@/frontend/providers/ProfileProvider";
+import SkillsProvider from "@/frontend/providers/SkillsProvider";
 
 export default function ProfileLayout({
   children,
@@ -18,21 +19,23 @@ export default function ProfileLayout({
       <BioProvider>
         <ExperienceProvider>
           <EducationProvider>
-            <div className="min-h-[calc(100vh-4rem)] mx-auto grid grid-cols-1 lg:grid-cols-2">
-              <div className="pt-8 pb-8 pl-4 sm:pl-10">
-                <div className="pr-2 pl-2 sm:pr-8 sm:pl-8 space-y-4">
-                  <ProfileBreadcrumb />
-                  <PreviewButton />
-                  {children}
+            <SkillsProvider>
+              <div className="min-h-[calc(100vh-4rem)] mx-auto grid grid-cols-1 lg:grid-cols-2">
+                <div className="pt-8 pb-8 pl-4 sm:pl-10">
+                  <div className="pr-2 pl-2 sm:pr-8 sm:pl-8 space-y-4">
+                    <ProfileBreadcrumb />
+                    <PreviewButton />
+                    {children}
+                  </div>
+                </div>
+                <div className="hidden lg:block bg-card-background pr-4 sm:pr-10 pt-6 p-12 ">
+                  <div className="mb-6">
+                    <ResetButton />
+                  </div>
+                  <Resume />
                 </div>
               </div>
-              <div className="hidden lg:block bg-card-background pr-4 sm:pr-10 pt-6 p-12 ">
-                <div className="mb-6">
-                  <ResetButton />
-                </div>
-                <Resume />
-              </div>
-            </div>
+            </SkillsProvider>
           </EducationProvider>
         </ExperienceProvider>
       </BioProvider>

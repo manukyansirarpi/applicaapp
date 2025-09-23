@@ -3,6 +3,7 @@ import {
   EducationType,
   ExperienceType,
   ProfileType,
+  SkillType,
 } from "../types/ProfileTypes";
 
 const DB_NAME = "ApplicaAppDB";
@@ -22,6 +23,9 @@ export async function initDB() {
       }
       if (!db.objectStoreNames.contains("bio")) {
         db.createObjectStore("bio");
+      }
+      if (!db.objectStoreNames.contains("skills")) {
+        db.createObjectStore("skills", { keyPath: "id" });
       }
     },
   });
@@ -85,6 +89,23 @@ export async function getBio(): Promise<string | null> {
   return (await db.get("bio", "bio")) ?? null;
 }
 
+// ---------- SKILLS ----------
+
+export async function saveSkills(skills: SkillType[]) {
+  const db = await initDB();
+  await Promise.all(skills.map(async (skill) => db.put("skill", skill)));
+}
+
+export async function getSkills(): Promise<SkillType[]> {
+  const db = await initDB();
+  return (await db.get("skills", "skills")) ?? [];
+}
+
+export async function deleteSkill(id: string) {
+  const db = await initDB();
+  await db.delete("skills", id);
+}
+
 // ---------- RESET DATABASE ----------
 export async function resetDatabase() {
   const db = await initDB();
@@ -95,5 +116,6 @@ export async function resetDatabase() {
     db.clear("experience"),
     db.clear("education"),
     db.clear("bio"),
+    db.clear("skills"),
   ]);
 }

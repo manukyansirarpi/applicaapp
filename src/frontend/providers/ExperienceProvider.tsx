@@ -95,7 +95,7 @@ export default function ExperienceProvider({
   }, []);
 
   useEffect(() => {
-    if (experiences.length >= 0) {
+    if (experiences.length > 0) {
       saveExperiences(experiences);
     }
   }, [experiences]);

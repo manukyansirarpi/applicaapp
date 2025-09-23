@@ -25,3 +25,8 @@ export type EducationType = {
   university: string;
   date: string;
 };
+
+export type SkillType = {
+  id: string;
+  name: string;
+};

@@ -3,6 +3,7 @@ import { useProfile } from "@/frontend/providers/ProfileProvider";
 import { useExperience } from "@/frontend/providers/ExperienceProvider";
 import { useEducation } from "@/frontend/providers/EducationProvider";
 import { useBio } from "@/frontend/providers/BioProvider";
+import { useSkills } from "@/frontend/providers/SkillsProvider";
 import { resetDatabase } from "@/frontend/idb/idb";
 import { useState } from "react";
 
@@ -11,6 +12,7 @@ export default function ResetButton() {
   const { resetExperiences } = useExperience();
   const { resetEducations } = useEducation();
   const { resetBio } = useBio();
+  const { resetSkills } = useSkills();
   const [isLoading, setIsLoading] = useState(false);
 
   const handleReset = async () => {
@@ -27,6 +29,7 @@ export default function ResetButton() {
       resetExperiences();
       resetEducations();
       resetBio();
+      resetSkills();
 
       await resetDatabase();
 
