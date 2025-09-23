@@ -70,9 +70,17 @@ export const ProfileSchema = z.object({
 
   location: z
     .string()
-    .min(1, "Location is required")
-    .min(2, "Location must be at least 2 characters")
-    .max(100, "Location must be less than 100 characters"),
+    .optional()
+    .refine((val) => !val || val === "" || val.length >= 2, {
+      message: "Location must be at least 2 characters",
+    })
+    .refine((val) => !val || val === "" || val.length <= 100, {
+      message: "Location must be less than 100 characters",
+    })
+    .refine((val) => !val || val === "" || /^[a-zA-Z\s,.-]+$/.test(val), {
+      message:
+        "Location can only contain letters, spaces, commas, periods, and hyphens",
+    }),
 
   photo: z.string().optional(),
 });

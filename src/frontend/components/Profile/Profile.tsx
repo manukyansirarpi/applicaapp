@@ -1,10 +1,11 @@
 "use client";
-import { useEffect } from "react";
+import clsx from "clsx";
+import { useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { Briefcase, Globe, Mail, MapPin, Phone, User } from "lucide-react";
-import Link from "next/link";
 
 import HeadingGroup from "../HeadingGroup/HeadingGroup";
 import Avatar from "./Avatar";
@@ -15,15 +16,14 @@ import { useProfile } from "@/frontend/providers/ProfileProvider";
 import { ProfileSchema, ProfileValidationType } from "@/frontend/validation";
 
 export default function Profile() {
+  const router = useRouter();
   const { profile, setProfile } = useProfile();
+  const previousValues = useRef<ProfileValidationType>(profile);
   const {
     register,
     handleSubmit,
     formState: { errors, isValid },
     reset,
-    setValue,
-    getValues,
-    trigger,
   } = useForm<ProfileValidationType>({
     resolver: zodResolver(ProfileSchema),
     defaultValues: profile,
@@ -35,30 +35,8 @@ export default function Profile() {
     reset(profile);
   }, [profile, reset]);
 
-  const onSubmit = () => {};
-
-  const handleFieldChange = async (
-    field: keyof ProfileValidationType,
-    value: string
-  ) => {
-    // Set value and trigger validation for this specific field
-    setValue(field, value, { shouldValidate: true });
-
-    // Validate just this field
-    const fieldValid = await trigger(field);
-
-    if (fieldValid) {
-      const currentValues = getValues();
-      const formattedData = {
-        ...currentValues,
-        photo: profile.photo,
-        phone: currentValues.phone || "",
-        linkedin: currentValues.linkedin || "",
-        website: currentValues.website || "",
-        github: currentValues.github || "",
-      };
-      setProfile(formattedData);
-    }
+  const onSubmit = async () => {
+    if (isValid) router.push("/profile/bio");
   };
 
   return (
@@ -73,12 +51,10 @@ export default function Profile() {
         onSubmit={handleSubmit(onSubmit)}
         action={"POST"}
       >
-        {/* Profile Photo Section */}
         <section className="space-y-6">
           <Avatar />
         </section>
 
-        {/* Contact Information Section */}
         <section className="space-y-6">
           <div className="border-b border-gray-200 pb-4">
             <h2 className="text-section text-gray-900">Contact Information</h2>
@@ -91,8 +67,21 @@ export default function Profile() {
               id="firstName"
               label="First Name"
               placeholder="Enter your first name"
-              {...register("firstName", { required: "First Name is required" })}
-              onChange={(e) => handleFieldChange("firstName", e.target.value)}
+              {...register("firstName", {
+                onChange: (e) => {
+                  const newValue = e.target.value;
+                  const previousValue = previousValues.current.firstName;
+                  const isDeleting = newValue.length < previousValue.length;
+                  if (isDeleting || !errors.firstName) {
+                    setProfile((prev) => ({
+                      ...prev,
+                      firstName: newValue,
+                    }));
+                  }
+                  previousValues.current.firstName = newValue;
+                },
+              })}
+              required
               leftIcon={<User size={16} />}
               error={errors.firstName?.message}
               aria-invalid={errors.firstName ? "true" : "false"}
@@ -101,8 +90,21 @@ export default function Profile() {
               id="lastName"
               label="Last Name"
               placeholder="Enter your last name"
-              {...register("lastName", { required: true })}
-              onChange={(e) => handleFieldChange("lastName", e.target.value)}
+              {...register("lastName", {
+                onChange: (e) => {
+                  const newValue = e.target.value;
+                  const previousValue = previousValues.current.lastName;
+                  const isDeleting = newValue.length < previousValue.length;
+                  if (isDeleting || !errors.lastName) {
+                    setProfile((prev) => ({
+                      ...prev,
+                      lastName: newValue,
+                    }));
+                  }
+                  previousValues.current.lastName = newValue;
+                },
+              })}
+              required
               leftIcon={<User size={16} />}
               error={errors.lastName?.message}
               aria-invalid={errors.lastName ? "true" : "false"}
@@ -111,8 +113,21 @@ export default function Profile() {
               id="job"
               label="Job Title"
               placeholder="e.g., Senior Frontend Developer"
-              {...register("job", { required: true })}
-              onChange={(e) => handleFieldChange("job", e.target.value)}
+              {...register("job", {
+                onChange: (e) => {
+                  const newValue = e.target.value;
+                  const previousValue = previousValues.current.job;
+                  const isDeleting = newValue.length < previousValue.length;
+                  if (isDeleting || !errors.job) {
+                    setProfile((prev) => ({
+                      ...prev,
+                      job: newValue,
+                    }));
+                  }
+                  previousValues.current.job = newValue;
+                },
+              })}
+              required
               leftIcon={<Briefcase size={16} />}
               error={errors.job?.message}
               aria-invalid={errors.job ? "true" : "false"}
@@ -122,8 +137,21 @@ export default function Profile() {
               type="email"
               label="Email Address"
               placeholder="your.email@example.com"
-              {...register("email", { required: true })}
-              onChange={(e) => handleFieldChange("email", e.target.value)}
+              {...register("email", {
+                onChange: (e) => {
+                  const newValue = e.target.value;
+                  const previousValue = previousValues.current.email;
+                  const isDeleting = newValue.length < previousValue.length;
+                  if (isDeleting || !errors.email) {
+                    setProfile((prev) => ({
+                      ...prev,
+                      email: newValue,
+                    }));
+                  }
+                  previousValues.current.email = newValue;
+                },
+              })}
+              required
               leftIcon={<Mail size={16} />}
               error={errors.email?.message}
               aria-invalid={errors.email ? "true" : "false"}
@@ -133,8 +161,20 @@ export default function Profile() {
               label="Phone Number"
               type="tel"
               placeholder="+1 (555) 123-4567 or +44 20 7946 0958"
-              {...register("phone")}
-              onChange={(e) => handleFieldChange("phone", e.target.value)}
+              {...register("phone", {
+                onChange: (e) => {
+                  const newValue = e.target.value;
+                  const previousValue = previousValues.current.phone || "";
+                  const isDeleting = newValue.length < previousValue.length;
+                  if (isDeleting || !errors.phone) {
+                    setProfile((prev) => ({
+                      ...prev,
+                      phone: newValue,
+                    }));
+                  }
+                  previousValues.current.phone = newValue;
+                },
+              })}
               leftIcon={<Phone size={16} />}
               helperText="Include country code for international applications +1 (555) 123-4567 or +44 20 7946 0958 "
               error={errors.phone?.message}
@@ -144,8 +184,20 @@ export default function Profile() {
               id="location"
               label="Location"
               placeholder="City, State, Country"
-              {...register("location")}
-              onChange={(e) => handleFieldChange("location", e.target.value)}
+              {...register("location", {
+                onChange: (e) => {
+                  const newValue = e.target.value;
+                  const previousValue = previousValues.current.location || "";
+                  const isDeleting = newValue.length < previousValue.length;
+                  if (isDeleting || !errors.location) {
+                    setProfile((prev) => ({
+                      ...prev,
+                      location: newValue,
+                    }));
+                  }
+                  previousValues.current.location = newValue;
+                },
+              })}
               leftIcon={<MapPin size={16} />}
               helperText="City and country are usually sufficient"
               error={errors.location?.message}
@@ -154,7 +206,6 @@ export default function Profile() {
           </div>
         </section>
 
-        {/* Professional Details Section */}
         <section className="space-y-6">
           <div className="border-b border-gray-200 pb-4">
             <h2 className="text-section text-gray-900">Professional Details</h2>
@@ -169,9 +220,21 @@ export default function Profile() {
               placeholder="https://linkedin.com/in/yourprofile"
               leftIcon={<Globe size={16} />}
               helperText="Optional but highly recommended for professional networking"
-              {...register("linkedin")}
+              {...register("linkedin", {
+                onChange: (e) => {
+                  const newValue = e.target.value;
+                  const previousValue = previousValues.current.linkedin || "";
+                  const isDeleting = newValue.length < previousValue.length;
+                  if (isDeleting || !errors.linkedin) {
+                    setProfile((prev) => ({
+                      ...prev,
+                      linkedin: newValue,
+                    }));
+                  }
+                  previousValues.current.linkedin = newValue;
+                },
+              })}
               error={errors.linkedin?.message}
-              onChange={(e) => handleFieldChange("linkedin", e.target.value)}
               aria-invalid={errors.linkedin ? "true" : "false"}
             />
             <Input
@@ -180,9 +243,21 @@ export default function Profile() {
               placeholder="https://yourportfolio.com"
               leftIcon={<Globe size={16} />}
               helperText="Showcase your work and projects"
-              {...register("website")}
+              {...register("website", {
+                onChange: (e) => {
+                  const newValue = e.target.value;
+                  const previousValue = previousValues.current.website || "";
+                  const isDeleting = newValue.length < previousValue.length;
+                  if (isDeleting || !errors.website) {
+                    setProfile((prev) => ({
+                      ...prev,
+                      website: newValue,
+                    }));
+                  }
+                  previousValues.current.website = newValue;
+                },
+              })}
               error={errors.website?.message}
-              onChange={(e) => handleFieldChange("website", e.target.value)}
               aria-invalid={errors.website ? "true" : "false"}
             />
             <Input
@@ -191,23 +266,36 @@ export default function Profile() {
               placeholder="https://github.com/username"
               leftIcon={<Globe size={16} />}
               helperText="Great for developers to showcase code"
-              {...register("github")}
+              {...register("github", {
+                onChange: (e) => {
+                  const newValue = e.target.value;
+                  const previousValue = previousValues.current.github || "";
+                  const isDeleting = newValue.length < previousValue.length;
+                  if (isDeleting || !errors.github) {
+                    setProfile((prev) => ({
+                      ...prev,
+                      github: newValue,
+                    }));
+                  }
+                  previousValues.current.github = newValue;
+                },
+              })}
               error={errors.github?.message}
-              onChange={(e) => handleFieldChange("github", e.target.value)}
               aria-invalid={errors.github ? "true" : "false"}
             />
           </div>
         </section>
 
-        {/* Form Actions */}
         <section className="pt-8 border-t border-gray-200">
           <div className="flex flex-col sm:flex-row gap-4 justify-end items-center">
             <Button
               icon={true}
-              className="w-full sm:w-auto min-w-[140px]"
-              disabled={!isValid}
+              className={clsx(
+                "w-full sm:w-auto min-w-[140px]",
+                !isValid && "cursor-not-allowed opacity-50 pointer-events-none"
+              )}
             >
-              <Link href="/profile/bio"> Next Steps</Link>{" "}
+              Next Steps
             </Button>
           </div>
         </section>
