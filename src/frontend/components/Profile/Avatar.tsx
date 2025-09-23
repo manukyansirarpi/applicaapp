@@ -1,31 +1,63 @@
+import { useState, useEffect } from "react";
+import Image from "next/image";
+
+import AvatarIcon from "./AvatarIcon";
+import { useProfile } from "../../providers/ProfileProvider";
+
 export default function Avatar() {
+  const { profile, setProfile } = useProfile();
+  const [image, setImage] = useState<File>();
+
+  const url = image ? URL.createObjectURL(image) : profile.photo;
+
+  // Cleanup object URL when component unmounts or image changes
+  useEffect(() => {
+    return () => {
+      if (image) {
+        URL.revokeObjectURL(URL.createObjectURL(image));
+      }
+    };
+  }, [image]);
+
   return (
     <div className="flex items-center gap-6">
       <label
         htmlFor="avatar"
-        className="group cursor-pointer transition-all duration-200 hover:scale-105 focus-within:ring-2 focus-within:ring-primary-500 focus-within:ring-offset-2 rounded-full"
+        className="group cursor-pointer transition-all duration-200 hover:scale-105 rounded-full"
       >
         <div className="relative">
-          <svg
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            data-slot="icon"
-            aria-hidden="true"
-            className="size-20 sm:size-24 text-gray-300 group-hover:text-gray-400 transition-colors duration-200"
-          >
-            <path
-              d="M18.685 19.097A9.723 9.723 0 0 0 21.75 12c0-5.385-4.365-9.75-9.75-9.75S2.25 6.615 2.25 12a9.723 9.723 0 0 0 3.065 7.097A9.716 9.716 0 0 0 12 21.75a9.716 9.716 0 0 0 6.685-2.653Zm-12.54-1.285A7.486 7.486 0 0 1 12 15a7.486 7.486 0 0 1 5.855 2.812A8.224 8.224 0 0 1 12 20.25a8.224 8.224 0 0 1-5.855-2.438ZM15.75 9a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"
-              clipRule="evenodd"
-              fillRule="evenodd"
+          {url ? (
+            <Image
+              src={url}
+              alt="Profile preview"
+              width={96}
+              height={96}
+              className="size-20 sm:size-24 rounded-full object-cover"
             />
-          </svg>
-          <div className="absolute inset-0 rounded-full border-2 border-dashed border-gray-300 group-hover:border-gray-400 transition-colors duration-200"></div>
+          ) : (
+            <AvatarIcon />
+          )}
         </div>
         <input
           id="avatar"
           type="file"
           name="file-upload"
           accept="image/*"
+          onChange={async (e) => {
+            const file = e.target.files?.[0];
+            if (file) {
+              setImage(file);
+              const reader = new FileReader();
+              reader.onload = (event) => {
+                const base64 = event.target?.result as string;
+                setProfile((prev) => ({ ...prev, photo: base64 }));
+              };
+              reader.readAsDataURL(file);
+            } else {
+              setImage(undefined);
+              setProfile((prev) => ({ ...prev, photo: "" }));
+            }
+          }}
           className="sr-only"
           aria-label="Upload profile photo"
         />
