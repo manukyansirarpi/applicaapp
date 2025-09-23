@@ -32,7 +32,16 @@ export default function Profile() {
   });
 
   useEffect(() => {
-    reset(profile);
+    reset(profile, {
+      keepDefaultValues: false,
+      keepValues: false,
+      keepDirty: false,
+      keepIsSubmitted: false,
+      keepTouched: false,
+      keepIsValid: false,
+      keepSubmitCount: false,
+    });
+    previousValues.current = { ...profile };
   }, [profile, reset]);
 
   const onSubmit = async () => {

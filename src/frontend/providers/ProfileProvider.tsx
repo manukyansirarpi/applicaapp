@@ -11,6 +11,7 @@ import { getProfile, saveProfile } from "../idb/idb";
 export type ProfileContextType = {
   profile: ProfileType;
   setProfile: React.Dispatch<React.SetStateAction<ProfileType>>;
+  resetProfile: () => void;
 };
 
 export const initialState = {
@@ -46,8 +47,12 @@ export default function ProfileProvider({ children }: { children: ReactNode }) {
     }
   }, [profile]);
 
+  const resetProfile = () => {
+    setProfile(initialState);
+  };
+
   return (
-    <ProfileContext.Provider value={{ profile, setProfile }}>
+    <ProfileContext.Provider value={{ profile, setProfile, resetProfile }}>
       {children}
     </ProfileContext.Provider>
   );

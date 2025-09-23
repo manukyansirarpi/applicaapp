@@ -10,6 +10,7 @@ import { getBio, saveBio } from "../idb/idb";
 type BioContextTypes = {
   bio: string;
   setBio: React.Dispatch<React.SetStateAction<string>>;
+  resetBio: () => void;
 };
 
 const BioContext = createContext<BioContextTypes | undefined>(undefined);
@@ -32,8 +33,12 @@ export default function BioProvider({ children }: { children: ReactNode }) {
     }
   }, [bio]);
 
+  const resetBio = () => {
+    setBio("");
+  };
+
   return (
-    <BioContext.Provider value={{ bio, setBio }}>
+    <BioContext.Provider value={{ bio, setBio, resetBio }}>
       {children}
     </BioContext.Provider>
   );

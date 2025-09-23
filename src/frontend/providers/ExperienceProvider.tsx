@@ -14,6 +14,7 @@ type experienceContextType =
   | {
       experiences: ExperienceType[];
       dispatch: ActionDispatch<[action: ExperienceAction]>;
+      resetExperiences: () => void;
     }
   | undefined;
 
@@ -21,6 +22,7 @@ export enum ExperienceActionTypes {
   Add = "Add",
   Remove = "Remove",
   Update = "Update",
+  Reset = "Reset",
 }
 
 type ExperienceAction =
@@ -31,6 +33,9 @@ type ExperienceAction =
   | {
       type: ExperienceActionTypes.Remove;
       id: string;
+    }
+  | {
+      type: ExperienceActionTypes.Reset;
     };
 
 const experienceReducer = (
@@ -50,6 +55,9 @@ const experienceReducer = (
           return ex.id == action.experience.id ? action.experience : ex;
         }),
       ];
+    }
+    case ExperienceActionTypes.Reset: {
+      return [];
     }
     default:
       return state;
@@ -92,8 +100,14 @@ export default function ExperienceProvider({
     }
   }, [experiences]);
 
+  const resetExperiences = () => {
+    dispatch({ type: ExperienceActionTypes.Reset });
+  };
+
   return (
-    <ExperienceContext.Provider value={{ experiences, dispatch }}>
+    <ExperienceContext.Provider
+      value={{ experiences, dispatch, resetExperiences }}
+    >
       {children}
     </ExperienceContext.Provider>
   );

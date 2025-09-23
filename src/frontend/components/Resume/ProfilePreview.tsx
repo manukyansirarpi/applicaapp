@@ -1,6 +1,7 @@
 "use client";
 
 import clsx from "clsx";
+import Image from "next/image";
 import { useProfile } from "@/frontend/providers/ProfileProvider";
 import { EmailIcon, LocationIcon, PhoneIcon, GlobeIcon } from "../../Icons";
 
@@ -24,6 +25,7 @@ const ContactItem = ({ icon, value, placeholder }: ContactItemProps) => (
 export default function ProfilePreview() {
   const { profile } = useProfile();
   const {
+    photo,
     firstName,
     lastName,
     job,
@@ -41,24 +43,38 @@ export default function ProfilePreview() {
 
   return (
     <div className="border-b-2 border-primary-500 pb-6 space-y-4">
-      <div>
-        <h1
-          className={clsx(
-            "text-heading tracking-tight",
-            hasName ? "text-primary-700" : "text-gray-300"
-          )}
-        >
-          {fullName}
-        </h1>
+      <div className="flex items-start justify-between gap-6">
+        <div className="flex-1">
+          <h1
+            className={clsx(
+              "text-heading tracking-tight",
+              hasName ? "text-primary-700" : "text-gray-300"
+            )}
+          >
+            {fullName}
+          </h1>
 
-        <p
-          className={clsx(
-            "text-section font-medium",
-            job ? "text-primary-600" : "text-gray-300"
-          )}
-        >
-          {job || "Job Title"}
-        </p>
+          <p
+            className={clsx(
+              "text-section font-medium",
+              job ? "text-primary-600" : "text-gray-300"
+            )}
+          >
+            {job || "Job Title"}
+          </p>
+        </div>
+
+        {photo && (
+          <div className="flex-shrink-0">
+            <Image
+              src={photo}
+              alt={`${fullName} profile photo`}
+              width={100}
+              height={100}
+              className="rounded-full object-cover w-30 h-30"
+            />
+          </div>
+        )}
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

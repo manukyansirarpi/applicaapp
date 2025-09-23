@@ -1,4 +1,3 @@
-// db.ts
 import { openDB } from "idb";
 import {
   EducationType,
@@ -6,7 +5,6 @@ import {
   ProfileType,
 } from "../types/ProfileTypes";
 
-// Define DB schema keys
 const DB_NAME = "ApplicaAppDB";
 const DB_VERSION = 1;
 
@@ -85,4 +83,17 @@ export async function saveBio(bio: string) {
 export async function getBio(): Promise<string | null> {
   const db = await initDB();
   return (await db.get("bio", "bio")) ?? null;
+}
+
+// ---------- RESET DATABASE ----------
+export async function resetDatabase() {
+  const db = await initDB();
+
+  // Clear all object stores
+  await Promise.all([
+    db.clear("profile"),
+    db.clear("experience"),
+    db.clear("education"),
+    db.clear("bio"),
+  ]);
 }

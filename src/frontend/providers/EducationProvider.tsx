@@ -13,6 +13,7 @@ import { getEducations, saveEducations } from "../idb/idb";
 export type EducationContextType = {
   educations: EducationType[];
   dispatch: ActionDispatch<[action: EducationAction]>;
+  resetEducations: () => void;
 };
 
 const EducationContext = createContext<EducationContextType | undefined>(
@@ -23,6 +24,7 @@ export enum EducationActionTypes {
   Add = "Add",
   Remove = "Remove",
   Update = "Update",
+  Reset = "Reset",
 }
 
 export type EducationAction =
@@ -33,6 +35,9 @@ export type EducationAction =
   | {
       type: EducationActionTypes.Remove;
       id: string;
+    }
+  | {
+      type: EducationActionTypes.Reset;
     };
 
 const educationReducer = (state: EducationType[], action: EducationAction) => {
@@ -49,6 +54,9 @@ const educationReducer = (state: EducationType[], action: EducationAction) => {
     }
     case EducationActionTypes.Remove: {
       return [...state.filter((ed) => ed.id !== action.id)];
+    }
+    case EducationActionTypes.Reset: {
+      return [];
     }
     default:
       return state;
@@ -89,8 +97,14 @@ export default function EducationProvider({
     }
   }, [educations]);
 
+  const resetEducations = () => {
+    dispatch({ type: EducationActionTypes.Reset });
+  };
+
   return (
-    <EducationContext.Provider value={{ educations, dispatch }}>
+    <EducationContext.Provider
+      value={{ educations, dispatch, resetEducations }}
+    >
       {children}
     </EducationContext.Provider>
   );
