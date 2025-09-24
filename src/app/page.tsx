@@ -46,7 +46,7 @@ export default function HomePage() {
           </p>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 reveal-on-scroll animate-fade-in-up duration-700 ease-in-out">
             <Link href="/profile">
-              <Button icon={true}>Build your Profile</Button>
+              <Button rightArrowIcon={true}>Build your Profile</Button>
             </Link>
           </div>
         </div>

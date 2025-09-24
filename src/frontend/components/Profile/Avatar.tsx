@@ -11,13 +11,13 @@ export default function Avatar() {
   const url = image ? URL.createObjectURL(image) : profile.photo;
 
   // Cleanup object URL when component unmounts or image changes
-  useEffect(() => {
-    return () => {
-      if (image) {
-        URL.revokeObjectURL(URL.createObjectURL(image));
-      }
-    };
-  }, [image]);
+  // useEffect(() => {
+  //   return () => {
+  //     if (image) {
+  //       URL.revokeObjectURL(URL.createObjectURL(image));
+  //     }
+  //   };
+  // }, [image]);
 
   return (
     <div className="flex items-center gap-6">

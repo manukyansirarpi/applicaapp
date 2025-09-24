@@ -32,20 +32,15 @@ export const ExperienceStory = ({
   return (
     <div
       className={clsx(
-        "group w-full p-6 relative",
+        "group w-full p-6 space-y-1",
         "rounded-xl shadow-sm ring-1 ring-gray-200",
         "bg-background transition-all duration-300 ease-in-out",
         "hover:shadow-md hover:border-gray-300",
-        "focus-within:ring-2",
+        "focus-within:gray-400",
         className
       )}
     >
-      <form>
-        {/* Delete button positioned absolutely */}
-        <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-          <IconButton variant="delete" onClick={() => remove(id)} />
-        </div>
-
+      <div className="flex gap-2">
         <Input
           id="title"
           name="title"
@@ -53,51 +48,57 @@ export const ExperienceStory = ({
           variant="ghost"
           placeholder="Job Title (e.g., Senior Frontend Developer)"
           value={experience.title}
+          validatable={false}
           onChange={(e) => {
             const updated = { ...experience, title: e.target.value };
             setExperience(updated);
             update(updated);
           }}
         />
-        <Input
-          id="experience-organization"
-          name="experience-organization"
-          size="sm"
-          variant="ghost"
-          placeholder="Company/Organization (e.g., Google, Microsoft)"
-          value={experience.organization}
-          onChange={(e) => {
-            const updated = { ...experience, organization: e.target.value };
-            setExperience(updated);
-            update(updated);
-          }}
-          className="text-primary-600 font-medium"
-        />
-        <TextArea
-          id="experience-description"
-          variant="ghost"
-          placeholder="Job Description - Describe your key responsibilities, achievements, and impact..."
-          value={experience.description}
-          onChange={(e) => {
-            const updated = { ...experience, description: e.target.value };
-            setExperience(updated);
-            update(updated);
-          }}
-          rows={3}
-        />
-        <Input
-          id="experience-date"
-          size="sm"
-          variant="ghost"
-          placeholder="Employment Period (e.g., Jan 2020 - Present)"
-          value={experience.date}
-          onChange={(e) => {
-            const updated = { ...experience, date: e.target.value };
-            setExperience(updated);
-            update(updated);
-          }}
-        />
-      </form>
+        <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+          <IconButton variant="delete" onClick={() => remove(id)} />
+        </div>
+      </div>
+
+      <Input
+        id="experience-organization"
+        name="experience-organization"
+        size="sm"
+        variant="ghost"
+        placeholder="Company/Organization (e.g., Google, Microsoft)"
+        value={experience.organization}
+        validatable={false}
+        onChange={(e) => {
+          const updated = { ...experience, organization: e.target.value };
+          setExperience(updated);
+          update(updated);
+        }}
+        className="text-primary-600 font-medium"
+      />
+      <TextArea
+        id="experience-description"
+        variant="ghost"
+        placeholder="Job Description - Describe your key responsibilities, achievements, and impact..."
+        value={experience.description}
+        onChange={(e) => {
+          const updated = { ...experience, description: e.target.value };
+          setExperience(updated);
+          update(updated);
+        }}
+      />
+      <Input
+        id="experience-date"
+        size="sm"
+        variant="ghost"
+        placeholder="Employment Period (e.g., Jan 2020 - Present)"
+        value={experience.date}
+        onChange={(e) => {
+          const updated = { ...experience, date: e.target.value };
+          setExperience(updated);
+          update(updated);
+        }}
+        validatable={false}
+      />
     </div>
   );
 };

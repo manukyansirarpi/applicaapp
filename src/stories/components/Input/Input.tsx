@@ -15,6 +15,7 @@ type OwnInputProps = {
   placeholder?: string;
   error?: string | FieldError | Merge<FieldError, FieldErrorsImpl> | undefined;
   disabled?: boolean;
+  validatable?: boolean;
   className?: string;
   size?: "sm" | "md" | "lg";
   variant?: "ghost" | "normal";
@@ -25,17 +26,18 @@ type OwnInputProps = {
 
 type InputProps = Omit<ComponentProps<"input">, "size"> & OwnInputProps;
 
-const globalCls = "text-body text-gray-900 w-full placeholder-gray-300";
+const globalCls =
+  "text-body text-gray-900 w-full placeholder-gray-300 rounded-md px-3 py-2.5";
 
 const normalInputCls = [
-  "px-3 py-2.5 rounded-sm transition-all duration-300 ease-in-out",
+  "transition-all duration-300 ease-in-out",
   "ring-1",
   "focus:outline-none",
   "disabled:opacity-50 disabled:cursor-not-allowed",
   "disabled:bg-gray-100",
 ];
 
-const ghostInputCls = ["p-1.5 focus-within:bg-card-background focus:outline-0"];
+const ghostInputCls = ["focus-within:bg-card-background focus:outline-0"];
 
 const fontSizes = {
   sm: "text-meta text-gray-300",
@@ -71,6 +73,7 @@ export const Input = ({
   required,
   size = "sm",
   variant = "normal",
+  validatable = true,
   value,
   ...props
 }: InputProps) => {
@@ -155,22 +158,24 @@ export const Input = ({
           </button>
         )}
       </div>
-      <div className="min-h-[20px]">
-        {helperText && !error && (
-          <p
-            id={`${id}-helper`}
-            className="text-caption text-gray-400 transition-colors duration-200 group-focus-within:text-gray-700"
-          >
-            {helperText}
-          </p>
-        )}
+      {validatable && (
+        <div className="min-h-[20px]">
+          {helperText && !error && (
+            <p
+              id={`${id}-helper`}
+              className="text-caption text-gray-400 transition-colors duration-200 group-focus-within:text-gray-700"
+            >
+              {helperText}
+            </p>
+          )}
 
-        {error && (
-          <p id={`${id}-error`} className="text-caption text-danger-400">
-            {getErrorMessage(error)}
-          </p>
-        )}
-      </div>
+          {error && (
+            <p id={`${id}-error`} className="text-caption text-danger-400">
+              {getErrorMessage(error)}
+            </p>
+          )}
+        </div>
+      )}
     </div>
   );
 };

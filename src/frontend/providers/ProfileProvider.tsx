@@ -41,12 +41,6 @@ export default function ProfileProvider({ children }: { children: ReactNode }) {
     getData();
   }, []);
 
-  useEffect(() => {
-    if (profile !== initialState) {
-      saveProfile(profile);
-    }
-  }, [profile]);
-
   const resetProfile = () => {
     setProfile(initialState);
   };

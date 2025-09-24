@@ -14,6 +14,7 @@ import { Button } from "@/stories/components/Button/Button";
 
 import { useProfile } from "@/frontend/providers/ProfileProvider";
 import { ProfileSchema, ProfileValidationType } from "@/frontend/validation";
+import { saveProfile } from "@/frontend/idb/idb";
 
 export default function Profile() {
   const router = useRouter();
@@ -28,7 +29,6 @@ export default function Profile() {
     resolver: zodResolver(ProfileSchema),
     defaultValues: profile,
     mode: "onChange",
-    reValidateMode: "onChange",
   });
 
   useEffect(() => {
@@ -71,7 +71,7 @@ export default function Profile() {
               How employers can get in touch with you
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
             <Input
               id="firstName"
               label="First Name"
@@ -90,6 +90,7 @@ export default function Profile() {
                   previousValues.current.firstName = newValue;
                 },
               })}
+              onBlur={() => saveProfile(profile)}
               required
               leftIcon={<User size={16} />}
               error={errors.firstName?.message}
@@ -113,6 +114,7 @@ export default function Profile() {
                   previousValues.current.lastName = newValue;
                 },
               })}
+              onBlur={() => saveProfile(profile)}
               required
               leftIcon={<User size={16} />}
               error={errors.lastName?.message}
@@ -136,6 +138,7 @@ export default function Profile() {
                   previousValues.current.job = newValue;
                 },
               })}
+              onBlur={() => saveProfile(profile)}
               required
               leftIcon={<Briefcase size={16} />}
               error={errors.job?.message}
@@ -160,6 +163,7 @@ export default function Profile() {
                   previousValues.current.email = newValue;
                 },
               })}
+              onBlur={() => saveProfile(profile)}
               required
               leftIcon={<Mail size={16} />}
               error={errors.email?.message}
@@ -184,6 +188,7 @@ export default function Profile() {
                   previousValues.current.phone = newValue;
                 },
               })}
+              onBlur={() => saveProfile(profile)}
               leftIcon={<Phone size={16} />}
               helperText="Include country code for international applications +1 (555) 123-4567 or +44 20 7946 0958 "
               error={errors.phone?.message}
@@ -207,6 +212,7 @@ export default function Profile() {
                   previousValues.current.location = newValue;
                 },
               })}
+              onBlur={() => saveProfile(profile)}
               leftIcon={<MapPin size={16} />}
               helperText="City and country are usually sufficient"
               error={errors.location?.message}
@@ -243,6 +249,7 @@ export default function Profile() {
                   previousValues.current.linkedin = newValue;
                 },
               })}
+              onBlur={() => saveProfile(profile)}
               error={errors.linkedin?.message}
               aria-invalid={errors.linkedin ? "true" : "false"}
             />
@@ -266,6 +273,7 @@ export default function Profile() {
                   previousValues.current.website = newValue;
                 },
               })}
+              onBlur={() => saveProfile(profile)}
               error={errors.website?.message}
               aria-invalid={errors.website ? "true" : "false"}
             />
@@ -289,6 +297,7 @@ export default function Profile() {
                   previousValues.current.github = newValue;
                 },
               })}
+              onBlur={() => saveProfile(profile)}
               error={errors.github?.message}
               aria-invalid={errors.github ? "true" : "false"}
             />
@@ -298,7 +307,7 @@ export default function Profile() {
         <section className="pt-8 border-t border-gray-200">
           <div className="flex flex-col sm:flex-row gap-4 justify-end items-center">
             <Button
-              icon={true}
+              rightArrowIcon={true}
               className={clsx(
                 "w-full sm:w-auto min-w-[140px]",
                 !isValid && "cursor-not-allowed opacity-50 pointer-events-none"

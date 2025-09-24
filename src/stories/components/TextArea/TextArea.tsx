@@ -16,24 +16,19 @@ type OwnTextAreaProps = {
 type TextAreaProps = OwnTextAreaProps & ComponentProps<"textarea">;
 
 const globalCls =
-  "w-full text-meta leading-relaxed text-gray-900 placeholder-gray-300 overflow-hidden resize-none transition-colors duration-200";
+  "w-full text-meta px-3 py-2.5 leading-relaxed rounded-md text-gray-900 placeholder-gray-300 overflow-hidden resize-none transition-colors duration-200";
 
 const normalTextAreaCls = [
-  "px-4 py-3.5 rounded-md transition-all duration-200 ease-in-out",
+  "transition-all duration-200 ease-in-out",
   "ring-1 ring-gray-200 shadow-sm",
   "focus:ring-gray-400",
   "focus:outline-none",
-  "min-h-28 md:min-h-32 lg:min-h-36",
   "disabled:opacity-50 disabled:cursor-not-allowed",
   "disabled:bg-gray-100",
   "overflow-hidden resize-none",
 ];
 
-const ghostTextAreaCls = [
-  "p-1.5",
-  "focus-within:bg-card-background",
-  "focus:outline-0",
-];
+const ghostTextAreaCls = ["focus-within:bg-card-background", "focus:outline-0"];
 
 export const TextArea = ({
   id,

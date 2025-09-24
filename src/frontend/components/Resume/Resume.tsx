@@ -1,7 +1,7 @@
 import BioPreview from "./BioPreview";
 import ExperiencePreview from "./ExperiencePreview";
 import EducationPreview from "./EducationPreview";
-import SkillsPreview from "../Skills/SkillsPreview";
+import SkillsPreview from "./SkillsPreview";
 import ProfilePreview from "./ProfilePreview";
 
 export default function Resume() {

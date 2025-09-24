@@ -28,20 +28,15 @@ export const EducationStory = ({
   return (
     <div
       className={clsx(
-        "group w-full p-6 relative",
+        "group w-full p-6 space-y-1",
         "rounded-xl shadow-sm ring-1 ring-gray-200",
         "bg-background transition-all duration-300 ease-in-out",
         "hover:shadow-md hover:border-gray-300",
-        "focus-within:ring-2",
+        "focus-within:ring-gray-300",
         className
       )}
     >
-      <form>
-        {/* Delete button positioned absolutely */}
-        <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-          <IconButton variant="delete" onClick={() => remove(id)} />
-        </div>
-
+      <div className="flex gap-2">
         <Input
           id="title"
           name="title"
@@ -54,36 +49,42 @@ export const EducationStory = ({
             seteducation(updated);
             update(updated);
           }}
+          validatable={false}
         />
-        <Input
-          id="university"
-          name="university"
-          size="md"
-          variant="ghost"
-          placeholder="University/Institution (e.g., Stanford University)"
-          value={education.university}
-          onChange={(e) => {
-            const updated = { ...education, university: e.target.value };
-            seteducation(updated);
-            update(updated);
-          }}
-          className="text-primary-600 font-medium"
-        />
-        <Input
-          id="date"
-          name="date"
-          size="sm"
-          variant="ghost"
-          placeholder="Graduation Period (e.g., 2018 - 2022)"
-          value={education.date}
-          onChange={(e) => {
-            const updated = { ...education, date: e.target.value };
-            seteducation(updated);
-            update(updated);
-          }}
-          className="text-gray-600"
-        />
-      </form>
+        <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+          <IconButton variant="delete" onClick={() => remove(id)} />
+        </div>
+      </div>
+      <Input
+        id="university"
+        name="university"
+        size="md"
+        variant="ghost"
+        placeholder="University/Institution (e.g., Stanford University)"
+        value={education.university}
+        onChange={(e) => {
+          const updated = { ...education, university: e.target.value };
+          seteducation(updated);
+          update(updated);
+        }}
+        validatable={false}
+        className="text-primary-600 font-medium"
+      />
+      <Input
+        id="date"
+        name="date"
+        size="sm"
+        variant="ghost"
+        placeholder="Graduation Period (e.g., 2018 - 2022)"
+        value={education.date}
+        onChange={(e) => {
+          const updated = { ...education, date: e.target.value };
+          seteducation(updated);
+          update(updated);
+        }}
+        validatable={false}
+        className="text-gray-600"
+      />
     </div>
   );
 };

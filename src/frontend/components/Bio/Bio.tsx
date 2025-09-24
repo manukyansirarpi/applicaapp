@@ -21,7 +21,6 @@ export default function Bio() {
             maxLength={500}
             placeholder="e.g., Experienced frontend developer with 5+ years building responsive web applications using React, TypeScript, and modern CSS. Passionate about creating intuitive user experiences and clean, maintainable code. Seeking opportunities to lead development teams and contribute to innovative projects."
             helperText="Maximum 500 characters. Write 2-3 sentences that highlight your key strengths and career focus."
-            rows={6}
             value={bio}
             onChange={(e) => setBio(e.target.value)}
           />
@@ -39,7 +38,10 @@ export default function Bio() {
               </Button>
             </Link>
             <Link href="/profile/experience">
-              <Button icon={true} className="w-full sm:w-auto min-w-[140px]">
+              <Button
+                rightArrowIcon={true}
+                className="w-full sm:w-auto min-w-[140px]"
+              >
                 Next Steps
               </Button>
             </Link>

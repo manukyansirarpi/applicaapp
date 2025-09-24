@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import { ArrowRight, ChevronRight, Loader2 } from "lucide-react";
-import { ComponentProps } from "react";
+import { ComponentProps, ReactElement } from "react";
 
 type ButtonVariant = "primary" | "secondary" | "outline" | "ghost";
 type ButtonSize = "sm" | "md" | "lg";
@@ -10,7 +10,8 @@ type OwnButtonProps = {
   size?: ButtonSize;
   fullWidth?: boolean;
   className?: string;
-  icon?: boolean;
+  rightArrowIcon?: boolean;
+  leftIcon?: ReactElement;
   disabled?: boolean;
   loading?: boolean;
 };
@@ -40,7 +41,8 @@ const baseClasses = [
 export const Button = ({
   variant = "primary",
   size = "md",
-  icon = false,
+  rightArrowIcon = false,
+  leftIcon = undefined,
   disabled = false,
   loading = false,
   fullWidth = false,
@@ -74,6 +76,9 @@ export const Button = ({
   return (
     <button disabled={disabled || loading} className={classes} {...props}>
       <span className="relative inline-flex items-center justify-center">
+        {!loading && leftIcon && (
+          <span className="inline-flex items-center">{leftIcon}</span>
+        )}
         <span className={loading ? "invisible" : ""}>{children}</span>
 
         {loading && (
@@ -84,7 +89,7 @@ export const Button = ({
           />
         )}
       </span>
-      {!loading && icon && (
+      {!loading && rightArrowIcon && (
         <span className="relative inline-flex items-center">
           <ChevronRight
             aria-hidden

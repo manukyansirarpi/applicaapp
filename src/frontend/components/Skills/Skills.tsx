@@ -22,15 +22,20 @@ export default function Skills() {
   };
 
   const addSkill = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
     const formData = new FormData(e.target as HTMLFormElement);
     const skill = formData.get("skill") as string;
-    dispatch({
-      type: SkillActionTypes.Add,
-      skill: {
-        id: uuidv4(),
-        name: skill,
-      },
-    });
+
+    if (skill && skill.trim()) {
+      dispatch({
+        type: SkillActionTypes.Add,
+        skill: {
+          id: uuidv4(),
+          name: skill.trim(),
+        },
+      });
+      e.currentTarget.reset();
+    }
   };
 
   return (
@@ -73,8 +78,11 @@ export default function Skills() {
               Back
             </Button>
           </Link>
-          <Button icon={true} className="w-full sm:w-auto min-w-[140px]">
-            Next Steps
+          <Button
+            rightArrowIcon={true}
+            className="w-full sm:w-auto min-w-[140px]"
+          >
+            Download Resume
           </Button>
         </div>
       </section>

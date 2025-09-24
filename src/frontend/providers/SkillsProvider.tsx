@@ -40,7 +40,10 @@ export type SkillAction =
 const skillsReducer = (state: SkillType[], action: SkillAction) => {
   switch (action.type) {
     case SkillActionTypes.Add: {
-      if (state.includes(action.skill)) {
+      const existingSkill = state.find(
+        (skill) => skill.name.toLowerCase() === action.skill.name.toLowerCase()
+      );
+      if (existingSkill) {
         return state;
       }
       return [...state, action.skill];
