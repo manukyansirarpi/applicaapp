@@ -65,7 +65,7 @@
   --gray-400: #5d5e6c;
   --gray-300: #4c4d58;
   --gray-200: #41414b;
-  --gray-100: #393941;
+  --gray-100: #3f3f46;
   --gray-50: #282a36;
 
   --success-50: #f0fdf4;
@@ -80,7 +80,7 @@
   --success-900: #14532d;
   --success-950: #052e16;
 
-  --background: #18181b;
+  --background: #27272a66 ;   
   --foreground: #27272a;
 }
 
