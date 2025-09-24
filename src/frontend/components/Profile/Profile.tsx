@@ -92,6 +92,7 @@ export default function Profile() {
               })}
               onBlur={() => saveProfile(profile)}
               required
+              maxLength={40}
               leftIcon={<User size={16} />}
               error={errors.firstName?.message}
               aria-invalid={errors.firstName ? "true" : "false"}
@@ -116,6 +117,7 @@ export default function Profile() {
               })}
               onBlur={() => saveProfile(profile)}
               required
+              maxLength={40}
               leftIcon={<User size={16} />}
               error={errors.lastName?.message}
               aria-invalid={errors.lastName ? "true" : "false"}

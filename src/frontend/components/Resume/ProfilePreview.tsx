@@ -47,7 +47,7 @@ export default function ProfilePreview() {
         <div className="flex-1">
           <h1
             className={clsx(
-              "text-heading tracking-tight",
+              "text-heading tracking-tight ",
               hasName ? "text-primary-700" : "text-gray-300"
             )}
           >

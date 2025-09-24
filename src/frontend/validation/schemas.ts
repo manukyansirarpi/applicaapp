@@ -8,7 +8,7 @@ export const ProfileSchema = z.object({
     .string()
     .min(1, "First name is required")
     .min(2, "First name must be at least 2 characters")
-    .max(30, "First name must be less than 30 characters")
+    .max(40, "First name must be less than 30 characters")
     .regex(
       /^[a-zA-Z\s'-]+$/,
       "First name can only contain letters, spaces, hyphens, and apostrophes"
@@ -18,7 +18,7 @@ export const ProfileSchema = z.object({
     .string()
     .min(1, "Last name is required")
     .min(2, "Last name must be at least 2 characters")
-    .max(30, "Last name must be less than 30 characters")
+    .max(40, "Last name must be less than 30 characters")
     .regex(
       /^[a-zA-Z\s'-]+$/,
       "Last name can only contain letters, spaces, hyphens, and apostrophes"
@@ -105,7 +105,7 @@ export const BioSchema = z.object({
     .string()
     .min(1, "Professional summary is required")
     .min(50, "Professional summary must be at least 50 characters")
-    .max(500, "Professional summary must be 500 characters or less")
+    .max(999, "Professional summary must be 1000 characters or less")
     .refine((val) => val.trim().length >= 50, {
       message:
         "Professional summary must be at least 50 characters (excluding spaces)",

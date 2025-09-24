@@ -1,6 +1,7 @@
 import { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { TextArea } from "./TextArea";
+import { expect } from "storybook/test";
 
+import { TextArea } from "./TextArea";
 const meta = {
   title: "Components/TextArea",
   component: TextArea,
@@ -71,6 +72,13 @@ export const Disabled: Story = {
     helperText: "This field cannot be edited",
     disabled: true,
   },
+  play: async ({ canvas, userEvent }) => {
+    const textArea = canvas.getByRole("textbox");
+
+    expect(textArea).toBeDisabled();
+    await userEvent.type(textArea, "Hello, World!");
+    expect(textArea).toHaveValue("");
+  },
 };
 
 export const LongText: Story = {
@@ -79,5 +87,20 @@ export const LongText: Story = {
     label: "Detailed Description",
     placeholder: "Provide a detailed description...",
     helperText: "No character limit for this field",
+  },
+};
+
+export const LengthTooLong: Story = {
+  args: {
+    id: "bio",
+    maxLength: 140,
+  },
+
+  play: async ({ canvas, userEvent }) => {
+    const textArea = canvas.getByRole("textbox");
+    const inputValue = "Y" + "o".repeat(140) + "!";
+
+    await userEvent.type(textArea, inputValue);
+    expect(textArea).toHaveClass("ring-danger-500");
   },
 };

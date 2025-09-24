@@ -194,6 +194,7 @@ body {
   color: var(--gray-950);
   font-family: "Inter Variable";
   font-family: sans-serif;
+  overflow-wrap: anywhere;
 }
 
 .reveal-on-scroll {

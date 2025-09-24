@@ -1,12 +1,13 @@
 import clsx from "clsx";
-import { ComponentProps, useEffect, useRef } from "react";
+import { ComponentProps, useEffect, useMemo, useRef } from "react";
+import { getLength, isTooLong } from "./utilst";
 
 type OwnTextAreaProps = {
   id: string;
   label?: string;
   helperText?: string;
   placeholder?: string;
-  maxlength?: number;
+  maxLength?: number;
   error?: string;
   variant?: "ghost" | "normal";
   disabled?: boolean;
@@ -15,13 +16,16 @@ type OwnTextAreaProps = {
 
 type TextAreaProps = OwnTextAreaProps & ComponentProps<"textarea">;
 
-const globalCls =
-  "w-full text-meta px-3 py-2.5 leading-relaxed rounded-md text-gray-900 placeholder-gray-300 overflow-hidden resize-none transition-colors duration-200";
+const globalCls = [
+  "w-full text-meta px-3 py-2.5 leading-relaxed rounded-md",
+  "text-gray-900 placeholder-gray-300 overflow-hidden",
+  "resize-none transition-colors duration-200",
+];
 
 const normalTextAreaCls = [
   "transition-all duration-200 ease-in-out",
-  "ring-1 ring-gray-200 shadow-sm",
-  "focus:ring-gray-400",
+  "ring-1 shadow-sm",
+  "invalid:ring-danger-100",
   "focus:outline-none",
   "disabled:opacity-50 disabled:cursor-not-allowed",
   "disabled:bg-gray-100",
@@ -38,14 +42,24 @@ export const TextArea = ({
   error,
   disabled,
   className,
-  maxlength,
+  maxLength,
   required,
   value,
   variant = "normal",
   ...props
 }: TextAreaProps) => {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const errorCls = error && ["ring-danger-400", "focus:ring-red-500"];
+
+  const tooLong = useMemo(
+    () => isTooLong(value, maxLength),
+    [value, maxLength]
+  );
+  const length = useMemo(() => getLength(value), [value]);
+
+  const errorCls = clsx(
+    (tooLong || error) && ["ring-danger-400", "focus:ring-danger-400  "],
+    !tooLong && !error && "ring-gray-200 focus:ring-gray-400"
+  );
 
   useEffect(() => {
     handleInput();
@@ -60,7 +74,7 @@ export const TextArea = ({
   };
 
   return (
-    <div className="w-full space-y-3">
+    <div className="w-full">
       {label && (
         <label
           className="block text-label font-medium text-gray-700"
@@ -86,8 +100,9 @@ export const TextArea = ({
           variant == "ghost" && ghostTextAreaCls,
           errorCls
         )}
-        defaultValue={value}
-        maxLength={maxlength}
+        value={value}
+        onChange={props.onChange}
+        maxLength={maxLength}
         aria-invalid={!!error}
         aria-errormessage={error ? `${id}-error` : undefined}
         aria-describedby={
@@ -98,22 +113,34 @@ export const TextArea = ({
         onInput={() => handleInput()}
         {...props}
       />
-      {helperText && !error && (
-        <p
-          id={`${id}-helper`}
-          className="text-meta text-gray-600 leading-relaxed"
-        >
-          {helperText}
-        </p>
-      )}
-      {error && (
-        <p
-          id={`${id}-error`}
-          className="text-meta text-danger-500 leading-relaxed"
-        >
-          {error}
-        </p>
-      )}
+      <div className="flex justify-between">
+        {helperText && !error && (
+          <p
+            id={`${id}-helper`}
+            className="text-caption text-gray-600 leading-relaxed"
+          >
+            {helperText}
+          </p>
+        )}
+        {error && (
+          <p
+            id={`${id}-error`}
+            className="text-caption text-danger-400 leading-relaxed"
+          >
+            {error}
+          </p>
+        )}{" "}
+        {maxLength && (
+          <p
+            className={clsx(
+              tooLong ? "text-danger-400" : "text-gray-600",
+              "text-caption"
+            )}
+          >
+            <span data-testid="length">{length}</span>/{maxLength}
+          </p>
+        )}
+      </div>
     </div>
   );
 };
