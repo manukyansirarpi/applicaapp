@@ -20,7 +20,6 @@ export const Default: Story = {
     helperText:
       "Maximum 500 characters. Write 2-3 sentences that highlight your key strengths.",
     maxLength: 500,
-    rows: 6,
   },
 };
 
@@ -32,7 +31,6 @@ export const WithLabel: Story = {
     helperText:
       "Provide a clear description of what you built and the technologies used.",
     maxLength: 1000,
-    rows: 4,
   },
 };
 
@@ -43,7 +41,6 @@ export const Required: Story = {
     placeholder: "Write your cover letter here...",
     helperText: "This field is required for your application.",
     required: true,
-    rows: 8,
   },
 };
 
@@ -54,7 +51,6 @@ export const WithError: Story = {
     placeholder: "Enter your bio",
     error: "Bio must be at least 50 characters long",
     helperText: "This will be shown if there's no error",
-    rows: 4,
   },
 };
 
@@ -64,7 +60,6 @@ export const Ghost: Story = {
     label: "Notes",
     placeholder: "Add any additional notes...",
     variant: "ghost",
-    rows: 3,
   },
 };
 
@@ -75,7 +70,6 @@ export const Disabled: Story = {
     placeholder: "This field is disabled",
     helperText: "This field cannot be edited",
     disabled: true,
-    rows: 4,
   },
 };
 
@@ -85,6 +79,5 @@ export const LongText: Story = {
     label: "Detailed Description",
     placeholder: "Provide a detailed description...",
     helperText: "No character limit for this field",
-    rows: 10,
   },
 };

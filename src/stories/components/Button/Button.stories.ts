@@ -52,6 +52,6 @@ export const Large: Story = {
 
 export const Icon: Story = {
   args: {
-    icon: true,
+    rightArrowIcon: true,
   },
 };
