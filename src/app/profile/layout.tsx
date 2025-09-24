@@ -21,8 +21,8 @@ export default function ProfileLayout({
           <EducationProvider>
             <SkillsProvider>
               <div className="min-h-[calc(100vh-4rem)] mx-auto grid grid-cols-1 lg:grid-cols-2">
-                <div className="pt-8 pb-8 pl-4 sm:pl-10">
-                  <div className="pr-2 pl-2 sm:pr-8 sm:pl-8 space-y-4">
+                <div className="pt-8 pb-8 pl-4 sm:pl-10 bg-foreground m-4 rounded-md">
+                  <div className="pr-2 pl-2 sm:pr-8 sm:pl-8 space-y-4 ">
                     <ProfileBreadcrumb />
                     <PreviewButton />
                     {children}
