@@ -8,7 +8,7 @@ import {
   useRef,
 } from "react";
 import { EducationType } from "../types/ProfileTypes";
-import { getEducations, saveEducations } from "../idb/idb";
+import { deleteEducation, getEducations, saveEducations } from "../idb/idb";
 
 export type EducationContextType = {
   educations: EducationType[];
@@ -53,6 +53,7 @@ const educationReducer = (state: EducationType[], action: EducationAction) => {
       ];
     }
     case EducationActionTypes.Remove: {
+      deleteEducation(action.id);
       return [...state.filter((ed) => ed.id !== action.id)];
     }
     case EducationActionTypes.Reset: {

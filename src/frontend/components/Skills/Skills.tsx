@@ -8,6 +8,8 @@ import {
   useSkills,
   SkillActionTypes,
 } from "@/frontend/providers/SkillsProvider";
+import { Input } from "@/stories/components/Input/Input";
+import { FormEvent } from "react";
 
 export default function Skills() {
   const { skills, dispatch } = useSkills();
@@ -19,7 +21,9 @@ export default function Skills() {
     });
   };
 
-  const addSkill = (skill: string) => {
+  const addSkill = (e: FormEvent<HTMLFormElement>) => {
+    const formData = new FormData(e.target as HTMLFormElement);
+    const skill = formData.get("skill") as string;
     dispatch({
       type: SkillActionTypes.Add,
       skill: {
@@ -35,7 +39,14 @@ export default function Skills() {
         title="Skills & Expertise"
         subtitle="Showcase your technical skills and professional expertise to potential employers"
       />
-      <form>{/* <Input id="skill" /> */}</form>
+      <form onSubmit={(e) => addSkill(e)}>
+        <Input
+          id="skill"
+          name="skill"
+          helperText="Type a skill and press enter"
+          label="Add Skill"
+        />
+      </form>
       <div className="flex gap-3 flex-wrap">
         {skills.length > 0 ? (
           skills.map((skill) => (

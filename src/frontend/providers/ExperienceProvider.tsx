@@ -8,7 +8,12 @@ import {
   useRef,
 } from "react";
 import { ExperienceType } from "../types/ProfileTypes";
-import { getExperiences, saveExperiences } from "../idb/idb";
+import {
+  deleteEducation,
+  deleteExperience,
+  getExperiences,
+  saveExperiences,
+} from "../idb/idb";
 
 type experienceContextType =
   | {
@@ -47,6 +52,7 @@ const experienceReducer = (
       return [...state, action.experience];
     }
     case ExperienceActionTypes.Remove: {
+      deleteExperience(action.id);
       return [...state.filter((e) => e.id !== action.id)];
     }
     case ExperienceActionTypes.Update: {

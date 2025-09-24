@@ -93,12 +93,12 @@ export async function getBio(): Promise<string | null> {
 
 export async function saveSkills(skills: SkillType[]) {
   const db = await initDB();
-  await Promise.all(skills.map(async (skill) => db.put("skill", skill)));
+  await Promise.all(skills.map(async (skill) => db.put("skills", skill)));
 }
 
 export async function getSkills(): Promise<SkillType[]> {
   const db = await initDB();
-  return (await db.get("skills", "skills")) ?? [];
+  return (await db.getAll("skills")) ?? [];
 }
 
 export async function deleteSkill(id: string) {

@@ -8,7 +8,7 @@ import {
   useRef,
 } from "react";
 import { SkillType } from "../types/ProfileTypes";
-import { getSkills, saveSkills } from "../idb/idb";
+import { deleteSkill, getSkills, saveSkills } from "../idb/idb";
 
 export type SkillsContextType =
   | {
@@ -46,6 +46,7 @@ const skillsReducer = (state: SkillType[], action: SkillAction) => {
       return [...state, action.skill];
     }
     case SkillActionTypes.Remove: {
+      deleteSkill(action.id);
       return [...state.filter((skill) => skill.id !== action.id)];
     }
     case SkillActionTypes.Reset: {
