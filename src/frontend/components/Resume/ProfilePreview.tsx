@@ -15,7 +15,7 @@ const ContactItem = ({ icon, value, placeholder }: ContactItemProps) => (
   <div className="flex items-center gap-2">
     <div className="text-primary-600 flex-shrink-0">{icon}</div>
     <span
-      className={clsx("text-body", !value ? "text-gray-300" : "text-gray-700")}
+      className={clsx("text-body", !value ? "text-gray-500" : "text-gray-900")}
     >
       {value || placeholder}
     </span>
@@ -48,7 +48,7 @@ export default function ProfilePreview() {
           <h1
             className={clsx(
               "text-heading tracking-tight ",
-              hasName ? "text-primary-700" : "text-gray-300"
+              hasName ? "text-gray-900" : "text-gray-500"
             )}
           >
             {fullName}
@@ -57,7 +57,7 @@ export default function ProfilePreview() {
           <p
             className={clsx(
               "text-section font-medium",
-              job ? "text-primary-600" : "text-gray-300"
+              job ? "text-gray-900" : "text-gray-500"
             )}
           >
             {job || "Job Title"}

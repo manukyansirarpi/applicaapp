@@ -31,13 +31,15 @@ const globalCls =
 
 const normalInputCls = [
   "transition-all duration-300 ease-in-out",
-  "ring-1",
+  "ring-1 focus:ring-1",
   "focus:outline-none",
   "disabled:opacity-50 disabled:cursor-not-allowed",
   "disabled:bg-gray-100",
 ];
 
-const ghostInputCls = ["focus-within:bg-card-background focus:outline-0"];
+const ghostInputCls = [
+  "focus-within:bg-card-background focus:outline-0 dark:focus-within:bg-transparent dark:focus:ring-1 dark:focus:ring-gray-50",
+];
 
 const fontSizes = {
   sm: "text-meta text-gray-300",

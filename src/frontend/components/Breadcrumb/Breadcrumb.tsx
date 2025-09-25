@@ -21,10 +21,9 @@ export default function ProfileBreadcrumb() {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Breadcrumb" className="mb-8">
-      <ol className="flex items-center gap-1 text-meta text-gray-600">
+    <nav aria-label="Breadcrumb">
+      <ul className="flex gap-1 text-meta text-gray-600 h-16 px-8">
         {Crumbs.map((crumb, index) => {
-          const isLast = index === Crumbs.length - 1;
           const isCurrent = crumb.href === pathname;
 
           return (
@@ -32,14 +31,14 @@ export default function ProfileBreadcrumb() {
               {index > 0 && (
                 <ChevronRight
                   aria-hidden="true"
-                  className="mx-2 h-3 w-3 text-gray-400 flex-shrink-0"
+                  className="mx-2 h-3 w-8 text-gray-400 flex-shrink-0"
                 />
               )}
               <Link
                 href={crumb.href}
                 aria-current={isCurrent ? "page" : undefined}
                 className={clsx(
-                  "transition-colors duration-200",
+                  "transition-colors duration-200   h-16 flex items-center",
                   "focus:outline-none",
                   isCurrent && ["text-primary-700 font-semibold"],
                   !isCurrent && ["text-gray-600 hover:text-gray-900"]
@@ -50,7 +49,7 @@ export default function ProfileBreadcrumb() {
             </li>
           );
         })}
-      </ol>
+      </ul>
     </nav>
   );
 }

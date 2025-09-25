@@ -32,7 +32,11 @@ const normalTextAreaCls = [
   "overflow-hidden resize-none",
 ];
 
-const ghostTextAreaCls = ["focus-within:bg-card-background", "focus:outline-0"];
+const ghostTextAreaCls = [
+  "focus-within:bg-card-background",
+  "focus:outline-0",
+  "dark:focus-within:bg-transparent dark:focus:ring-1 dark:focus:ring-gray-50",
+];
 
 export const TextArea = ({
   id,

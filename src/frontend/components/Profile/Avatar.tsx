@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Image from "next/image";
 
 import AvatarIcon from "./AvatarIcon";
@@ -10,17 +10,8 @@ export default function Avatar() {
 
   const url = image ? URL.createObjectURL(image) : profile.photo;
 
-  // Cleanup object URL when component unmounts or image changes
-  // useEffect(() => {
-  //   return () => {
-  //     if (image) {
-  //       URL.revokeObjectURL(URL.createObjectURL(image));
-  //     }
-  //   };
-  // }, [image]);
-
   return (
-    <div className="flex items-center gap-6">
+    <div className="flex items-center gap-6 p-6 rounded-xl border border-dashed border-gray-200">
       <label
         htmlFor="avatar"
         className="group cursor-pointer transition-all duration-200 hover:scale-105 rounded-full"
