@@ -21,7 +21,7 @@ export default function ProfileBreadcrumb() {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Breadcrumb">
+    <nav aria-label="Breadcrumb" className="hidden sm:block">
       <ul className="flex gap-1 text-meta text-gray-600 h-16">
         {Crumbs.map((crumb, index) => {
           const isCurrent = crumb.href === pathname;
