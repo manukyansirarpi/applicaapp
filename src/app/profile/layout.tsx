@@ -20,14 +20,14 @@ export default function ProfileLayout({
         <ExperienceProvider>
           <EducationProvider>
             <SkillsProvider>
-              <div className="min-h-[calc(100vh-4rem)] mx-auto grid grid-cols-1 lg:grid-cols-2">
+              <div className="min-h-[calc(100vh-4rem)] mx-auto grid grid-cols-1 lg:grid-cols-2 bg-card-background dark:bg-background">
                 <div className="mt-0 m-4">
                   <ProfileBreadcrumb />
                   <PreviewButton />
                   <div className="bg-foreground p-8 rounded-md">{children}</div>
                 </div>
 
-                <div className="hidden lg:block m-4">
+                <div className="hidden lg:block m-4 ">
                   <div className="mb-4">
                     <ResetButton />
                   </div>
