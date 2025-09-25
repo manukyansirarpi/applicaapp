@@ -49,7 +49,7 @@ export default function Profile() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto">
+    <>
       <HeadingGroup
         title="Personal Information"
         subtitle="Your basic details and contact information"
@@ -306,12 +306,12 @@ export default function Profile() {
           </div>
         </section>
 
-        <section className="pt-8 border-t border-gray-200">
+        <section className="pt-8">
           <div className="flex flex-col sm:flex-row gap-4 justify-end items-center">
             <Button
               rightArrowIcon={true}
               className={clsx(
-                "w-full sm:w-auto min-w-[140px]",
+                "sm:w-40 w-full",
                 !isValid && "cursor-not-allowed opacity-50 pointer-events-none"
               )}
             >
@@ -320,6 +320,6 @@ export default function Profile() {
           </div>
         </section>
       </form>
-    </div>
+    </>
   );
 }

@@ -38,7 +38,7 @@ export default function Education() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto">
+    <>
       <HeadingGroup
         title="Education"
         subtitle="Highlight your academic qualifications and achievements"
@@ -74,27 +74,17 @@ export default function Education() {
         )}
 
         {/* Form Actions */}
-        <section className="pt-8 border-t border-gray-200">
+        <section className="pt-8">
           <div className="flex flex-col sm:flex-row gap-4 justify-between items-center">
-            <Link href="/profile/experience">
-              <Button
-                variant="secondary"
-                className="w-full sm:w-auto min-w-[120px]"
-              >
-                Back
-              </Button>
-            </Link>
-            <Link href="/profile/skills">
-              <Button
-                rightArrowIcon={true}
-                className="w-full sm:w-auto min-w-[140px]"
-              >
-                Next Steps
-              </Button>
-            </Link>
+            <Button variant="secondary" className="sm:w-40 w-full">
+              <Link href="/profile/experience">Back</Link>
+            </Button>
+            <Button rightArrowIcon={true} className="sm:w-40 w-full">
+              <Link href="/profile/skills">Next Steps</Link>
+            </Button>
           </div>
         </section>
       </div>
-    </div>
+    </>
   );
 }

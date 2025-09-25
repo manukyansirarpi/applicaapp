@@ -133,12 +133,12 @@ export const TextArea = ({
           >
             {error}
           </p>
-        )}{" "}
+        )}
         {maxLength && (
           <p
             className={clsx(
               tooLong ? "text-danger-400" : "text-gray-600",
-              "text-caption"
+              "text-caption w-16 text-right"
             )}
           >
             <span data-testid="length">{length}</span>/{maxLength}

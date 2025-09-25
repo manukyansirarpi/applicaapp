@@ -4,7 +4,7 @@ import ThemeToggle from "../ThemeToggle/ThemeToggle";
 export default function Header() {
   return (
     <header className="border-b border-gray-200 bg-background">
-      <div className="mx-auto px-12 h-16 flex items-center justify-between">
+      <div className="mx-auto px-2 sm:px-4 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 group">
           <div className="text-section font-bold flex gap-1 group-hover:opacity-80 transition-opacity duration-200">
             <span className="text-gray-900">Applica</span>

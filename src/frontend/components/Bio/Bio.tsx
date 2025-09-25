@@ -36,7 +36,7 @@ export default function Bio() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto">
+    <>
       <HeadingGroup
         title="Professional Summary"
         subtitle="Tell employers who you are and what you bring to the table"
@@ -53,19 +53,14 @@ export default function Bio() {
         />
 
         {/* Form Actions */}
-        <section className="pt-8 border-t border-gray-200">
+        <section className="pt-8">
           <div className="flex flex-col sm:flex-row gap-4 justify-between items-center">
-            <Link href="/profile">
-              <Button
-                variant="secondary"
-                className="w-full sm:w-auto min-w-[120px]"
-              >
-                Back
-              </Button>
-            </Link>
+            <Button variant="secondary" className="sm:w-40 w-full">
+              <Link href="/profile">Back</Link>
+            </Button>
             <Button
               rightArrowIcon={true}
-              className="w-full sm:w-auto min-w-[140px]"
+              className="sm:w-40 w-full"
               disabled={error !== ""}
             >
               Next Steps
@@ -73,6 +68,6 @@ export default function Bio() {
           </div>
         </section>
       </form>
-    </div>
+    </>
   );
 }

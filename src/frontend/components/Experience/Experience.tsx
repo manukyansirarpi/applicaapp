@@ -39,7 +39,7 @@ export default function Experience() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto">
+    <>
       <HeadingGroup
         title="Work Experience"
         subtitle="Build your professional story with your work history"
@@ -76,27 +76,17 @@ export default function Experience() {
         )}
 
         {/* Form Actions */}
-        <section className="pt-8 border-t border-gray-200">
+        <section className="pt-8">
           <div className="flex flex-col sm:flex-row gap-4 justify-between items-center">
-            <Link href="/profile/bio">
-              <Button
-                variant="secondary"
-                className="w-full sm:w-auto min-w-[120px]"
-              >
-                Back
-              </Button>
-            </Link>
-            <Link href="/profile/education">
-              <Button
-                rightArrowIcon={true}
-                className="w-full sm:w-auto min-w-[140px]"
-              >
-                Next Steps
-              </Button>
-            </Link>
+            <Button variant="secondary" className="sm:w-40 w-full">
+              <Link href="/profile/bio"> Back</Link>
+            </Button>
+            <Button rightArrowIcon={true} className="sm:w-40 w-full">
+              <Link href="/profile/education">Next Steps</Link>
+            </Button>
           </div>
         </section>
       </div>
-    </div>
+    </>
   );
 }

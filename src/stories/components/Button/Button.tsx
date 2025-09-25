@@ -30,7 +30,7 @@ const variantsCls = {
 
 const baseClasses = [
   "inline-flex items-center justify-center gap-2",
-  "font-medium rounded-lg",
+  "font-medium rounded-md",
   "transition-all duration-300 ease-in-out",
   "disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none",
   "active:scale-[0.98]",

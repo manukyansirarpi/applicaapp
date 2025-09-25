@@ -6,12 +6,12 @@ interface ExperienceEmptyStateProps {
   onAddExperience: () => void;
 }
 
-export default function ExperienceEmptyState({
+export default function ExperiexnceEmptyState({
   onAddExperience,
 }: ExperienceEmptyStateProps) {
   return (
-    <div className="text-center py-12 px-6 bg-card-background rounded-xl border-2 border-dashed border-gray-200">
-      <div className="max-w-md mx-auto">
+    <div className="text-center p-4 sm:py-12 sm:px-6 bg-card-background rounded-xl border-2 border-dashed border-gray-200">
+      <div className="mx-auto">
         <div className="w-16 h-16 mx-auto mb-4 bg-gray-200 rounded-full flex items-center justify-center">
           <BriefcaseBusiness />
         </div>

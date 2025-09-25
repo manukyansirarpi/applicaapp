@@ -43,17 +43,15 @@ export default function ResetButton() {
   };
 
   return (
-    <div className="flex justify-end">
-      <Button
-        variant="outline"
-        size="sm"
-        className="min-w-40"
-        onClick={handleReset}
-        loading={isLoading}
-        disabled={isLoading}
-      >
-        Reset
-      </Button>
-    </div>
+    <Button
+      variant="outline"
+      size="sm"
+      className="sm:w-40 w-full"
+      onClick={handleReset}
+      loading={isLoading}
+      disabled={isLoading}
+    >
+      Reset
+    </Button>
   );
 }
