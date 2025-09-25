@@ -24,7 +24,7 @@ export default function ProfileLayout({
                 <div className="mt-4 mx-4 grid grid-rows-[auto_auto_1fr] lg:grid-rows-[auto_1fr]">
                   <ProfileBreadcrumb />
                   <PreviewButton />
-                  <div className="bg-foreground p-4 sm:p-8 rounded-md">
+                  <div className="bg-foreground p-4 sm:p-8 rounded-md @container">
                     {children}
                   </div>
                 </div>
@@ -35,7 +35,7 @@ export default function ProfileLayout({
                       <ResetButton />
                     </div>
                   </div>
-                  <div className="bg-foreground p-8 rounded-md min-h-[calc(100vh-9rem)]">
+                  <div className="bg-foreground p-8 rounded-md min-h-[calc(100vh-10rem)] @container">
                     <Resume />
                   </div>
                 </div>
