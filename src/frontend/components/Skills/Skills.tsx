@@ -10,6 +10,7 @@ import {
 } from "@/frontend/providers/SkillsProvider";
 import { Input } from "@/stories/components/Input/Input";
 import { FormEvent } from "react";
+import DownloadCVButton from "../Resume/DownloadCVButton";
 
 export default function Skills() {
   const { skills, dispatch } = useSkills();
@@ -73,9 +74,7 @@ export default function Skills() {
           <Button variant="secondary" className="sm:w-40 w-full">
             <Link href="/profile/education">Back</Link>
           </Button>
-          <Button rightArrowIcon={true} className="sm:w-40 w-full">
-            Download CV
-          </Button>
+          <DownloadCVButton />
         </div>
       </section>
     </div>

@@ -1,6 +1,6 @@
 "use client";
 import ProfileBreadcrumb from "@/frontend/components/Breadcrumb/Breadcrumb";
-import PreviewButton from "@/frontend/components/Resume/PreviewButton";
+import ActionButtons from "@/frontend/components/Resume/ActionButtons";
 import ResetButton from "@/frontend/components/Resume/ResetButton";
 import Resume from "@/frontend/components/Resume/Resume";
 import BioProvider from "@/frontend/providers/BioProvider";
@@ -23,7 +23,7 @@ export default function ProfileLayout({
               <div className="min-h-[calc(100vh-4rem)] mx-auto grid grid-cols-1 lg:grid-cols-2 bg-card-background dark:bg-background">
                 <div className="mt-4 mx-4 grid grid-rows-[auto_auto_1fr] lg:grid-rows-[auto_1fr]">
                   <ProfileBreadcrumb />
-                  <PreviewButton />
+                  <ActionButtons />
                   <div className="bg-foreground p-4 sm:p-8 rounded-md @container">
                     {children}
                   </div>

@@ -96,7 +96,7 @@ export const ExperienceStory = ({
           }}
           validatable={false}
         />
-        <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+        <div className="absolute top-4 right-4 group-focus-within:opacity-100 opacity-0 group-hover:opacity-100 transition-opacity duration-200 ">
           <IconButton variant="delete" onClick={() => remove(id)} />
         </div>
       </div>

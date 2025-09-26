@@ -33,7 +33,6 @@ export async function initDB() {
 
 // ---------- PROFILE ----------
 export async function saveProfile(profile: ProfileType) {
-  debugger;
   const db = await initDB();
   await db.put("profile", profile, "profile");
 }
