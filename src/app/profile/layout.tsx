@@ -21,7 +21,7 @@ export default function ProfileLayout({
           <EducationProvider>
             <SkillsProvider>
               <div className="min-h-[calc(100vh-4rem)] mx-auto grid grid-cols-1 lg:grid-cols-2 bg-card-background dark:bg-background">
-                <div className="mt-4 mx-4 grid grid-rows-[auto_auto_1fr] lg:grid-rows-[auto_1fr]">
+                <div className="m-4 grid grid-rows-[auto_auto_1fr] lg:grid-rows-[auto_1fr]">
                   <ProfileBreadcrumb />
                   <ActionButtons />
                   <div className="bg-foreground p-4 sm:p-8 rounded-md @container">

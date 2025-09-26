@@ -21,7 +21,7 @@ export default function PreviewButton() {
         } lg:hidden w-9/10 h-full fixed  md:w-4/6 bg-white top-0 right-0 flex flex-col transform transition-transform duration-300 ease-in-out z-50 shadow-2xl`}
       >
         <div className="flex-1 overflow-y-auto">
-          <div className="bg-foreground p-8 min-h-[calc(100vh-10rem)] @container ">
+          <div className="bg-foreground p-8 min-h-[calc(100vh-10rem)] h-full  @container ">
             <Resume />
           </div>
         </div>
