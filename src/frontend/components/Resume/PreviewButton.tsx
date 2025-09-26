@@ -20,7 +20,7 @@ export default function PreviewButton() {
           isOpen ? "translate-x-0" : "translate-x-full"
         } lg:hidden w-9/10 h-full fixed  md:w-4/6 bg-white top-0 right-0 flex flex-col transform transition-transform duration-300 ease-in-out z-50 shadow-2xl`}
       >
-        <div className="flex-1 overflow-y-auto">
+        <div className="flex-1 overflow-y-auto bg-foreground">
           <div className="bg-foreground p-8 min-h-[calc(100vh-10rem)] h-full  @container ">
             <Resume />
           </div>
