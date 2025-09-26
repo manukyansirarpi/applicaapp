@@ -238,7 +238,8 @@ input[type="email"]:-webkit-autofill,
 input[type="password"]:-webkit-autofill,
 input[type="search"]:-webkit-autofill,
 input[type="tel"]:-webkit-autofill,
-input[type="url"]:-webkit-autofill {
+input[type="url"]:-webkit-autofill,
+input:-internal-autofill-selected {
   -webkit-text-fill-color: inherit !important;
   background-color: transparent !important;
   background-image: none !important;

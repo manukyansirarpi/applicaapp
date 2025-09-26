@@ -26,8 +26,7 @@ type OwnInputProps = {
 
 type InputProps = Omit<ComponentProps<"input">, "size"> & OwnInputProps;
 
-const globalCls =
-  "text-body text-gray-900 w-full placeholder-gray-300 rounded-md px-3 py-2.5";
+const globalCls = "text-body text-gray-900 w-full placeholder-gray-300 ";
 
 const normalInputCls = [
   "transition-all duration-300 ease-in-out",
@@ -35,16 +34,15 @@ const normalInputCls = [
   "focus:outline-none",
   "disabled:opacity-50 disabled:cursor-not-allowed",
   "disabled:bg-gray-100",
+  "px-3 py-2.5 rounded-md",
 ];
 
-const ghostInputCls = [
-  "focus-within:bg-card-background focus:outline-0 dark:focus-within:bg-transparent dark:focus:ring-1 dark:focus:ring-gray-50",
-];
+const ghostInputCls = ["focus:outline-0"];
 
 const fontSizes = {
-  sm: "text-meta text-gray-300",
+  sm: "text-meta text-gray-900",
   md: "text-body text-gray-700",
-  lg: "text-label text-gray-900",
+  lg: "text-label text-gray-500",
 };
 
 const getErrorMessage = (
@@ -94,7 +92,7 @@ export const Input = ({
   );
 
   return (
-    <div className={clsx("group space-y-2 w-full text-gray-400", outerCls)}>
+    <div className={clsx("group space-y-2 w-full", outerCls)}>
       {label && (
         <label
           className={clsx(

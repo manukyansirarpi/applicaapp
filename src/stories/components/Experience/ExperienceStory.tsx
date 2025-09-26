@@ -30,23 +30,23 @@ export const ExperienceStory = ({
     date,
   });
   return (
-    <div
-      className={clsx(
-        "group w-full p-6 space-y-1",
-        "rounded-xl shadow-sm ring-1 ring-gray-200",
-        "bg-background transition-all duration-300 ease-in-out",
-        "hover:shadow-md hover:border-gray-300",
-        "focus-within:gray-400",
-        className
-      )}
-    >
-      <div className="flex gap-2">
+    <div>
+      <div
+        className={clsx(
+          "group w-full p-4 relative space-y-2",
+          "rounded-md",
+          "transition-all duration-300 ease-in-out",
+          "hover:bg-card-background",
+          "focus-within:bg-card-background  ",
+          className
+        )}
+      >
         <Input
           id="title"
           name="title"
           size="md"
           variant="ghost"
-          placeholder="Job Title (e.g., Senior Frontend Developer)"
+          placeholder="Your position (e.g., Senior Fullstack developer)"
           value={experience.title}
           validatable={false}
           onChange={(e) => {
@@ -54,51 +54,53 @@ export const ExperienceStory = ({
             setExperience(updated);
             update(updated);
           }}
+          className="font-bold"
         />
-        <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+
+        <Input
+          id="experience-organization"
+          name="experience-organization"
+          size="md"
+          variant="ghost"
+          placeholder="Your Company (e.g., Google, Microsoft)"
+          value={experience.organization}
+          validatable={false}
+          onChange={(e) => {
+            const updated = { ...experience, organization: e.target.value };
+            setExperience(updated);
+            update(updated);
+          }}
+          className="font-medium"
+        />
+        <TextArea
+          id="experience-description"
+          variant="ghost"
+          placeholder="Your impressive achievements (e.g., Key responsibilities, achievements, and impact..."
+          value={experience.description}
+          onChange={(e) => {
+            const updated = { ...experience, description: e.target.value };
+            setExperience(updated);
+            update(updated);
+          }}
+        />
+        <Input
+          id="experience-date"
+          size="sm"
+          variant="ghost"
+          placeholder="Employment Period (e.g., Jan 2020 - Present)"
+          value={experience.date}
+          onChange={(e) => {
+            const updated = { ...experience, date: e.target.value };
+            setExperience(updated);
+            update(updated);
+          }}
+          validatable={false}
+        />
+        <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
           <IconButton variant="delete" onClick={() => remove(id)} />
         </div>
       </div>
-
-      <Input
-        id="experience-organization"
-        name="experience-organization"
-        size="sm"
-        variant="ghost"
-        placeholder="Company/Organization (e.g., Google, Microsoft)"
-        value={experience.organization}
-        validatable={false}
-        onChange={(e) => {
-          const updated = { ...experience, organization: e.target.value };
-          setExperience(updated);
-          update(updated);
-        }}
-        className="text-primary-600 font-medium"
-      />
-      <TextArea
-        id="experience-description"
-        variant="ghost"
-        placeholder="Job Description - Describe your key responsibilities, achievements, and impact..."
-        value={experience.description}
-        onChange={(e) => {
-          const updated = { ...experience, description: e.target.value };
-          setExperience(updated);
-          update(updated);
-        }}
-      />
-      <Input
-        id="experience-date"
-        size="sm"
-        variant="ghost"
-        placeholder="Employment Period (e.g., Jan 2020 - Present)"
-        value={experience.date}
-        onChange={(e) => {
-          const updated = { ...experience, date: e.target.value };
-          setExperience(updated);
-          update(updated);
-        }}
-        validatable={false}
-      />
+      <div className="border-b h-[1px] border-gray-200 mt-4"></div>
     </div>
   );
 };

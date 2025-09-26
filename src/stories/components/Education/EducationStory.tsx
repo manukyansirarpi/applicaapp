@@ -28,33 +28,29 @@ export const EducationStory = ({
   return (
     <div
       className={clsx(
-        "group w-full p-6 space-y-1",
-        "rounded-xl shadow-sm ring-1 ring-gray-200",
-        "bg-background transition-all duration-300 ease-in-out",
-        "hover:shadow-md hover:border-gray-300",
-        "focus-within:ring-gray-300",
+        "group w-full p-4 relativ space-y-2",
+        "rounded-md",
+        "transition-all duration-300 ease-in-out",
+        "hover:bg-card-background",
+        "focus-within:bg-card-background",
         className
       )}
     >
-      <div className="flex gap-2">
-        <Input
-          id="title"
-          name="title"
-          size="lg"
-          variant="ghost"
-          placeholder="Degree/Qualification (e.g., Bachelor of Computer Science)"
-          value={education.title}
-          onChange={(e) => {
-            const updated = { ...education, title: e.target.value };
-            seteducation(updated);
-            update(updated);
-          }}
-          validatable={false}
-        />
-        <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-          <IconButton variant="delete" onClick={() => remove(id)} />
-        </div>
-      </div>
+      <Input
+        id="title"
+        name="title"
+        size="md"
+        variant="ghost"
+        placeholder="Degree/Qualification (e.g., Bachelor of Computer Science)"
+        value={education.title}
+        onChange={(e) => {
+          const updated = { ...education, title: e.target.value };
+          seteducation(updated);
+          update(updated);
+        }}
+        validatable={false}
+        className="font-bold"
+      />
       <Input
         id="university"
         name="university"
@@ -68,7 +64,6 @@ export const EducationStory = ({
           update(updated);
         }}
         validatable={false}
-        className="text-primary-600 font-medium"
       />
       <Input
         id="date"
@@ -85,6 +80,9 @@ export const EducationStory = ({
         validatable={false}
         className="text-gray-600"
       />
+      <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+        <IconButton variant="delete" onClick={() => remove(id)} />
+      </div>
     </div>
   );
 };
