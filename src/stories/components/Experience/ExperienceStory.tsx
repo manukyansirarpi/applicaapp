@@ -37,7 +37,7 @@ export const ExperienceStory = ({
           "rounded-md",
           "transition-all duration-300 ease-in-out",
           "hover:bg-card-background",
-          "focus-within:bg-card-background  ",
+          "focus-within:bg-card-background",
           className
         )}
       >

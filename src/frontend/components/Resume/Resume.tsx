@@ -6,7 +6,7 @@ import ProfilePreview from "./ProfilePreview";
 
 export default function Resume() {
   return (
-    <div className="text-gray-900 space-y-8">
+    <div className="text-gray-900 space-y-8 @container">
       <ProfilePreview />
       <BioPreview />
       <ExperiencePreview />

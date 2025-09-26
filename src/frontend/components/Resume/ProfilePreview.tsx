@@ -57,7 +57,7 @@ export default function ProfilePreview() {
           <p
             className={clsx(
               "text-section font-medium",
-              job ? "text-gray-900" : "text-gray-500"
+              job ? "text-gray-900" : "text-gray-300"
             )}
           >
             {job || "Job Title"}
@@ -77,31 +77,31 @@ export default function ProfilePreview() {
         )}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 @xl:grid-cols-2 gap-4">
         <ContactItem icon={<EmailIcon />} value={email} placeholder="Email" />
         <ContactItem
           icon={<LocationIcon />}
           value={location}
           placeholder="Location"
         />
-        <ContactItem icon={<PhoneIcon />} value={phone} placeholder="Phone" />
-        <div className="sm:col-span-2 space-y-2">
-          <ContactItem
-            icon={<GlobeIcon />}
-            value={linkedin}
-            placeholder="www.linkedin.com/.."
-          />
-          <ContactItem
-            icon={<GlobeIcon />}
-            value={website}
-            placeholder="www.website.com/.."
-          />
-          <ContactItem
-            icon={<GlobeIcon />}
-            value={github}
-            placeholder="www.github.com/.."
-          />
-        </div>
+      </div>
+      <ContactItem icon={<PhoneIcon />} value={phone} placeholder="Phone" />
+      <div className="sm:col-span-2 space-y-2">
+        <ContactItem
+          icon={<GlobeIcon />}
+          value={linkedin}
+          placeholder="www.linkedin.com/.."
+        />
+        <ContactItem
+          icon={<GlobeIcon />}
+          value={website}
+          placeholder="www.website.com/.."
+        />
+        <ContactItem
+          icon={<GlobeIcon />}
+          value={github}
+          placeholder="www.github.com/.."
+        />
       </div>
     </div>
   );
