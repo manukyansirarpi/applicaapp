@@ -35,7 +35,10 @@ export default function ProfileLayout({
                       <ResetButton />
                     </div>
                   </div>
-                  <div className="bg-foreground p-8 rounded-md min-h-[calc(100vh-10rem)] @container">
+                  <div
+                    className="bg-foreground p-8 rounded-md min-h-[calc(100vh-10rem)] @container"
+                    id="resume_preview"
+                  >
                     <Resume />
                   </div>
                 </div>
