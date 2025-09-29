@@ -29,8 +29,8 @@ const variantsCls = {
 };
 
 const baseClasses = [
-  "inline-flex items-center justify-center gap-2",
-  "font-medium rounded-md",
+  "inline-flex items-center justify-center gap-2 sm:gap-0",
+  "font-medium rounded-md text-nowrap",
   "transition-all duration-300 ease-in-out",
   "disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none",
   "active:scale-[0.98]",

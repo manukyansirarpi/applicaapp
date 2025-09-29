@@ -1,10 +1,12 @@
 import ResetButton from "./ResetButton";
 import PreviewButton from "./PreviewButton";
+import DownloadCVButton from "./DownloadCVButton";
 
 export default function ActionButtons() {
   return (
-    <div className="flex mb-8 gap-3 justify-end items-center lg:hidden">
+    <div className="flex gap-3">
       <PreviewButton />
+      <DownloadCVButton size="sm" />
       <ResetButton />
     </div>
   );

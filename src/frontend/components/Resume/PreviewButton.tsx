@@ -6,7 +6,7 @@ export default function PreviewButton() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="sm:w-40 w-full">
+    <div className="sm:w-40 w-full block lg:hidden">
       <Button
         variant="primary"
         size="sm"

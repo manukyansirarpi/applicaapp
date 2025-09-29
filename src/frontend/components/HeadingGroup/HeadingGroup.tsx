@@ -11,7 +11,9 @@ export default function HeadingGroup({
 }: HeadingGroupProps & ComponentProps<"div">) {
   return (
     <div className="w-full space-y-2 mb-10">
-      <h1 className="text-subheading text-gray-950 tracking-tight">{title}</h1>
+      <h1 className="text-section sm:text-subheading text-gray-950 tracking-tight">
+        {title}
+      </h1>
       {subtitle && (
         <p className="text-meta text-gray-600 leading-relaxed">{subtitle}</p>
       )}

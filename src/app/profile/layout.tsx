@@ -20,26 +20,23 @@ export default function ProfileLayout({
         <ExperienceProvider>
           <EducationProvider>
             <SkillsProvider>
-              <div className="min-h-[calc(100vh-4rem)] mx-auto grid grid-cols-1 lg:grid-cols-2 bg-card-background dark:bg-background">
-                <div className="m-4 grid grid-rows-[auto_auto_1fr] lg:grid-rows-[auto_1fr]">
+              <div className="min-h-[calc(100vh-4rem)] mx-auto bg-card-background dark:bg-background  p-4 lg:px-8 ">
+                <div className="flex lg:items-center flex-col lg:flex-row lg:justify-between mb-4">
                   <ProfileBreadcrumb />
                   <ActionButtons />
+                </div>
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                   <div className="bg-foreground p-4 sm:p-8 rounded-md @container">
                     {children}
                   </div>
-                </div>
 
-                <div className="hidden lg:block mt-4 mx-4">
-                  <div className="mb-8 flex justify-end">
-                    <div className="w-40">
-                      <ResetButton />
+                  <div className="hidden lg:block">
+                    <div
+                      className="bg-foreground p-8 rounded-md min-h-[calc(100vh-10rem)] @container"
+                      id="resume_preview"
+                    >
+                      <Resume />
                     </div>
-                  </div>
-                  <div
-                    className="bg-foreground p-8 rounded-md min-h-[calc(100vh-10rem)] @container"
-                    id="resume_preview"
-                  >
-                    <Resume />
                   </div>
                 </div>
               </div>

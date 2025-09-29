@@ -74,7 +74,7 @@ export default function Skills() {
           <Button variant="secondary" className="sm:w-40 w-full">
             <Link href="/profile/education">Back</Link>
           </Button>
-          <DownloadCVButton />
+          <DownloadCVButton size="md" />
         </div>
       </section>
     </div>
