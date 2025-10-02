@@ -66,7 +66,6 @@ export default function DownloadCVButton({
       const pdfHeight = pdf.internal.pageSize.getHeight();
       const margin = 10; // 10mm margin on all sides
       const maxWidth = pdfWidth - 2 * margin;
-      const maxHeight = pdfHeight - 2 * margin;
 
       // Get the actual content dimensions
       const contentHeight = resume.scrollHeight;
@@ -223,9 +222,11 @@ export default function DownloadCVButton({
           let finalWidth = maxWidth;
           let finalHeight = maxWidth / aspectRatio;
 
-          if (finalHeight > maxHeight) {
-            finalHeight = maxHeight;
-            finalWidth = maxHeight * aspectRatio;
+          // Allow content to use full page height (minus only top margin)
+          const availableHeight = pdfHeight - (page === 0 ? 5 : margin);
+          if (finalHeight > availableHeight) {
+            finalHeight = availableHeight;
+            finalWidth = availableHeight * aspectRatio;
           }
 
           const x = margin + (maxWidth - finalWidth) / 2;
