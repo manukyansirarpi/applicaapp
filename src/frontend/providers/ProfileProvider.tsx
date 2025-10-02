@@ -6,7 +6,7 @@ import {
   type ReactNode,
 } from "react";
 import { ProfileType } from "../types/ProfileTypes";
-import { getProfile, saveProfile } from "../idb/idb";
+import { getProfile } from "../idb/idb";
 
 export type ProfileContextType = {
   profile: ProfileType;

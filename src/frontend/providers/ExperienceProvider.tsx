@@ -8,12 +8,7 @@ import {
   useRef,
 } from "react";
 import { ExperienceType } from "../types/ProfileTypes";
-import {
-  deleteEducation,
-  deleteExperience,
-  getExperiences,
-  saveExperiences,
-} from "../idb/idb";
+import { deleteExperience, getExperiences, saveExperiences } from "../idb/idb";
 
 type experienceContextType =
   | {
