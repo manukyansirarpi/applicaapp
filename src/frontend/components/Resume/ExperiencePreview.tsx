@@ -46,7 +46,7 @@ export default function ExperiencePreview() {
             <div
               className={clsx(
                 "text-body leading-relaxed",
-                !exp.description ? "text-gray-300 italic" : "text-gray-700"
+                !exp.description ? "text-gray-300 italic" : "text-gray-900"
               )}
             >
               {exp.description ? exp.description : placeholderData.description}

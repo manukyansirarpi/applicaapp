@@ -35,7 +35,7 @@ export default function EducationPreview() {
           <p
             className={clsx(
               "text-body leading-relaxed",
-              !ed.university ? "text-gray-300 italic" : "text-gray-700"
+              !ed.university ? "text-gray-300 italic" : "text-gray-900"
             )}
           >
             {ed.university || placeholderData.university}

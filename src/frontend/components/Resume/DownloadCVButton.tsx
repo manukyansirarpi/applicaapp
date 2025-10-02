@@ -109,6 +109,62 @@ export default function DownloadCVButton({
         // Create a clone of the resume element
         const clonedResume = resume.cloneNode(true) as HTMLElement;
 
+        // Force light mode styling for PDF generation
+        const forceLightMode = (element: HTMLElement) => {
+          // Remove dark mode classes and add light mode equivalents
+          const currentClassName = String(element.className || "");
+          element.className = currentClassName
+            .replace(/bg-background/g, "bg-white")
+            .replace(/bg-foreground/g, "bg-white")
+            .replace(/bg-card-background/g, "bg-gray-50")
+            .replace(/text-gray-950/g, "text-gray-900")
+            .replace(/text-gray-900/g, "text-gray-900")
+            .replace(/text-gray-300/g, "text-gray-500")
+            .replace(/border-gray-100/g, "border-gray-200");
+
+          // Force white background
+          element.style.backgroundColor = "#ffffff";
+          element.style.color = "#111827"; // gray-900
+
+          // Recursively apply to all child elements
+          const allElements = element.querySelectorAll("*");
+          allElements.forEach((child) => {
+            // Only process HTMLElements that have a writable className
+            if (child instanceof HTMLElement && "className" in child) {
+              const childElement = child as HTMLElement;
+              // Ensure className is a string
+              const currentClassName = String(childElement.className || "");
+              childElement.className = currentClassName
+                .replace(/bg-background/g, "bg-white")
+                .replace(/bg-foreground/g, "bg-white")
+                .replace(/bg-card-background/g, "bg-gray-50")
+                .replace(/text-gray-950/g, "text-gray-900")
+                .replace(/text-gray-300/g, "text-gray-500")
+                .replace(/border-gray-100/g, "border-gray-200");
+
+              // Force light colors for specific elements
+              if (childElement.classList.contains("text-gray-900")) {
+                childElement.style.color = "#111827";
+              }
+              if (childElement.classList.contains("text-gray-500")) {
+                childElement.style.color = "#6b7280";
+              }
+              if (childElement.classList.contains("text-gray-300")) {
+                childElement.style.color = "#6b7280";
+              }
+              if (childElement.classList.contains("bg-foreground")) {
+                childElement.style.backgroundColor = "#ffffff";
+              }
+              if (childElement.classList.contains("bg-card-background")) {
+                childElement.style.backgroundColor = "#f9fafb";
+              }
+            }
+          });
+        };
+
+        // Apply light mode styling to the cloned resume
+        forceLightMode(clonedResume);
+
         // Create a temporary container for the clone
         const tempContainer = document.createElement("div");
         tempContainer.style.position = "absolute";
@@ -127,6 +183,8 @@ export default function DownloadCVButton({
         clonedResume.style.margin = "0";
         clonedResume.style.padding = "0";
         clonedResume.style.height = "auto";
+        clonedResume.style.border = "none";
+        clonedResume.style.outline = "none";
 
         // Add the clone to the temporary container
         tempContainer.appendChild(clonedResume);
@@ -171,7 +229,9 @@ export default function DownloadCVButton({
           }
 
           const x = margin + (maxWidth - finalWidth) / 2;
-          const y = margin + (maxHeight - finalHeight) / 2;
+          // Use smaller top margin for first page, normal margin for subsequent pages
+          const topMargin = page === 0 ? 5 : margin;
+          const y = topMargin;
 
           console.log(`Adding image to page ${page + 1}:`, {
             x,
