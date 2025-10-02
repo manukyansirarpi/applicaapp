@@ -55,37 +55,7 @@ export default function DownloadCVButton({
     });
 
     try {
-      // Configure html2canvas for better mobile support
-      const canvas = await html2canvas(resume, {
-        scale: 1, // Start with scale 1 for mobile compatibility
-        useCORS: true,
-        allowTaint: true,
-        backgroundColor: "#ffffff",
-        width: resume.scrollWidth || resume.offsetWidth || 800,
-        height: resume.scrollHeight || resume.offsetHeight || 1000,
-        // Mobile-specific options
-        scrollX: 0,
-        scrollY: 0,
-        windowWidth: window.innerWidth,
-        windowHeight: window.innerHeight,
-        // Additional mobile options
-        foreignObjectRendering: true,
-        removeContainer: true,
-      });
-
-      // Check if canvas has valid dimensions
-      if (canvas.width === 0 || canvas.height === 0) {
-        throw new Error(
-          `Canvas has invalid dimensions: ${canvas.width}x${canvas.height}`
-        );
-      }
-
-      console.log("Canvas dimensions:", canvas.width, "x", canvas.height);
-
-      // Convert to base64 for better mobile compatibility
-      const imgData = canvas.toDataURL("image/png", 1.0);
-
-      // Create PDF with proper dimensions
+      // Create PDF with A4 dimensions (210 x 297 mm)
       const pdf = new jsPDF({
         orientation: "portrait",
         unit: "mm",
@@ -94,64 +64,130 @@ export default function DownloadCVButton({
 
       const pdfWidth = pdf.internal.pageSize.getWidth();
       const pdfHeight = pdf.internal.pageSize.getHeight();
-
-      // Add margins
-      const margin = 10; // 10mm margin
+      const margin = 10; // 10mm margin on all sides
       const maxWidth = pdfWidth - 2 * margin;
       const maxHeight = pdfHeight - 2 * margin;
 
-      // Calculate aspect ratio
-      const aspectRatio = canvas.width / canvas.height;
+      // Get the actual content dimensions
+      const contentHeight = resume.scrollHeight;
+      const contentWidth = resume.offsetWidth;
 
-      // Calculate dimensions to fit within page with margins
-      let finalWidth, finalHeight;
-      if (maxWidth / aspectRatio <= maxHeight) {
-        // Fit to width
-        finalWidth = maxWidth;
-        finalHeight = maxWidth / aspectRatio;
-      } else {
-        // Fit to height
-        finalHeight = maxHeight;
-        finalWidth = maxHeight * aspectRatio;
-      }
-
-      // Center the image
-      const x = margin + (maxWidth - finalWidth) / 2;
-      const y = margin + (maxHeight - finalHeight) / 2;
-
-      // Debug logging
-      console.log("PDF Generation Debug:", {
-        canvasWidth: canvas.width,
-        canvasHeight: canvas.height,
-        pdfWidth,
-        pdfHeight,
-        maxWidth,
-        maxHeight,
-        aspectRatio,
-        finalWidth,
-        finalHeight,
-        x,
-        y,
+      console.log("Content dimensions:", {
+        contentHeight,
+        contentWidth,
+        offsetHeight: resume.offsetHeight,
+        scrollHeight: resume.scrollHeight,
+        scrollWidth: resume.scrollWidth,
       });
 
-      // Validate coordinates before adding image
-      if (
-        isNaN(x) ||
-        isNaN(y) ||
-        isNaN(finalWidth) ||
-        isNaN(finalHeight) ||
-        finalWidth <= 0 ||
-        finalHeight <= 0 ||
-        x < 0 ||
-        y < 0
-      ) {
-        throw new Error(
-          `Invalid PDF coordinates: x=${x}, y=${y}, width=${finalWidth}, height=${finalHeight}`
-        );
-      }
+      // Simple approach: Use a fixed page height in pixels that works well
+      // A4 page height is about 1123px at 96 DPI, but we'll use a smaller value for better fit
+      const pageHeightPixels = 1000; // Fixed page height in pixels
+      const pagesNeeded = Math.ceil(contentHeight / pageHeightPixels);
 
-      // Add image to PDF
-      pdf.addImage(imgData, "PNG", x, y, finalWidth, finalHeight);
+      console.log("Simple multi-page calculation:", {
+        contentHeight,
+        pageHeightPixels,
+        pagesNeeded,
+      });
+
+      for (let page = 0; page < pagesNeeded; page++) {
+        if (page > 0) {
+          pdf.addPage();
+        }
+
+        const startY = page * pageHeightPixels;
+        const endY = Math.min(startY + pageHeightPixels, contentHeight);
+        const currentPageHeight = endY - startY;
+
+        console.log(`Generating page ${page + 1}/${pagesNeeded}:`, {
+          startY,
+          endY,
+          currentPageHeight,
+        });
+
+        // Create a clone of the resume element
+        const clonedResume = resume.cloneNode(true) as HTMLElement;
+
+        // Create a temporary container for the clone
+        const tempContainer = document.createElement("div");
+        tempContainer.style.position = "absolute";
+        tempContainer.style.left = "-9999px";
+        tempContainer.style.top = "0";
+        tempContainer.style.width = `${contentWidth}px`;
+        tempContainer.style.height = `${currentPageHeight}px`;
+        tempContainer.style.overflow = "hidden";
+        tempContainer.style.backgroundColor = "#ffffff";
+        tempContainer.style.zIndex = "-1";
+
+        // Style the cloned resume for this page
+        clonedResume.style.position = "relative";
+        clonedResume.style.top = `-${startY}px`;
+        clonedResume.style.width = `${contentWidth}px`;
+        clonedResume.style.margin = "0";
+        clonedResume.style.padding = "0";
+        clonedResume.style.height = "auto";
+
+        // Add the clone to the temporary container
+        tempContainer.appendChild(clonedResume);
+        document.body.appendChild(tempContainer);
+
+        try {
+          // Wait a bit for the DOM to update
+          await new Promise((resolve) => setTimeout(resolve, 300));
+
+          const canvas = await html2canvas(tempContainer, {
+            scale: 1.5,
+            useCORS: true,
+            allowTaint: true,
+            backgroundColor: "#ffffff",
+            width: contentWidth,
+            height: currentPageHeight,
+            scrollX: 0,
+            scrollY: 0,
+            windowWidth: contentWidth,
+            windowHeight: currentPageHeight,
+          });
+
+          console.log(`Canvas for page ${page + 1}:`, {
+            width: canvas.width,
+            height: canvas.height,
+          });
+
+          if (canvas.width === 0 || canvas.height === 0) {
+            console.warn(`Canvas is empty for page ${page + 1}, skipping...`);
+            continue;
+          }
+
+          const imgData = canvas.toDataURL("image/png");
+          const aspectRatio = canvas.width / canvas.height;
+
+          let finalWidth = maxWidth;
+          let finalHeight = maxWidth / aspectRatio;
+
+          if (finalHeight > maxHeight) {
+            finalHeight = maxHeight;
+            finalWidth = maxHeight * aspectRatio;
+          }
+
+          const x = margin + (maxWidth - finalWidth) / 2;
+          const y = margin + (maxHeight - finalHeight) / 2;
+
+          console.log(`Adding image to page ${page + 1}:`, {
+            x,
+            y,
+            finalWidth,
+            finalHeight,
+          });
+
+          pdf.addImage(imgData, "PNG", x, y, finalWidth, finalHeight);
+        } finally {
+          // Clean up the temporary container
+          if (document.body.contains(tempContainer)) {
+            document.body.removeChild(tempContainer);
+          }
+        }
+      }
 
       // Enhanced mobile download support
       const pdfBlob = pdf.output("blob");
@@ -183,110 +219,12 @@ export default function DownloadCVButton({
       }
     } catch (error) {
       console.error("Error generating PDF:", error);
-
-      // Fallback: try simpler approach
-      try {
-        console.log("Attempting fallback PDF generation...");
-
-        // Try to capture the entire page if resume element failed
-        const targetElement = resume || document.body;
-
-        const canvas = await html2canvas(targetElement, {
-          scale: 0.5, // Lower scale for mobile
-          useCORS: true,
-          allowTaint: true,
-          backgroundColor: "#ffffff",
-          width: targetElement.scrollWidth || window.innerWidth,
-          height: targetElement.scrollHeight || window.innerHeight,
-        });
-
-        if (canvas.width === 0 || canvas.height === 0) {
-          throw new Error("Fallback canvas also has invalid dimensions");
-        }
-
-        const imgData = canvas.toDataURL("image/png");
-        const pdf = new jsPDF();
-
-        // Simple approach: fit to page width
-        const pdfWidth = pdf.internal.pageSize.getWidth();
-        const pdfHeight = pdf.internal.pageSize.getHeight();
-
-        // Use a fixed height that should work
-        const fixedHeight = pdfHeight * 0.8; // 80% of page height
-        const aspectRatio = canvas.width / canvas.height;
-        const fixedWidth = fixedHeight * aspectRatio;
-
-        // Center horizontally
-        const x = (pdfWidth - fixedWidth) / 2;
-        const y = 10; // 10mm from top
-
-        pdf.addImage(imgData, "PNG", x, y, fixedWidth, fixedHeight);
-
-        // Download
-        const isMobile =
-          /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-            navigator.userAgent
-          );
-        if (isMobile) {
-          const pdfBlob = pdf.output("blob");
-          const blobUrl = URL.createObjectURL(pdfBlob);
-          const link = document.createElement("a");
-          link.href = blobUrl;
-          link.download = getFilename();
-          link.target = "_blank";
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
-        } else {
-          pdf.save(getFilename());
-        }
-
-        console.log("Fallback PDF generation successful");
-      } catch (fallbackError) {
-        console.error("Fallback PDF generation also failed:", fallbackError);
-
-        // Final fallback: create a simple text-based PDF
-        try {
-          console.log("Attempting final fallback with text PDF...");
-          const pdf = new jsPDF();
-          pdf.setFontSize(16);
-          pdf.text("Resume", 20, 30);
-          pdf.setFontSize(12);
-          pdf.text("CV Download", 20, 50);
-          pdf.text(
-            "Please try again or contact support if this issue persists.",
-            20,
-            70
-          );
-
-          const isMobile =
-            /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-              navigator.userAgent
-            );
-          if (isMobile) {
-            const pdfBlob = pdf.output("blob");
-            const blobUrl = URL.createObjectURL(pdfBlob);
-            const link = document.createElement("a");
-            link.href = blobUrl;
-            link.download = getFilename();
-            link.target = "_blank";
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
-          } else {
-            pdf.save(getFilename());
-          }
-
-          console.log("Final fallback PDF created");
-        } catch (finalError) {
-          console.error("All PDF generation methods failed:", finalError);
-          alert("Failed to download CV. Please try again or contact support.");
-        }
-      }
+      alert(
+        "Failed to generate PDF. Please try again or contact support if the issue persists."
+      );
     }
   };
+
   return (
     <Button className="sm:w-40 w-full" onClick={handleDownload} size={size}>
       Download

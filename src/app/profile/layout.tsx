@@ -1,7 +1,6 @@
 "use client";
 import ProfileBreadcrumb from "@/frontend/components/Breadcrumb/Breadcrumb";
 import ActionButtons from "@/frontend/components/Resume/ActionButtons";
-import ResetButton from "@/frontend/components/Resume/ResetButton";
 import Resume from "@/frontend/components/Resume/Resume";
 import BioProvider from "@/frontend/providers/BioProvider";
 import EducationProvider from "@/frontend/providers/EducationProvider";
