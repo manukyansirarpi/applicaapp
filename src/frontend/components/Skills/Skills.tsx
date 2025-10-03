@@ -1,7 +1,6 @@
 "use client";
 import { v4 as uuidv4 } from "uuid";
 import { SkillBadge } from "@/stories/components/SkillBadge/SkillBadge";
-import HeadingGroup from "../HeadingGroup/HeadingGroup";
 import { Button } from "@/stories/components/Button/Button";
 import Link from "next/link";
 import {
@@ -41,10 +40,6 @@ export default function Skills() {
 
   return (
     <div className="space-y-6">
-      <HeadingGroup
-        title="Skills & Expertise"
-        subtitle="Showcase your technical skills and professional expertise to potential employers"
-      />
       <form onSubmit={(e) => addSkill(e)}>
         <Input
           id="skill"

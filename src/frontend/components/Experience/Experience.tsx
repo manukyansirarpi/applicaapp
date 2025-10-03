@@ -1,7 +1,6 @@
 "use client";
 import { v4 as uuidv4 } from "uuid";
 import { ExperienceStory } from "@/stories/components/Experience/ExperienceStory";
-import HeadingGroup from "../HeadingGroup/HeadingGroup";
 import { Button } from "@/stories/components/Button/Button";
 import {
   ExperienceActionTypes,
@@ -39,54 +38,47 @@ export default function Experience() {
   };
 
   return (
-    <>
-      <HeadingGroup
-        title="Work Experience"
-        subtitle="Build your professional story with your work history"
-      />
-
-      <div className="space-y-8">
-        {/* Experience List Section */}
-        <section className="space-y-6">
-          {experiences.length === 0 ? (
-            <ExperienceEmptyState onAddExperience={addExperience} />
-          ) : (
-            <div className="space-y-6">
-              {experiences.map((exp) => (
-                <ExperienceStory
-                  id={exp.id}
-                  key={exp.id}
-                  title={exp.title}
-                  organization={exp.organization}
-                  description={exp.description}
-                  date={exp.date}
-                  update={updateExperience}
-                  remove={deleteExperience}
-                />
-              ))}
-            </div>
-          )}
-        </section>
-
-        {/* Add Experience Button */}
-        {experiences.length > 0 && (
-          <Button variant="ghost" onClick={() => addExperience()}>
-            Add experience
-          </Button>
-        )}
-
-        {/* Form Actions */}
-        <section className="pt-8">
-          <div className="flex flex-col sm:flex-row gap-4 justify-between items-center">
-            <Button variant="secondary" className="sm:w-40 w-full">
-              <Link href="/profile/bio"> Back</Link>
-            </Button>
-            <Button rightArrowIcon={true} className="sm:w-40 w-full">
-              <Link href="/profile/education">Next Steps</Link>
-            </Button>
+    <div className="space-y-8">
+      {/* Experience List Section */}
+      <section className="space-y-6">
+        {experiences.length === 0 ? (
+          <ExperienceEmptyState onAddExperience={addExperience} />
+        ) : (
+          <div className="space-y-6">
+            {experiences.map((exp) => (
+              <ExperienceStory
+                id={exp.id}
+                key={exp.id}
+                title={exp.title}
+                organization={exp.organization}
+                description={exp.description}
+                date={exp.date}
+                update={updateExperience}
+                remove={deleteExperience}
+              />
+            ))}
           </div>
-        </section>
-      </div>
-    </>
+        )}
+      </section>
+
+      {/* Add Experience Button */}
+      {experiences.length > 0 && (
+        <Button variant="ghost" onClick={() => addExperience()}>
+          Add experience
+        </Button>
+      )}
+
+      {/* Form Actions */}
+      <section className="pt-8">
+        <div className="flex flex-col sm:flex-row gap-4 justify-between items-center">
+          <Button variant="secondary" className="sm:w-40 w-full">
+            <Link href="/profile/bio"> Back</Link>
+          </Button>
+          <Button rightArrowIcon={true} className="sm:w-40 w-full">
+            <Link href="/profile/education">Next Steps</Link>
+          </Button>
+        </div>
+      </section>
+    </div>
   );
 }

@@ -11,6 +11,7 @@ type Crumb = {
 
 const Crumbs: Crumb[] = [
   { label: "Profile", href: "/profile" },
+  { label: "Contact", href: "/profile/contact" },
   { label: "Short Bio", href: "/profile/bio" },
   { label: "Experience", href: "/profile/experience" },
   { label: "Education", href: "/profile/education" },

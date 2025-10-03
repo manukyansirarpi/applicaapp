@@ -5,6 +5,7 @@ import {
   ProfileType,
   SkillType,
 } from "../types/ProfileTypes";
+import { profile } from "console";
 
 const DB_NAME = "ApplicaAppDB";
 const DB_VERSION = 1;
@@ -35,6 +36,12 @@ export async function initDB() {
 export async function saveProfile(profile: ProfileType) {
   const db = await initDB();
   await db.put("profile", profile, "profile");
+}
+
+export async function saveAvatar(avatar: string) {
+  const db = await initDB();
+  const profileData = (await db.get("profile", "profile")) ?? null;
+  await db.put("profile", { ...profileData, photo: avatar }, "profile");
 }
 
 export async function getProfile(): Promise<ProfileType | null> {

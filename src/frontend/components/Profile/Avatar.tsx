@@ -2,13 +2,13 @@ import { useState } from "react";
 import Image from "next/image";
 
 import AvatarIcon from "./AvatarIcon";
-import { useProfile } from "../../providers/ProfileProvider";
+import { useAvatar } from "@/frontend/providers/AvatarProvider";
 
 export default function Avatar() {
-  const { profile, setProfile } = useProfile();
+  const { photo, setPhoto } = useAvatar();
   const [image, setImage] = useState<File>();
 
-  const url = image ? URL.createObjectURL(image) : profile.photo;
+  const url = image ? URL.createObjectURL(image) : photo;
 
   return (
     <div className="flex items-center gap-6 p-6 rounded-xl border border-dashed border-gray-200">
@@ -41,12 +41,12 @@ export default function Avatar() {
               const reader = new FileReader();
               reader.onload = (event) => {
                 const base64 = event.target?.result as string;
-                setProfile((prev) => ({ ...prev, photo: base64 }));
+                setPhoto(base64);
               };
               reader.readAsDataURL(file);
             } else {
               setImage(undefined);
-              setProfile((prev) => ({ ...prev, photo: "" }));
+              setPhoto("");
             }
           }}
           className="sr-only"

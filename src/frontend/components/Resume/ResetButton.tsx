@@ -6,6 +6,7 @@ import { useBio } from "@/frontend/providers/BioProvider";
 import { useSkills } from "@/frontend/providers/SkillsProvider";
 import { resetDatabase } from "@/frontend/idb/idb";
 import { useState } from "react";
+import { useAvatar } from "@/frontend/providers/AvatarProvider";
 
 export default function ResetButton() {
   const { resetProfile } = useProfile();
@@ -13,6 +14,7 @@ export default function ResetButton() {
   const { resetEducations } = useEducation();
   const { resetBio } = useBio();
   const { resetSkills } = useSkills();
+  const { resetPhoto } = useAvatar();
   const [isLoading, setIsLoading] = useState(false);
 
   const handleReset = async () => {
@@ -30,7 +32,7 @@ export default function ResetButton() {
       resetEducations();
       resetBio();
       resetSkills();
-
+      resetPhoto();
       await resetDatabase();
 
       alert("All data has been reset successfully!");

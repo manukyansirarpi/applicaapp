@@ -4,6 +4,7 @@ import clsx from "clsx";
 import Image from "next/image";
 import { useProfile } from "@/frontend/providers/ProfileProvider";
 import { EmailIcon, LocationIcon, PhoneIcon, GlobeIcon } from "../../Icons";
+import AvatarPreview from "./AvatarPreview";
 
 interface ContactItemProps {
   icon: React.ReactNode;
@@ -64,17 +65,7 @@ export default function ProfilePreview() {
           </p>
         </div>
 
-        {photo && (
-          <div className="flex-shrink-0">
-            <Image
-              src={photo}
-              alt={`${fullName} profile photo`}
-              width={100}
-              height={100}
-              className="rounded-full object-cover w-30 h-30"
-            />
-          </div>
-        )}
+        {photo && <AvatarPreview photo={photo} fullName={fullName} />}
       </div>
 
       <div className="grid grid-cols-1 @xl:grid-cols-2 gap-4">
