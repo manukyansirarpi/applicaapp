@@ -26,7 +26,6 @@ const ContactItem = ({ icon, value, placeholder }: ContactItemProps) => (
 export default function ProfilePreview() {
   const { profile } = useProfile();
   const {
-    photo,
     firstName,
     lastName,
     job,
@@ -65,7 +64,7 @@ export default function ProfilePreview() {
           </p>
         </div>
 
-        {photo && <AvatarPreview photo={photo} fullName={fullName} />}
+        <AvatarPreview />
       </div>
 
       <div className="grid grid-cols-1 @xl:grid-cols-2 gap-4">
